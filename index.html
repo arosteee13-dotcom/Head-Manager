@@ -371,33 +371,33 @@ function show(id){var ids=['home','clubscr','leca','gestion','cal','hist','tro',
  CUR=t;try{localStorage.setItem('cm_screen',t)}catch(e){}if(ENTER[t])ENTER[t](n)}
 var FL={fr:'linear-gradient(90deg,#1b3fa0 33%,#fff 33% 66%,#d32f2f 66%)',hu:'linear-gradient(#d32f2f 33%,#fff 33% 66%,#2e8b3a 66%)',be:'linear-gradient(90deg,#111 33%,#f7c400 33% 66%,#d32f2f 66%)',dk:'linear-gradient(#d32f2f 40%,#fff 40% 60%,#d32f2f 60%)',br:'radial-gradient(circle,#1b3fa0 22%,#f7c400 24% 55%,#2e9b3a 57%)',kr:'radial-gradient(circle,#d32f2f 25%,#1b3fa0 27% 40%,#fff 42%)',bg:'linear-gradient(#fff 33%,#2e8b3a 33% 66%,#d32f2f 66%)'};
 var P=[
-['1','BR',0,"Bernardo",'PO','#e8a97a',["42", "66", "", "", "72", "69"],2.5,'71',''],
-['2','PT',0,"Tiago Sá",'PO','#c98f68',["44", "63", "", "", "65", "65"],1.5,'66',''],
-['3','SE',0,"G. Lagerbielke",'DF','#a86e48',["52", "61", "37", "74", "78", ""],3.5,'75',''],
-['4','DE',0,"B. Arrey-Mbi",'DF','#8a5a3a',["84", "53", "29", "72", "80", ""],3.5,'74','LI'],
-['5','IT',0,"S. Niakaté",'DF','#d9a07a',["72", "52", "39", "74", "79", ""],3.5,'74',''],
-['6','ES',0,"Sergio Barcia",'DF','#b87a55',["79", "60", "32", "73", "78", ""],3.0,'73',''],
-['7','BA',0,"A. Barišić",'DF','#e8a97a',["49", "45", "27", "74", "77", ""],2.5,'71',''],
-['8','CH',0,"A. Bajrami",'DF','#c98f68',["65", "44", "27", "68", "67", ""],2.0,'67','LI'],
-['9','ES',0,"Víctor Gómez",'LD','#a86e48',["83", "75", "51", "72", "75", ""],4.0,'78','MD'],
-['10','PT',0,"Diogo Travassos",'LD','#8a5a3a',["88", "70", "64", "67", "73", ""],3.5,'74','MD'],
-['11','BR',0,"Vítor Carvalho",'MCD','#d9a07a',["76", "64", "60", "72", "80", ""],3.5,'75','DF'],
-['12','TR',0,"D. Tıknaz",'MCD','#b87a55',["69", "66", "65", "70", "76", ""],3.5,'74','MC'],
-['13','FR',0,"J. Gorby",'MCD','#e8a97a',["45", "67", "55", "71", "72", ""],3.5,'74','MC'],
-['14','ES',0,"Tommy Marqués",'MCD','#c98f68',["64", "59", "41", "61", "65", ""],1.0,'63','MC'],
-['15','PT',0,"João Moutinho",'MC','#a86e48',["36", "80", "67", "70", "65", ""],4.0,'77','MCD'],
-['16','BA',0,"D. Huseinbašić",'MC','#8a5a3a',["66", "64", "61", "63", "70", ""],2.5,'70','MCD'],
-['17','PT',0,"Diego Rodrigues",'MC','#d9a07a',["67", "64", "58", "63", "66", ""],2.0,'68','MCD'],
-['18','PT',0,"Ricardo Horta",'MCO','#b87a55',["78", "81", "81", "46", "70", ""],4.5,'82','EI'],
-['19','PT',0,"António Gil",'MCO','#e8a97a',["72", "61", "54", "42", "56", ""],1.0,'63','MC'],
-['20','BR',0,"Gabriel Silva",'MI','#c98f68',["95", "67", "70", "29", "62", ""],3.5,'74','EI'],
-['21','ES',0,"Gabri Martínez",'MI','#a86e48',["83", "66", "67", "59", "67", ""],3.5,'74','MD'],
-['22','IE',0,"M. Dorgeles",'MD','#8a5a3a',["75", "67", "63", "58", "64", ""],3.0,'72','MI'],
-['23','PT',0,"Flinto Costa",'ED','#d9a07a',["74", "60", "59", "29", "46", ""],1.0,'62','EI'],
-['24','DK',0,"J. Wind",'DC','#b87a55',["52", "71", "76", "36", "74", ""],3.5,'75','MCO'],
-['25','ES',0,"Pau Víctor",'DC','#e8a97a',["73", "70", "75", "51", "69", ""],3.5,'75','MCO'],
-['26','ES',0,"Fran Navarro",'DC','#c98f68',["73", "56", "74", "36", "75", ""],3.0,'73',''],
-['27','RS',0,"J. Milošević",'DC','#a86e48',["54", "57", "73", "33", "71", ""],3.0,'72','']];
+['1','BR',0,"Bernardo",'PO','#e8a97a',["42", "66", "", "", "72", "69"],2.5,'71','',23],
+['2','PT',0,"Tiago Sá",'PO','#c98f68',["44", "63", "", "", "65", "65"],1.5,'66','',31],
+['3','SE',0,"G. Lagerbielke",'DF','#a86e48',["52", "61", "37", "74", "78", ""],3.5,'75','',26],
+['4','DE',0,"B. Arrey-Mbi",'DF','#8a5a3a',["84", "53", "29", "72", "80", ""],3.5,'74','LI',23],
+['5','IT',0,"S. Niakaté",'DF','#d9a07a',["72", "52", "39", "74", "79", ""],3.5,'74','',26],
+['6','ES',0,"Sergio Barcia",'DF','#b87a55',["79", "60", "32", "73", "78", ""],3.0,'73','',25],
+['7','BA',0,"A. Barišić",'DF','#e8a97a',["49", "45", "27", "74", "77", ""],2.5,'71','',24],
+['8','CH',0,"A. Bajrami",'DF','#c98f68',["65", "44", "27", "68", "67", ""],2.0,'67','LI',24],
+['9','ES',0,"Víctor Gómez",'LD','#a86e48',["83", "75", "51", "72", "75", ""],4.0,'78','MD',26],
+['10','PT',0,"Diogo Travassos",'LD','#8a5a3a',["88", "70", "64", "67", "73", ""],3.5,'74','MD',22],
+['11','BR',0,"Vítor Carvalho",'MCD','#d9a07a',["76", "64", "60", "72", "80", ""],3.5,'75','DF',29],
+['12','TR',0,"D. Tıknaz",'MCD','#b87a55',["69", "66", "65", "70", "76", ""],3.5,'74','MC',21],
+['13','FR',0,"J. Gorby",'MCD','#e8a97a',["45", "67", "55", "71", "72", ""],3.5,'74','MC',23],
+['14','ES',0,"Tommy Marqués",'MCD','#c98f68',["64", "59", "41", "61", "65", ""],1.0,'63','MC',19],
+['15','PT',0,"João Moutinho",'MC','#a86e48',["36", "80", "67", "70", "65", ""],4.0,'77','MCD',39],
+['16','BA',0,"D. Huseinbašić",'MC','#8a5a3a',["66", "64", "61", "63", "70", ""],2.5,'70','MCD',24],
+['17','PT',0,"Diego Rodrigues",'MC','#d9a07a',["67", "64", "58", "63", "66", ""],2.0,'68','MCD',21],
+['18','PT',0,"Ricardo Horta",'MCO','#b87a55',["78", "81", "81", "46", "70", ""],4.5,'82','EI',31],
+['19','PT',0,"António Gil",'MCO','#e8a97a',["72", "61", "54", "42", "56", ""],1.0,'63','MC',18],
+['20','BR',0,"Gabriel Silva",'MI','#c98f68',["95", "67", "70", "29", "62", ""],3.5,'74','EI',24],
+['21','ES',0,"Gabri Martínez",'MI','#a86e48',["83", "66", "67", "59", "67", ""],3.5,'74','MD',23],
+['22','IE',0,"M. Dorgeles",'MD','#8a5a3a',["75", "67", "63", "58", "64", ""],3.0,'72','MI',21],
+['23','PT',0,"Flinto Costa",'ED','#d9a07a',["74", "60", "59", "29", "46", ""],1.0,'62','EI',19],
+['24','DK',0,"J. Wind",'DC','#b87a55',["52", "71", "76", "36", "74", ""],3.5,'75','MCO',27],
+['25','ES',0,"Pau Víctor",'DC','#e8a97a',["73", "70", "75", "51", "69", ""],3.5,'75','MCO',24],
+['26','ES',0,"Fran Navarro",'DC','#c98f68',["73", "56", "74", "36", "75", ""],3.0,'73','',28],
+['27','RS',0,"J. Milošević",'DC','#a86e48',["54", "57", "73", "33", "71", ""],3.0,'72','',20]];
 FL.xx='';
 function fl(c,w){return c&&FLAGS[c]?flagSVG(c,w):'<span style="display:inline-block;width:'+w+'px;height:'+Math.round(w*2/3)+'px;background:#8d93ad;border-radius:2px"></span>'}
 document.querySelectorAll('.ptf').forEach(function(e){e.innerHTML=flagSVG('PT',48)});
@@ -1822,7 +1822,40 @@ Object.keys(FACE_DEF).forEach(function(n){if(!FM[n])FM[n]=FACE_DEF[n]});
  function hsh(s){var h=7;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h}
  function rng(seed){var a=seed>>>0;return function(){a=(a+0x6D2B79F5)>>>0;var t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
  function ageOf(p){return 19+hsh(p[3])%15}
- function valOf(p){var o=+p[8],a=ageOf(p),v=110000*Math.pow(1.22,o-54)*(a<24?1.25:a>29?.7:1);return v<1e6?(v<2e5?Math.round(v/5e3)*5e3:Math.round(v/25e3)*25e3):Math.round(v/1e5)*1e5}
+ window.playerAge=function(p){if(p&&p[11]!==undefined&&p[11]!==null&&p[11]!=='')return +p[11];var S=window.CURCFG&&window.CURCFG.sq;if(S&&window.AGE){var i=S.indexOf(p);if(i>=0&&window.AGE[i]!=null)return window.AGE[i]}return ageOf(p)};
+/* Potencial real: EA SPORTS FC 26 (última base de datos). Los jugadores sin dato usan una estimación conservadora. */
+window.PLAYER_POTENTIAL={
+  "Diogo Costa":89, "J. Bednarek":80, "J. Kiwior":85, "V. Froholdt":88,
+  "Gabri Veiga":86, "Samu":87, "A. Varela":85, "Alberto Costa":86,
+  "P. Rosario":78, "Borja Sainz":80, "Pepê":77, "André Silva":76,
+  "Martim Fernandes":86, "William Gomes":85, "S. Fofana":77, "N. Pérez":81,
+  "Z. Sanusi":70, "Francisco Moura":80, "O. Pietuszewski":85, "Cláudio Ramos":73,
+  "D. Prpić":84, "João Costa":69, "Bernardo Lima":85, "Tiago Silva":84,
+  "André Miranda":82, "V. Pavlidis":84, "F. Aursnes":80, "A. Schjelderup":86,
+  "A. Trubin":87, "Rafa":82, "G. Prestianni":85, "D. Lukébakio":81,
+  "G. Sudakov":86, "Tomás Araújo":86, "A. Bah":77, "L. Barreiro":79,
+  "E. Barrenechea":82, "S. Dahl":82, "Manu Silva":81, "Samuel Soares":80,
+  "Gonçalo Moreira":81, "Daniel Banjaqui":85, "Diogo Ferreira":81, "Anísio":83,
+  "José Neto":83, "L. Suárez":80, "R. Zalazar":83, "M. Araújo":79,
+  "Rui Silva":81, "Geny Catamo":81, "Gonçalo Inácio":86, "Zeno Debast":86,
+  "E. Quaresma":84, "Fresneda":83, "F. Ioannidis":80, "Nuno Santos":77,
+  "G. Vagiannidis":81, "Luis Guilherme":84, "João Simões":82, "F. Gonçalves":80,
+  "Rafael Nel":79, "Diego Calai":81, "Salvador Blopa":82, "E. Felicíssimo":81,
+  "Tiago Sá":66, "G. Lagerbielke":77, "B. Arrey-Mbi":81, "S. Niakaté":77,
+  "A. Barišić":77, "Víctor Gómez":80, "Vítor Carvalho":76, "D. Tıknaz":82,
+  "J. Gorby":80, "João Moutinho":77, "Diego Rodrigues":81, "Ricardo Horta":81,
+  "António Gil":79, "Gabri Martínez":81, "M. Dorgeles":81, "Pau Víctor":79,
+  "Fran Navarro":74, "S. Giménez":84, "C. Smalling":80, "Hwang In Beom":77,
+  "Vasco Sousa":79, "João Afonso":73, "M. Niang":69, "Palhinha":83,
+  "J. Durán":86, "C. Lenglet":80, "S. El Karouani":79, "J. Kamiński":79,
+  "A. Circati":80, "C. Echeverri":86, "Altimira":83, "S. Andersen":77,
+  "Issa Doumbia":75, "N. Irankunda":82, "Ibrahima Ba":73, "Bernardo":78,
+  "Sergio Barcia":76, "A. Bajrami":78, "Diogo Travassos":80, "D. Huseinbašić":77,
+  "Gabriel Silva":83, "J. Wind":80, "Pedro Lima":75
+};
+ window.potentialRange=function(pa,stars,current){var u=stars>=4.5?2:stars>=3.5?3:stars>=2.5?4:5,lo=Math.max(current||0,pa-u),hi=Math.min(99,pa+u);return [lo,hi]};
+ window.playerPotential=function(p){var v=null;if(p&&p[12]!==undefined&&p[12]!==null&&p[12]!=='')v=+p[12];else if(window.PLAYER_POTENTIAL&&window.PLAYER_POTENTIAL[p[3]]!=null)v=+window.PLAYER_POTENTIAL[p[3]];else{var o=+p[8],a=playerAge(p),room=Math.max(0,25-a);v=o+Math.min(6,room)}return Math.max(+p[8],v)};
+ function valOf(p){var o=+p[8],a=playerAge(p),v=110000*Math.pow(1.22,o-54)*(a<24?1.25:a>29?.7:1);return v<1e6?(v<2e5?Math.round(v/5e3)*5e3:Math.round(v/25e3)*25e3):Math.round(v/1e5)*1e5}
  function mkt(){var w=window.CWEEK||1;return (w>=1&&w<=5)||(w>=20&&w<=23)}
  function nextWin(){var w=window.CWEEK||1;return w<20?20:1}
  window.MKTOPEN=mkt;
@@ -1871,7 +1904,7 @@ Object.keys(FACE_DEF).forEach(function(n){if(!FM[n])FM[n]=FACE_DEF[n]});
    o.querySelector('#sbOk').onclick=function(){o.remove();if(Math.random()*100<ch(ask))sell(p,ask,x.t);else{REJ[(window.CWEEK||1)+'|'+p[3]]=1;ENTER.sali();rejDone()}}})}
  function pcard(p){var v=p[6],ok=v&&v.length>=6&&v.every(function(n){return typeof n=='number'&&n>=20&&n<=99}),gk=p[4]=='PO',V=ok?{VEL:v[0],PAS:v[1],DISP:v[2],ENT:v[3],RES:v[4],DEF:v[5]}:{VEL:atr(p,'v'),PAS:atr(p,'p'),DISP:atr(p,'d'),ENT:atr(p,'e'),RES:atr(p,'r'),DEF:atr(p,'f')};
   function c(l,k,x,y){return '<div class="st2" style="left:'+x+'px;top:'+y+'px"><span class="pl">'+l+'</span><b>'+V[k]+'</b></div>'}
-  var bd='<div class="st2" style="left:26px;top:0"><span class="pl">EDAD</span><b>'+ageOf(p)+'</b></div>'+c('VEL','VEL',26,38)+c('PAS','PAS',26,76)+(gk?c('DEF','DEF',142,0)+c('RES','RES',142,38):c('DISP','DISP',142,0)+c('ENT','ENT',142,38)+c('RES','RES',142,76));
+  var bd='<div class="st2" style="left:26px;top:0"><span class="pl">EDAD</span><b>'+playerAge(p)+'</b></div>'+c('VEL','VEL',26,38)+c('PAS','PAS',26,76)+(gk?c('DEF','DEF',142,0)+c('RES','RES',142,38):c('DISP','DISP',142,0)+c('ENT','ENT',142,38)+c('RES','RES',142,76));
   var q=p[10]||p[4]||'',q2=p[9]&&p[9]!=q?p[9]:'';
   var pb=q2?'<div class="abs" style="left:100px;top:6px;width:42px;height:24px;background:'+pc(q)+';color:#222;font-weight:700;font-size:20px;text-align:center;line-height:24px">'+q+'</div><div class="abs" style="left:100px;top:32px;width:42px;height:24px;background:'+pc(q2)+';color:#222;font-weight:700;font-size:20px;text-align:center;line-height:24px">'+q2+'</div>':'<div class="abs" style="left:98px;top:11px;width:48px;height:38px;background:'+pc(q)+';color:#222;font-weight:700;font-size:'+(q.length>2?21:26)+'px;text-align:center;line-height:38px">'+q+'</div>';
   return '<div class="pcd" style="position:relative;left:0;top:0;text-align:left"><div class="nm2">'+p[3]+'</div><div class="hd">'+(window.PFACE?PFACE(p,58,'left:8px;top:2px'):'')+'<span style="left:58px;top:12px;font-size:26px;color:#222">'+p[0]+'</span>'+pb+'<span style="left:152px;top:20px;line-height:0;display:block;height:20px">'+(window.fl?fl(p[1],30):'')+'</span><svg style="left:188px;top:0" width="62" height="60" viewBox="0 0 62 60"><path d="M31 2l8 17 19 2-14 13 4 19-17-10-17 10 4-19L4 21l19-2z" fill="#d68e48" stroke="#e29a50" stroke-width="2"/><text x="31" y="38" text-anchor="middle" font-size="24" font-weight="700" fill="#111">'+p[8]+'</text></svg></div><div class="bd">'+bd+'</div></div>'}
@@ -1900,7 +1933,7 @@ Object.keys(FACE_DEF).forEach(function(n){if(!FM[n])FM[n]=FACE_DEF[n]});
    +(OF.length?'':'<div style="height:50px;font-size:27px;line-height:50px;color:#fff;opacity:.85">'+(mkt()?'No hay ofertas por ahora.':'Mercado cerrado. Se abre en la semana '+nextWin()+'.')+'</div>')+OF.map(function(x,i){return '<div class="go" data-o="'+i+'" style="'+RW+'background:'+(i%2?'#bdbdca':'#c9c9d6')+'">'+sbox(x.p)+'<span style="position:absolute;left:228px;white-space:nowrap">'+x.p[3]+'</span><span style="position:absolute;right:279px;font-weight:400">'+fm(x.v)+'</span><span style="position:absolute;right:152px;text-align:right">'+fm(x.o)+'</span><span style="position:absolute;left:808px;top:-4px;width:50px;height:50px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;clip-path:none"><span style="display:block;width:44px;height:44px">'+CR(x.t,44)+'</span></span></div>'}).join('')
    +'<div style="height:'+(31+(3-OF.length)*0)+'px"></div><div style="height:48px;font-size:31px;font-weight:700;line-height:48px;color:#fff">Venta Rápida</div><div style="height:36px;font-size:27px;line-height:36px;color:#fff">Los jugadores se venderán a la mejor oferta disponible.</div><div style="height:15px"></div>'
    +'<div style="'+HD+'height:45px;line-height:45px"><span style="position:absolute;left:234px">JUGADOR</span><span style="position:absolute;left:551px;font-size:24px">VALORACIÓN</span><span style="position:absolute;left:732px;font-size:22px">EDAD</span><span style="position:absolute;right:26px">VALOR</span></div><div style="height:6px"></div>'
-   +S.map(function(p,i){return sold(p)?'':'<div class="go" data-q="'+i+'" style="'+RW+'background:'+(i%2?'#bdbdca':'#c9c9d6')+'">'+sbox(p)+'<span style="position:absolute;left:234px;white-space:nowrap">'+p[3]+'</span><span class="stars" style="position:absolute;left:515px;top:0;font-size:25px;letter-spacing:0;text-shadow:0 0 1px rgba(0,0,0,.25)">'+st(p)+'</span><span style="position:absolute;right:248px;font-weight:400">'+p[8]+'</span><span style="position:absolute;left:733px;width:52px;text-align:center;font-weight:400">'+ageOf(p)+'</span><span style="position:absolute;right:26px;white-space:nowrap">'+fm(valOf(p))+'</span></div>'}).join('')+'<div style="height:60px"></div>';
+   +S.map(function(p,i){return sold(p)?'':'<div class="go" data-q="'+i+'" style="'+RW+'background:'+(i%2?'#bdbdca':'#c9c9d6')+'">'+sbox(p)+'<span style="position:absolute;left:234px;white-space:nowrap">'+p[3]+'</span><span class="stars" style="position:absolute;left:515px;top:0;font-size:25px;letter-spacing:0;text-shadow:0 0 1px rgba(0,0,0,.25)">'+st(p)+'</span><span style="position:absolute;right:248px;font-weight:400">'+p[8]+'</span><span style="position:absolute;left:733px;width:52px;text-align:center;font-weight:400">'+playerAge(p)+'</span><span style="position:absolute;right:26px;white-space:nowrap">'+fm(valOf(p))+'</span></div>'}).join('')+'<div style="height:60px"></div>';
   SA.insertAdjacentHTML('beforeend','<div id="salL" style="position:absolute;left:549px;top:175px;width:941px;height:749px;overflow-y:auto;scrollbar-width:none;color:#fff">'+h+'</div>');
   if(bk){var b=bk.cloneNode(true);b.onclick=function(){show('home')};SA.appendChild(b)}
   SA.querySelectorAll('[data-o]').forEach(function(e){e.onclick=function(){offerModal(OF[+e.dataset.o])}});
@@ -1918,10 +1951,10 @@ Object.keys(FACE_DEF).forEach(function(n){if(!FM[n])FM[n]=FACE_DEF[n]});
  window.APPLYOVD=function(){if(!window.CTEAM||!SQUADS[CTEAM[0]])return;SQUADS[CTEAM[0]].sq.forEach(function(p){if(OVD[p[3]]!=null)p[8]=String(OVD[p[3]])})};
  window.RESTOVD=function(){if(window.CTEAM&&SQUADS[CTEAM[0]])SQUADS[CTEAM[0]].sq.forEach(function(p){if(OVD0[p[3]]!=null)p[8]=String(OVD0[p[3]])});window.OVD={};window.OVD0={}};
  function weekProg(){if(!window.CTEAM||!SQUADS[CTEAM[0]])return;var f=1+(window.TLVL-1)*.1;SQUADS[CTEAM[0]].sq.forEach(function(p){if(sold(p))return;var G=growth(p),o=+p[8],ch=0;
-  if(G.a>=32){if(Math.random()<.012)ch=-1}else if(G.g>0&&o<G.mx){if(Math.random()<Math.min(.5,.014*(1+G.g/2)*f))ch=1}else if(G.a<=29&&o<G.mx&&Math.random()<.008*f)ch=1;
+  if(G.a>=32){if(Math.random()<.012)ch=-1}else if(G.g>0&&o<G.pa){if(Math.random()<Math.min(.5,.014*(1+G.g/2)*f))ch=1}else if(G.a<=29&&o<G.pa&&Math.random()<.008*f)ch=1;
   if(ch){if(OVD0[p[3]]==null)OVD0[p[3]]=o;p[8]=String(o+ch);OVD[p[3]]=o+ch}})}
  function bigStars(l){var o='';for(var k=0;k<5;k++){var f=Math.max(0,Math.min(1,Math.ceil(l/2)/2-k)),id='tg'+k;o+='<svg width="42" height="42" viewBox="0 0 40 40" style="margin-right:0"><defs><linearGradient id="'+id+'"><stop offset="'+(f*100)+'%" stop-color="#f7b500"/><stop offset="'+(f*100)+'%" stop-color="#c9c9d0"/></linearGradient></defs><path d="M20 2l5.5 12.5 13.5 1.3-10.2 9 3 13.3L20 31l-11.8 7.1 3-13.3L1 15.8l13.5-1.3z" fill="url(#'+id+')"/></svg>'}return o}
- function growth(p){var a=ageOf(p),o=+p[8],g=Math.max(0,27-a),h=hsh(p[3]+'pt'),mn=o+(g>0?g*2:0),mx=g>0?mn+Math.max(2,(30-a)*2)+h%8:mn+h%5;return {a:a,o:o,g:g,mn:Math.min(99,mn),mx:Math.min(99,mx)}}
+ function growth(p,stars){var a=playerAge(p),o=+p[8],pa=Math.max(o,playerPotential(p)),g=Math.max(0,pa-o),r=potentialRange(pa,stars||2.5,o);return {a:a,o:o,g:g,mn:r[0],mx:r[1],pa:pa}}
  function arrow(G){var gr='#3fbf4a';function ch(n){var s='';for(var i=0;i<n;i++)s+='<path d="M'+(2+i*7)+' 4l8 8-8 8" fill="none" stroke="'+gr+'" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>';return '<svg width="'+(12+n*7)+'" height="24" viewBox="0 0 '+(12+n*7)+' 24">'+s+'</svg>'}
   if(G.a>=32)return '<svg width="26" height="24" viewBox="0 0 26 24"><path d="M20 4l-9 8 9 8" fill="none" stroke="#d62828" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   if(G.g<=0)return '<svg width="26" height="24" viewBox="0 0 26 24"><rect x="3" y="10" width="20" height="4" rx="2" fill="#2aa8ee"/></svg>';
@@ -1937,7 +1970,7 @@ Object.keys(FACE_DEF).forEach(function(n){if(!FM[n])FM[n]=FACE_DEF[n]});
    :(L<20?'<div class="go" id="trUp" style="position:absolute;left:584px;top:32px;width:213px;height:63px;background:linear-gradient(90deg,#14307a,#0a1a4a);border-radius:4px;font-size:32px;font-weight:700;text-align:center;line-height:63px">MEJORAR</div>':'');
   var h='<div style="position:absolute;left:588px;top:31px;width:823px;height:190px;background:#2d2d58;border-radius:4px"><div style="position:absolute;left:26px;top:20px;font-size:28px;font-weight:700">Nivel de Entrenamiento</div><div style="position:absolute;left:26px;top:62px;display:flex;align-items:center;gap:0">'+bigStars(L)+'<span style="font-size:32px;margin-left:18px">'+L+'/20</span></div><div style="position:absolute;left:26px;top:152px;font-size:20px;font-weight:700">Cuando más alto sea el nivel, más rápido mejorarán tus jugadores.</div>'+(right?'<div style="position:absolute;left:0;top:0">'+right.replace('left:584px','left:584px')+'</div>':'')+'</div>'
    +'<div style="position:absolute;left:391px;top:257px;width:1180px;height:43px;background:#4a4a78;clip-path:polygon(38px 0,100% 0,100% 100%,0 100%);font-size:30px;font-weight:700;line-height:43px"><span style="position:absolute;left:234px">JUGADOR</span><span style="position:absolute;left:528px">EDAD</span><span style="position:absolute;left:639px;font-size:24px">VALORACIÓN</span><span style="position:absolute;right:38px">POTENCIAL</span></div>'
-   +S.map(function(p,i){var G=growth(p),st=SS(STR(+p[8]),'#f4f4f8');return '<div style="position:absolute;left:391px;top:'+(308+i*50.7)+'px;width:1180px;height:46.6px;background:'+(i%2?'#bdbdca':'#c9c9d6')+';border-bottom:4px solid #8f8fb0;clip-path:polygon(38px 0,100% 0,100% 100%,0 100%);color:#1c1c40;font-size:30px;font-weight:700;line-height:46px">'+sbox(p).replace('left:51px','left:54px')+'<span style="position:absolute;left:234px;white-space:nowrap">'+p[3]+'</span><span style="position:absolute;left:548px;width:70px;text-align:center;font-weight:400">'+G.a+'</span><span class="stars" style="position:absolute;left:622px;top:0;height:46px;display:flex;align-items:center;font-size:20px;line-height:1;letter-spacing:0">'+st+'</span><span style="position:absolute;left:720px;width:62px;text-align:right;font-weight:400">'+p[8]+'</span><span style="position:absolute;left:812px;top:11px;line-height:0">'+arrow(G)+'</span><span style="position:absolute;right:38px;font-weight:400">'+G.mn+' - '+G.mx+'</span></div>'}).join('');
+   +S.map(function(p,i){var G=growth(p,2.5),st=SS(STR(+p[8]),'#f4f4f8');return '<div style="position:absolute;left:391px;top:'+(308+i*50.7)+'px;width:1180px;height:46.6px;background:'+(i%2?'#bdbdca':'#c9c9d6')+';border-bottom:4px solid #8f8fb0;clip-path:polygon(38px 0,100% 0,100% 100%,0 100%);color:#1c1c40;font-size:30px;font-weight:700;line-height:46px">'+sbox(p).replace('left:51px','left:54px')+'<span style="position:absolute;left:234px;white-space:nowrap">'+p[3]+'</span><span style="position:absolute;left:548px;width:70px;text-align:center;font-weight:400">'+G.a+'</span><span class="stars" style="position:absolute;left:622px;top:0;height:46px;display:flex;align-items:center;font-size:20px;line-height:1;letter-spacing:0">'+st+'</span><span style="position:absolute;left:720px;width:62px;text-align:right;font-weight:400">'+p[8]+'</span><span style="position:absolute;left:812px;top:11px;line-height:0">'+arrow(G)+'</span><span style="position:absolute;right:38px;font-weight:400">'+G.mn+' - '+G.mx+'</span></div>'}).join('');
   var fy=308+S.length*50.7+22;
   h+='<div style="position:absolute;left:428px;top:'+fy+'px;width:1143px;height:68px;background:#2d2d58;font-size:28px;font-weight:700;line-height:68px"><span style="position:absolute;left:26px;top:0;height:68px;display:flex;align-items:center;gap:20px;white-space:nowrap">Evaluación de Potencial<span class="go" id="entI" style="width:36px;height:36px;border-radius:50%;background:#fff;color:#2d2d58;text-align:center;line-height:36px;font-size:26px;font-weight:700;margin-left:6px">i</span></span><span style="position:absolute;right:38px;top:0;height:68px;display:flex;align-items:center;gap:12px;white-space:nowrap"><span style="font-weight:400;opacity:.75">Ojeador:</span><span>Alberto Costa</span><span style="display:flex;align-items:center;font-size:24px;line-height:1;letter-spacing:0;position:static">'+SS(2.5,'#c9c9d0')+'</span></span></div><div style="position:absolute;left:0;top:'+(fy+100)+'px;width:1px;height:1px"></div>';
   ET.insertAdjacentHTML('beforeend','<div id="entL" style="position:absolute;left:0;top:175px;width:2000px;height:749px;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;color:#fff"><div style="position:relative;width:2000px;height:'+(fy+110)+'px">'+h+'</div></div>');
@@ -1959,13 +1992,13 @@ Object.keys(FACE_DEF).forEach(function(n){if(!FM[n])FM[n]=FACE_DEF[n]});
  function ri(a,b){return a+Math.floor(Math.random()*(b-a+1))}
  function cMax(){var ct=window.CLVL||1;return 9}
  function cName(){var all={};(SQUADS[CTEAM[0]]?SQUADS[CTEAM[0]].sq:[]).forEach(function(p){all[p[3]]=1});CANT.forEach(function(y){all[y.p[3]]=1});var n,t=0;do{n=FN[ri(0,FN.length-1)]+' '+LN[ri(0,LN.length-1)];t++}while(all[n]&&t<60);return n}
- function cGen(age){var L=window.CLVL||1,o=Math.round(36+L*1.6+ri(-5,5)),wk=Math.random()<L*.012,pos=POSS[ri(0,POSS.length-1)],mn=o+ri(2,5),mx=mn+ri(4,6+Math.round(L/2))+(wk?10:0);o=Math.min(90,o);
-  var st=function(){return Math.max(20,Math.min(97,o+ri(-14,12)))},gk=pos=='PO',v=[st(),st(),gk?'':st(),gk?'':st(),st(),gk?st():''];
-  var p=['',['PT','PT','PT','PT','BR','ES'][ri(0,5)],0,cName(),pos,SKN[ri(0,SKN.length-1)],v,0,String(o),''];p[1]='PT';p[7]=STR(o);
-  return {p:p,a:age||ri(17,19),mn:Math.min(99,mn),mx:Math.min(99,mx)}}
+ function cGen(age){var L=window.CLVL||1,o=Math.round(36+L*1.6+ri(-5,5)),wk=Math.random()<L*.012,pos=POSS[ri(0,POSS.length-1)];o=Math.min(90,o);
+  var st=function(){return Math.max(20,Math.min(97,o+ri(-14,12)))},gk=pos=='PO',v=[st(),st(),gk?'':st(),gk?'':st(),st(),gk?st():''];var ag=age||ri(17,19);var pa=Math.min(99,o+Math.max(2,(25-ag)*2)+ri(0,4)+(wk?ri(4,8):0));var r=potentialRange(pa,4.5,o);
+  var p=['',['PT','PT','PT','PT','BR','ES'][ri(0,5)],0,cName(),pos,SKN[ri(0,SKN.length-1)],v,0,String(o),''];p[1]='PT';p[7]=STR(o);p[11]=ag;p[12]=pa;
+  return {p:p,a:ag,mn:r[0],mx:r[1],pa:pa}}
  function cFill(){while(CANT.length<7)CANT.push(cGen())}
  window.CHUD=function(){var C=[].slice.call(document.querySelectorAll('#hin .card')).filter(function(c){return /^\s*Cantera/.test(c.textContent)})[0];if(!C)return;var st=C.querySelector('.stars[data-v]'),tx=[].slice.call(C.querySelectorAll('.t')).filter(function(e){return /\/20$/.test(e.textContent)})[0],sv=Math.ceil(window.CLVL/2)/2;if(st){st.dataset.v=sv;st.innerHTML=SS(sv,'#9a9ab8')}if(tx)tx.textContent=window.CLVL+'/20'};
- window.CSEASON=function(){var gone=CANT.filter(function(y){return y.a>=19});CANT=CANT.filter(function(y){return y.a<19});CANT.forEach(function(y){y.a++});window.CPM=0;window.ENDLOANS&&ENDLOANS();cFill();return gone.length};
+ window.CSEASON=function(){var gone=CANT.filter(function(y){return y.a>=19});CANT=CANT.filter(function(y){return y.a<19});CANT.forEach(function(y){y.a++;if(y.p)y.p[11]=y.a});window.CPM=0;window.ENDLOANS&&ENDLOANS();cFill();return gone.length};
  setTimeout(function(){try{window.APPLYCANT&&APPLYCANT();window.APPLYBUY&&APPLYBUY();MONEYSET();window.TRHUD&&TRHUD();window.CHUD&&CHUD()}catch(e){}},0);
  window.CTICK=function(){if(window.COBRA>0){window.COBRA--;if(window.COBRA==0)window.CLVL=Math.min(20,window.CLVL+1);window.CHUD()}};
  window.RESTCANT=function(){(window.CPN||[]).forEach(function(o){var S=SQUADS[o.t];if(S)S.sq=S.sq.filter(function(p){return p[3]!=o.p[3]})});window.CPN=[];window.CPM=0;window.CANT=[];window.CLVL=window.CL0();window.COBRA=0;window.CHUD&&CHUD()};
@@ -2036,11 +2069,11 @@ Object.keys(FACE_DEF).forEach(function(n){if(!FM[n])FM[n]=FACE_DEF[n]});
  function vl(o,a){var v=110000*Math.pow(1.22,o-54)*(a<24?1.25:a>29?.7:1);return v<2e5?Math.max(5000,Math.round(v/5000)*5000):v<1e6?Math.round(v/25000)*25000:Math.round(v/1e5)*1e5}
  function ccrest(name,w){var h=hsh(name),c1='hsl('+(h%360)+',55%,38%)',c2='hsl('+((h>>3)%360)+',60%,85%)';return '<div style="width:'+w+'px;height:'+w+'px;border-radius:50%;background:'+c2+';border:3px solid '+c1+';box-sizing:border-box;display:flex;align-items:center;justify-content:center;color:'+c1+';font-size:'+Math.round(w*.4)+'px;font-weight:700;line-height:1">'+name.replace(/[^A-ZÁÉÍÓÚ]/g,'').slice(0,2)+'</div>'}
  function POOLG(){if(window._FPOOL&&window._FPOOLT==CTEAM[0])return window._FPOOL;var r=rng(90210),L=[],used={},PV1=PVD[1],mine=CTEAM[0],oth=PV1.filter(function(t){return t[0]!=mine}),gk=Object.keys(NG);
-  for(var k in SQUADS){if(k==mine||!SQUADS[k].sq)continue;var tm=PV1.filter(function(t){return t[0]==k})[0];SQUADS[k].sq.forEach(function(p){used[p[3]]=1;var a=ageOf(p);L.push({p:p,a:a,club:k,t:tm,v:valOf(p),tl:r()<.12})})}
+  for(var k in SQUADS){if(k==mine||!SQUADS[k].sq)continue;var tm=PV1.filter(function(t){return t[0]==k})[0];SQUADS[k].sq.forEach(function(p){used[p[3]]=1;var a=playerAge(p);L.push({p:p,a:a,club:k,t:tm,v:valOf(p),tl:r()<.12})})}
   var POSS=['PO','PO','DF','DF','DFC','LI','LD','MC','MC','MCD','MCO','MI','MD','EI','ED','DC','DC'];
   for(var i=0;i<560;i++){var g=NG[gk[Math.floor(r()*gk.length)]],nat=g.c[Math.floor(r()*g.c.length)],nm,t=0;do{nm=g.f[Math.floor(r()*g.f.length)]+' '+g.l[Math.floor(r()*g.l.length)];t++}while(used[nm]&&t<30);if(used[nm])continue;used[nm]=1;
    var a=17+Math.floor(Math.pow(r(),1.15)*20),o=Math.round(38+Math.pow(r(),2.3)*48+(a>=22?2:-2));o=Math.max(38,Math.min(90,o));var pos=POSS[Math.floor(r()*POSS.length)],isg=pos=='PO',s=function(){return Math.max(20,Math.min(97,o+Math.round((r()-.5)*28)))},v=[s(),s(),isg?'':s(),isg?'':s(),s(),isg?s():''];
-   var p=['',nat,0,nm,pos,SK[Math.floor(r()*SK.length)],v,STR(o),String(o),''];
+   var p=['',nat,0,nm,pos,SK[Math.floor(r()*SK.length)],v,STR(o),String(o),''];p[12]=Math.min(99,o+Math.max(0,27-a)+Math.floor(r()*5));
    var cl,tm2=null;if(r()<.3){tm2=oth[Math.floor(r()*oth.length)];cl=tm2[0]}else cl=CLUBS[Math.floor(r()*CLUBS.length)];
    L.push({p:p,a:a,club:cl,t:tm2,v:vl(o,a),tl:r()<.3})}
   window._FPOOL=L;window._FPOOLT=mine;return L}
@@ -2094,7 +2127,7 @@ Object.keys(FACE_DEF).forEach(function(n){if(!FM[n])FM[n]=FACE_DEF[n]});
  window.APPLYBUY=function(){(window.BGT||[]).forEach(function(o){var S=SQUADS[o.t];if(S&&!S.sq.some(function(p){return p[3]==o.p[3]}))S.sq.push(o.p)})};
  window.RESTBUY=function(){(window.BGT||[]).forEach(function(o){var S=SQUADS[o.t];if(S)S.sq=S.sq.filter(function(p){return p[3]!=o.p[3]})});window.BGT=[];window.SCT={}};
  window.ENDLOANS=function(){var n=0;window.BGT=(window.BGT||[]).filter(function(o){if(!o.l)return true;var S=SQUADS[o.t];if(S)S.sq=S.sq.filter(function(p){return p[3]!=o.p[3]});n++;return false});return n};
- function potE(e){var p=e.p,o=+p[8],g=Math.max(0,27-e.a),h=hsh(p[3]+'pt'),mn=o+(g>0?g*2:0),mx=g>0?mn+Math.max(2,(30-e.a)*2)+h%8:mn+h%5;return [Math.min(99,mn),Math.min(99,mx)]}
+ function potE(e){var p=e.p,pa=playerPotential(p);return potentialRange(pa,2.5,+p[8])}
  function statsE(e){var p=e.p,gk=p[4]=='PO',L=gk?[['VEL',0],['PAS',1],['DEF',5],['RES',4]]:[['VEL',0],['PAS',1],['DISP',2],['ENT',3],['RES',4]],v=p[6]||[],sc=!!window.SCT[p[3]],lv=hsh(p[3]+'sc')%3,r=rng(hsh(p[3]+'k'));
   return L.map(function(a){var x=+v[a[1]],ok=x>=1;return [a[0],ok&&(sc||r()<[0,.35,.6][lv])?x:'?']})}
  function ppos(e){var ps=[e.p[4]];if(e.p[9]&&e.p[9]!=e.p[4])ps.push(e.p[9]);var two=ps.length>1,hh=two?27:42;return '<div style="width:58px">'+ps.map(function(x){return '<span style="display:block;width:58px;height:'+hh+'px;box-sizing:border-box;line-height:'+hh+'px;border-radius:4px;text-align:center;font-size:'+(two?17:21)+'px;font-weight:700;color:#1c1c40;background:'+pcol(x)+(two?';margin-bottom:3px':'')+'">'+x+'</span>'}).join('')+'</div>'}
