@@ -1,0 +1,321 @@
+{
+  "ondulado": {
+    "etiqueta": "Ondulado",
+    "origen": "referencia_peinados.jpg",
+    "caja_origen": [
+      59,
+      135,
+      218,
+      277
+    ],
+    "guia_x": 138,
+    "guia_y": 216,
+    "variante": "izquierda",
+    "escala_avatar": 0.823529,
+    "avatar": "avatar/pelos/ondulado.png",
+    "bruto": "pelos/ondulado.png",
+    "ajuste_y_avatar": -4
+  },
+  "mota": {
+    "etiqueta": "Mota",
+    "origen": "referencia_peinados.jpg",
+    "caja_origen": [
+      493,
+      134,
+      652,
+      239
+    ],
+    "guia_x": 573,
+    "guia_y": 216,
+    "variante": "izquierda",
+    "escala_avatar": 0.823529,
+    "avatar": "avatar/pelos/mota.png",
+    "bruto": "pelos/mota.png",
+    "ajuste_y_avatar": -4
+  },
+  "rastas": {
+    "etiqueta": "Rastas",
+    "origen": "referencia_peinados.jpg",
+    "caja_origen": [
+      923,
+      116,
+      1095,
+      252
+    ],
+    "guia_x": 1010,
+    "guia_y": 216,
+    "variante": "izquierda",
+    "escala_avatar": 0.823529,
+    "avatar": "avatar/pelos/rastas.png",
+    "bruto": "pelos/rastas.png",
+    "ajuste_y_avatar": -4
+  },
+  "trenzas": {
+    "etiqueta": "Trenzas",
+    "origen": "referencia_peinados.jpg",
+    "caja_origen": [
+      80,
+      354,
+      196,
+      439
+    ],
+    "guia_x": 138,
+    "guia_y": 427,
+    "variante": "izquierda",
+    "escala_avatar": 0.823529,
+    "avatar": "avatar/pelos/trenzas.png",
+    "bruto": "pelos/trenzas.png",
+    "ajuste_y_avatar": -4
+  },
+  "crew": {
+    "etiqueta": "Crew",
+    "origen": "referencia_peinados.jpg",
+    "caja_origen": [
+      714,
+      350,
+      831,
+      429
+    ],
+    "guia_x": 771,
+    "guia_y": 427,
+    "variante": "derecha",
+    "escala_avatar": 0.823529,
+    "avatar": "avatar/pelos/crew.png",
+    "bruto": "pelos/crew.png",
+    "ajuste_y_avatar": -4
+  },
+  "flequillo": {
+    "etiqueta": "Flequillo",
+    "origen": "referencia_peinados.jpg",
+    "caja_origen": [
+      945,
+      349,
+      1074,
+      442
+    ],
+    "guia_x": 1010,
+    "guia_y": 427,
+    "variante": "izquierda",
+    "escala_avatar": 0.823529,
+    "avatar": "avatar/pelos/flequillo.png",
+    "bruto": "pelos/flequillo.png",
+    "ajuste_y_avatar": -4
+  },
+  "rizadopuntas": {
+    "etiqueta": "Rizado",
+    "origen": "referencia_peinados.jpg",
+    "caja_origen": [
+      268,
+      553,
+      404,
+      640
+    ],
+    "guia_x": 335,
+    "guia_y": 638,
+    "variante": "derecha",
+    "escala_avatar": 0.823529,
+    "avatar": "avatar/pelos/rizadopuntas.png",
+    "bruto": "pelos/rizadopuntas.png",
+    "ajuste_y_avatar": -4
+  },
+  "melena": {
+    "etiqueta": "Melena",
+    "origen": "referencia_peinados.jpg",
+    "caja_origen": [
+      684,
+      555,
+      860,
+      705
+    ],
+    "guia_x": 771,
+    "guia_y": 638,
+    "variante": "derecha",
+    "escala_avatar": 0.823529,
+    "avatar": "avatar/pelos/melena.png",
+    "bruto": "pelos/melena.png",
+    "ajuste_y_avatar": -4
+  },
+  "afrofade": {
+    "etiqueta": "Afro fade",
+    "origen": "referencia_peinados.jpg",
+    "caja_origen": [
+      1141,
+      555,
+      1272,
+      644
+    ],
+    "guia_x": 1206,
+    "guia_y": 638,
+    "variante": "derecha",
+    "escala_avatar": 0.823529,
+    "avatar": "avatar/pelos/afrofade.png",
+    "bruto": "pelos/afrofade.png",
+    "ajuste_y_avatar": -4
+  },
+  "rapado_texturado": {
+    "etiqueta": "Rapado texturado",
+    "origen": "referencia_peinados2.png",
+    "caja_origen": [
+      275,
+      177,
+      398,
+      271
+    ],
+    "variante": "derecha",
+    "escala_avatar": 0.823529,
+    "margen_superior": 24,
+    "avatar": "avatar/pelos/rapado_texturado.png",
+    "bruto": "pelos/rapado_texturado.png"
+  },
+  "hightop": {
+    "etiqueta": "High top",
+    "origen": "referencia_peinados2.png",
+    "caja_origen": [
+      704,
+      160,
+      840,
+      272
+    ],
+    "variante": "derecha",
+    "escala_avatar": 0.823529,
+    "margen_superior": 24,
+    "avatar": "avatar/pelos/hightop.png",
+    "bruto": "pelos/hightop.png"
+  },
+  "afro_grande": {
+    "etiqueta": "Afro grande",
+    "origen": "referencia_peinados2.png",
+    "caja_origen": [
+      1118,
+      159,
+      1300,
+      319
+    ],
+    "variante": "derecha",
+    "escala_avatar": 0.823529,
+    "margen_superior": 24,
+    "avatar": "avatar/pelos/afro_grande.png",
+    "bruto": "pelos/afro_grande.png"
+  },
+  "tupe_lado": {
+    "etiqueta": "Tupé de lado",
+    "origen": "referencia_peinados2.png",
+    "caja_origen": [
+      465,
+      479,
+      603,
+      588
+    ],
+    "variante": "derecha",
+    "escala_avatar": 0.823529,
+    "margen_superior": 24,
+    "avatar": "avatar/pelos/tupe_lado.png",
+    "bruto": "pelos/tupe_lado.png"
+  },
+  "rizos_reflejos": {
+    "etiqueta": "Rizos reflejos",
+    "origen": "referencia_peinados2.png",
+    "caja_origen": [
+      933,
+      480,
+      1084,
+      587
+    ],
+    "variante": "derecha",
+    "escala_avatar": 0.823529,
+    "margen_superior": 24,
+    "avatar": "avatar/pelos/rizos_reflejos.png",
+    "bruto": "pelos/rizos_reflejos.png"
+  },
+  "rastas_largas": {
+    "etiqueta": "Rastas largas",
+    "origen": "ref_rastas_largas.png",
+    "caja_origen": [
+      400,
+      69,
+      673,
+      378
+    ],
+    "escala_avatar": 0.501395,
+    "margen_superior": 40,
+    "avatar": "avatar/pelos/rastas_largas.png"
+  },
+  "hacia_atras": {
+    "etiqueta": "Hacia atrás",
+    "origen": "ref_hacia_atras.png",
+    "caja_origen": [
+      44,
+      69,
+      310,
+      282
+    ],
+    "escala_avatar": 0.489083,
+    "margen_superior": 40,
+    "avatar": "avatar/pelos/hacia_atras.png"
+  },
+  "barba_espesa": {
+    "etiqueta": "Barba espesa",
+    "origen": "ref_barba_espesa.png",
+    "caja_origen": [
+      66,
+      152,
+      315,
+      356
+    ],
+    "escala_avatar": 0.518519,
+    "margen_superior": 0,
+    "avatar": "avatar/barbas/barba_espesa.png"
+  },
+  "ondulado_medio": {
+    "etiqueta": "Ondulado medio",
+    "origen": "ref_ondulado_medio.png",
+    "caja_origen": [
+      636,
+      155,
+      1099,
+      657
+    ],
+    "escala_avatar": 0.294737,
+    "margen_superior": 40,
+    "avatar": "avatar/pelos/ondulado_medio.png"
+  },
+  "trenzas_largas": {
+    "etiqueta": "Trenzas largas",
+    "origen": "ref_trenzas_largas.png",
+    "caja_origen": [
+      624,
+      147,
+      1118,
+      761
+    ],
+    "escala_avatar": 0.295515,
+    "margen_superior": 40,
+    "avatar": "avatar/pelos/trenzas_largas.png"
+  },
+  "texturizado_corto": {
+    "etiqueta": "Texturizado corto",
+    "origen": "ref_texturizado_corto.png",
+    "caja_origen": [
+      626,
+      147,
+      1083,
+      442
+    ],
+    "escala_avatar": 0.269231,
+    "margen_superior": 40,
+    "avatar": "avatar/pelos/texturizado_corto.png"
+  },
+  "librito": {
+    "etiqueta": "Librito",
+    "origen": "ref_librito.png",
+    "caja_origen": [
+      55,
+      134,
+      521,
+      440
+    ],
+    "escala_avatar": 0.26988,
+    "margen_superior": 40,
+    "avatar": "avatar/pelos/librito.png"
+  }
+}

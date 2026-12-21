@@ -1,0 +1,312 @@
+{
+  "referencia": "referencia.webp",
+  "cuerpo_base": {
+    "cuerpo": {
+      "archivo": "cuerpo_base.png",
+      "tamano": [
+        156,
+        251
+      ],
+      "caja_origen": [
+        70,
+        111,
+        226,
+        362
+      ]
+    },
+    "etiqueta": "Cuerpo base (front view)"
+  },
+  "cuerpo_overlay": {
+    "cuerpo": {
+      "archivo": "cuerpo_overlay.png",
+      "tamano": [
+        156,
+        251
+      ],
+      "caja_origen": [
+        271,
+        111,
+        427,
+        362
+      ]
+    },
+    "etiqueta": "Diarframe / overlay"
+  },
+  "cuerpo_flat": {
+    "cuerpo": {
+      "archivo": "cuerpo_flat.png",
+      "tamano": [
+        156,
+        252
+      ],
+      "caja_origen": [
+        471,
+        110,
+        627,
+        362
+      ]
+    },
+    "etiqueta": "Basic bae flat"
+  },
+  "cabezas": {
+    "muy_claro": {
+      "archivo": "cabezas/muy_claro.png",
+      "tamano": [
+        111,
+        129
+      ],
+      "caja_origen": [
+        698,
+        144,
+        809,
+        273
+      ],
+      "etiqueta": "Muy claro",
+      "archivo_avatar": "avatar/cabezas/muy_claro.png"
+    },
+    "melocoton_claro": {
+      "archivo": "cabezas/melocoton_claro.png",
+      "tamano": [
+        113,
+        129
+      ],
+      "caja_origen": [
+        818,
+        144,
+        931,
+        273
+      ],
+      "etiqueta": "Melocotón / claro",
+      "archivo_avatar": "avatar/cabezas/melocoton_claro.png"
+    },
+    "medio_calido": {
+      "archivo": "cabezas/medio_calido.png",
+      "tamano": [
+        112,
+        130
+      ],
+      "caja_origen": [
+        939,
+        144,
+        1051,
+        274
+      ],
+      "etiqueta": "Medio cálido",
+      "archivo_avatar": "avatar/cabezas/medio_calido.png"
+    },
+    "moreno": {
+      "archivo": "cabezas/moreno.png",
+      "tamano": [
+        113,
+        129
+      ],
+      "caja_origen": [
+        1059,
+        144,
+        1172,
+        273
+      ],
+      "etiqueta": "Moreno",
+      "archivo_avatar": "avatar/cabezas/moreno.png"
+    },
+    "oscuro": {
+      "archivo": "cabezas/oscuro.png",
+      "tamano": [
+        111,
+        129
+      ],
+      "caja_origen": [
+        1181,
+        144,
+        1292,
+        273
+      ],
+      "etiqueta": "Oscuro",
+      "archivo_avatar": "avatar/cabezas/oscuro.png"
+    }
+  },
+  "pelos": {
+    "rubio_cortina": {
+      "archivo": "pelos/rubio_cortina.png",
+      "tamano": [
+        113,
+        76
+      ],
+      "caja_origen": [
+        50,
+        521,
+        163,
+        597
+      ],
+      "etiqueta": "Rubio cortina",
+      "centro_x_origen": 106.5,
+      "ajuste_y_avatar": -4,
+      "archivo_avatar": "avatar/pelos/rubio_cortina.png"
+    },
+    "rapado": {
+      "archivo": "pelos/rapado.png",
+      "tamano": [
+        92,
+        59
+      ],
+      "caja_origen": [
+        182,
+        530,
+        274,
+        589
+      ],
+      "etiqueta": "Rapado",
+      "centro_x_origen": 227.5,
+      "ajuste_y_avatar": -4,
+      "archivo_avatar": "avatar/pelos/rapado.png"
+    },
+    "afro_corto": {
+      "archivo": "pelos/afro_corto.png",
+      "tamano": [
+        108,
+        81
+      ],
+      "caja_origen": [
+        294,
+        513,
+        402,
+        594
+      ],
+      "etiqueta": "Afro corto",
+      "centro_x_origen": 348.5,
+      "ajuste_y_avatar": -4,
+      "archivo_avatar": "avatar/pelos/afro_corto.png"
+    },
+    "tupe": {
+      "archivo": "pelos/tupe.png",
+      "tamano": [
+        97,
+        72
+      ],
+      "caja_origen": [
+        421,
+        520,
+        518,
+        592
+      ],
+      "etiqueta": "Tupé",
+      "centro_x_origen": 469.0,
+      "ajuste_y_avatar": -4,
+      "archivo_avatar": "avatar/pelos/tupe.png"
+    },
+    "recogido_mono": {
+      "archivo": "pelos/recogido_mono.png",
+      "tamano": [
+        95,
+        91
+      ],
+      "caja_origen": [
+        543,
+        512,
+        638,
+        603
+      ],
+      "etiqueta": "Recogido / moño",
+      "centro_x_origen": 589.5,
+      "ajuste_y_avatar": -4,
+      "archivo_avatar": "avatar/pelos/recogido_mono.png"
+    }
+  },
+  "barbas": {
+    "perilla_base": {
+      "archivo": "barbas/perilla_base.png",
+      "tamano": [
+        35,
+        30
+      ],
+      "caja_origen": [
+        857,
+        609,
+        892,
+        639
+      ],
+      "etiqueta": "Perilla base",
+      "centro_x_origen": 874.0,
+      "ajuste_y_avatar": -9,
+      "archivo_avatar": "avatar/barbas/perilla_base.png"
+    },
+    "barba_completa": {
+      "archivo": "barbas/barba_completa.png",
+      "tamano": [
+        90,
+        54
+      ],
+      "caja_origen": [
+        951,
+        586,
+        1041,
+        640
+      ],
+      "etiqueta": "Barba completa",
+      "centro_x_origen": 994.5,
+      "ajuste_y_avatar": -9,
+      "archivo_avatar": "avatar/barbas/barba_completa.png"
+    },
+    "bigote": {
+      "archivo": "barbas/bigote.png",
+      "tamano": [
+        35,
+        10
+      ],
+      "caja_origen": [
+        1098,
+        608,
+        1133,
+        618
+      ],
+      "etiqueta": "Bigote",
+      "centro_x_origen": 1115.5,
+      "ajuste_y_avatar": -9,
+      "archivo_avatar": "avatar/barbas/bigote.png"
+    },
+    "perilla_balbo": {
+      "archivo": "barbas/perilla_balbo.png",
+      "tamano": [
+        35,
+        31
+      ],
+      "caja_origen": [
+        1219,
+        609,
+        1254,
+        640
+      ],
+      "etiqueta": "Perilla Balbo",
+      "centro_x_origen": 1236.0,
+      "ajuste_y_avatar": -9,
+      "archivo_avatar": "avatar/barbas/perilla_balbo.png"
+    }
+  },
+  "alineacion": {
+    "plantilla": {
+      "x_superior": 526.0,
+      "y_guia": 586.5,
+      "escala_a_avatar": 1.033
+    },
+    "lienzo_avatar": [
+      180,
+      170
+    ],
+    "cabeza_en_avatar": {
+      "centro_x": 90,
+      "y_superior": 24
+    },
+    "ajustes_y_avatar": {
+      "rubio_cortina": -4,
+      "rapado": -4,
+      "afro_corto": -4,
+      "tupe": -4,
+      "recogido_mono": -4,
+      "perilla_base": -9,
+      "barba_completa": -9,
+      "bigote": -9,
+      "perilla_balbo": -9
+    },
+    "nota": "Los recortes de pelos y barbas se alinean a la cabeza plantilla (x_superior=526). En avatar/*.png ya estan colocados en el lienzo comun; los ajustes_y_avatar se aplican solo a esas capas."
+  }
+}

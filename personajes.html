@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Personajes · Head Manager</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#e9eff5;color:#1c2430;font-family:Roboto,"Segoe UI",Helvetica,Arial,sans-serif;padding:26px 20px 60px}
+  .wrap{max-width:1380px;margin:0 auto}
+  header{display:flex;align-items:baseline;justify-content:space-between;gap:20px;flex-wrap:wrap;margin:0 4px 22px}
+  header h1{font-size:24px;margin:0;letter-spacing:-.2px}
+  header p{margin:0;color:#5d6b7c;font-size:14px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  @media (max-width:980px){.grid{grid-template-columns:1fr}}
+  .panel{background:#f7fafd;border:1px solid #d4dee9;border-radius:14px;box-shadow:0 2px 8px rgba(30,50,80,.06);overflow:hidden}
+  .panel>h2{font-size:14px;letter-spacing:.4px;margin:0;padding:13px 18px;background:#e2eaf3;border-bottom:1px solid #d4dee9;font-weight:700}
+  .panel .body{padding:14px 16px 18px}
+  .g{display:flex;flex-wrap:wrap;gap:14px 10px;justify-content:center;align-items:flex-start}
+  .c{width:132px;text-align:center}
+  .c.wide{width:188px}
+  .c.sm{width:104px}
+  .c.xs{width:94px}
+  .c svg{display:block;margin:0 auto;max-width:100%;height:auto}
+  .c b{display:block;margin-top:3px;font-size:13px;font-weight:600;line-height:1.25}
+  .c i{display:block;font-style:normal;font-size:11px;color:#6b7889;line-height:1.3}
+  .sw{width:28px;height:28px;border-radius:5px;border:1px solid rgba(40,30,20,.35);margin:7px auto 0}
+  .full{grid-column:1/-1}
+  .note{font-size:12px;color:#687687;margin:12px 2px 0;line-height:1.45}
+  .rand .c{width:150px}
+  code{background:#e4ebf3;border-radius:4px;padding:1px 5px;font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Personajes · Head Manager</h1>
+    <p>Generador <code>personajeSVG()</code> · hoja de referencia: cuerpo chibi, 5 pieles, 5 peinados (+ calvo), 5 vellos</p>
+  </header>
+
+  <div class="grid">
+    <section class="panel">
+      <h2>1. CUERPO BASE (MODELO NEUTRO)</h2>
+      <div class="body"><div class="g" id="base"></div></div>
+    </section>
+
+    <section class="panel">
+      <h2>2. PALETA DE TONOS DE PIEL</h2>
+      <div class="body"><div class="g" id="piel"></div></div>
+    </section>
+
+    <section class="panel">
+      <h2>3. CAPA DE PEINADOS (HAIR ASSETS)</h2>
+      <div class="body"><div class="g" id="pelo"></div></div>
+    </section>
+
+    <section class="panel">
+      <h2>4. CAPA DE VELLO FACIAL (FACIAL HAIR ASSETS)</h2>
+      <div class="body"><div class="g" id="barba"></div></div>
+    </section>
+
+    <section class="panel full rand">
+      <h2>5. MEZCLAS ALEATORIAS (<code>personajeAleatorio(semilla)</code>)</h2>
+      <div class="body"><div class="g" id="rand"></div></div>
+    </section>
+  </div>
+
+  <p class="note">Los bustos de las secciones 2, 3 y 4 usan <code>{busto:true}</code>. La sección 5 usa <code>personajeAleatorio(semilla)</code>, que devuelve opciones listas para <code>personajeSVG()</code>. El cuerpo base de la sección 1 es <code>{piel:'melocoton', pelo:'calvo', barba:'ninguna'}</code> con la equipación por defecto.</p>
+</div>
+
+<script src="personajes.js"></script>
+<script>
+var HAIRNOM = {cortinas:'Rubio cortina', rapado:'Rapado', afrocorto:'Afro corto', tupe:'Tupé', mono:'Recogido / moño', calvo:'Calvo'};
+var BEARDNOM = {ninguna:'Sin vello', perilla:'Perilla base', barba:'Barba completa', bigote:'Bigote', balbo:'Perilla Balbo'};
+var SKINNOM = {muyclaro:'Muy claro', melocoton:'Claro', medio:'Medio cálido', moreno:'Moreno', oscuro:'Oscuro'};
+
+function card(nombre, sub, svg, ancho, extra) {
+  return '<div class="c' + (ancho || '') + '">' + svg + '<b>' + nombre + '</b>'
+    + (sub ? '<i>' + sub + '</i>' : '') + (extra || '') + '</div>';
+}
+function set(id, html) { document.getElementById(id).innerHTML = html; }
+
+/* 1. cuerpo base */
+set('base',
+  card('Modelo neutro', 'calvo · sin vello', personajeSVG({piel:'melocoton', pelo:'calvo', barba:'ninguna', ancho:190}), ' wide')
+  + card('Con peinado', 'afro corto', personajeSVG({piel:'melocoton', pelo:'afrocorto', barba:'ninguna', ancho:190}), ' wide')
+  + card('Con vello', 'rapado · barba completa', personajeSVG({piel:'melocoton', pelo:'rapado', barba:'barba', ancho:190}), ' wide')
+);
+
+/* 2. paleta de piel */
+var pieles = ['muyclaro','melocoton','medio','moreno','oscuro'];
+set('piel', pieles.map(function (k) {
+  return '<div class="c sm">' + personajeSVG({piel:k, pelo:'calvo', barba:'ninguna', busto:true, ancho:120})
+    + '<div class="sw" style="background:' + PIELES[k] + '"></div><b>' + SKINNOM[k] + '</b></div>';
+}).join(''));
+
+/* 3. peinados */
+set('pelo', PELOS.map(function (k) {
+  return card(HAIRNOM[k], '', personajeSVG({piel:'medio', pelo:k, barba:'ninguna', busto:true, ancho:150}), ' xs');
+}).join(''));
+
+/* 4. vello facial */
+set('barba', BARBAS.map(function (k) {
+  return card(BEARDNOM[k], '', personajeSVG({piel:'medio', pelo:'calvo', barba:k, busto:true, ancho:150}), ' sm');
+}).join(''));
+
+/* 5. mezclas aleatorias */
+var mezclas = '';
+for (var i = 0; i < 12; i++) {
+  var r = personajeAleatorio(i * 7 + 3);
+  mezclas += card('Mezcla ' + (i + 1), HAIRNOM[r.pelo] + ' · ' + BEARDNOM[r.barba],
+    personajeSVG(Object.assign({ancho:150}, r)));
+}
+set('rand', mezclas);
+</script>
+</body>
+</html>
