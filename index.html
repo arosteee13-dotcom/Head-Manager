@@ -330,13 +330,13 @@ html,body{width:100%;height:100%;height:100dvh;background:radial-gradient(ellips
 </div>
 </div>
 <script>
-function fit(){var st=document.getElementById('stage'),vw=(window.visualViewport&&window.visualViewport.width)||window.innerWidth,vh=(window.visualViewport&&window.visualViewport.height)||window.innerHeight;
+function fit(){var st=document.getElementById('stage'),vw=window.innerWidth,vh=window.innerHeight;
  var sx=vw/2000,sy=vh/924,s=Math.min(sx,sy);
  /* En móviles con proporción parecida a la del juego, llenar toda la pantalla recortando solo el margen sobrante. */
  if(Math.max(sx,sy)/Math.min(sx,sy)<=1.08)s=Math.max(sx,sy);
  st.style.transform='scale('+s+')';st.style.left=((vw-2000*s)/2)+'px';st.style.top=((vh-924*s)/2)+'px'}
 addEventListener('resize',fit);addEventListener('orientationchange',function(){setTimeout(fit,220)});addEventListener('pageshow',fit);addEventListener('load',fit);
-if(window.visualViewport){window.visualViewport.addEventListener('resize',fit);window.visualViewport.addEventListener('scroll',fit)}
+
 setTimeout(fit,60);fit();
 /* Velocidad global de las animaciones: 0.55 = un 45% más rápidas. */
 window.ANIM_SPEED=0.55;
