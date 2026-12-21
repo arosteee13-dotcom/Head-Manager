@@ -2,14 +2,14 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Head Manager</title>
 <script src="banderas.js"></script>
 <script src="personajes.js"></script>
 <script src="editor_datos.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{width:100%;height:100%;background:#000;overflow:hidden;font-family:Roboto,"Segoe UI",Helvetica,Arial,sans-serif;color:#fff}
+html,body{width:100%;height:100%;height:100dvh;background:radial-gradient(ellipse 120% 80% at 50% 115%,#2431a0 0,#070a42 62%,#05062e 100%);overflow:hidden;font-family:Roboto,"Segoe UI",Helvetica,Arial,sans-serif;color:#fff}
 /* Escenario fijo 2000x924, escalado para caber en pantalla */
 #stage{position:absolute;left:0;top:0;width:2000px;height:924px;transform-origin:0 0;background:#10125a;overflow:hidden}
 .abs{position:absolute}
@@ -330,9 +330,14 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden;font-family:Rob
 </div>
 </div>
 <script>
-function fit(){var s=Math.min(innerWidth/2000,innerHeight/924),st=document.getElementById('stage');
-st.style.transform='scale('+s+')';st.style.left=(innerWidth-2000*s)/2+'px';st.style.top=(innerHeight-924*s)/2+'px'}
-addEventListener('resize',fit);fit();
+function fit(){var st=document.getElementById('stage'),vw=(window.visualViewport&&window.visualViewport.width)||window.innerWidth,vh=(window.visualViewport&&window.visualViewport.height)||window.innerHeight;
+ var sx=vw/2000,sy=vh/924,s=Math.min(sx,sy);
+ /* En móviles con proporción parecida a la del juego, llenar toda la pantalla recortando solo el margen sobrante. */
+ if(Math.max(sx,sy)/Math.min(sx,sy)<=1.08)s=Math.max(sx,sy);
+ st.style.transform='scale('+s+')';st.style.left=((vw-2000*s)/2)+'px';st.style.top=((vh-924*s)/2)+'px'}
+addEventListener('resize',fit);addEventListener('orientationchange',function(){setTimeout(fit,220)});addEventListener('pageshow',fit);addEventListener('load',fit);
+if(window.visualViewport){window.visualViewport.addEventListener('resize',fit);window.visualViewport.addEventListener('scroll',fit)}
+setTimeout(fit,60);fit();
 var CUR='home',NEWSLOT=-1;
 function stag(els,kf,step,dur,max){[].slice.call(els).slice(0,max||16).forEach(function(e,i){if(e.animate)e.animate(kf,{duration:dur,delay:i*step,easing:'cubic-bezier(.22,.8,.3,1)',fill:'backwards'})})}
 var ENTER={
