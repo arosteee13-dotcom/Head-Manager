@@ -2,7 +2,7 @@
    Uso: flagSVG('ES', 48) -> cadena <svg>. Códigos en PAISES; FLAGS[codigo]() devuelve el dibujo interior.
    Extraído de FCF Futsal. CSS recomendado: .flag{display:inline-block;vertical-align:middle;border-radius:2px;border:1px solid rgba(255,255,255,.25)} */
 var PAISES = {
-  ES:'España', PT:'Portugal', FR:'Francia', IT:'Italia', DE:'Alemania', NL:'Países Bajos', BE:'Bélgica', IE:'Irlanda',
+  ES:'España', SC:'Escocia', EN:'Inglaterra', PT:'Portugal', FR:'Francia', IT:'Italia', DE:'Alemania', NL:'Países Bajos', BE:'Bélgica', IE:'Irlanda',
   AT:'Austria', CH:'Suiza', SE:'Suecia', NO:'Noruega', DK:'Dinamarca', FI:'Finlandia', IS:'Islandia', PL:'Polonia',
   CZ:'Chequia', SK:'Eslovaquia', HU:'Hungría', RO:'Rumanía', BG:'Bulgaria', GR:'Grecia', HR:'Croacia', RS:'Serbia',
   SI:'Eslovenia', RU:'Rusia', UA:'Ucrania', TR:'Turquía', IL:'Israel', LT:'Lituania', LV:'Letonia', EE:'Estonia',
@@ -85,6 +85,8 @@ var FLAGS = {
   /* Europa */
   EU:function(){ var g='<rect width="30" height="20" fill="#003399"/>'; for(var i=0;i<12;i++){var a=i*Math.PI/6;g+='<circle cx="'+(15+6.5*Math.cos(a)).toFixed(2)+'" cy="'+(10+6.5*Math.sin(a)).toFixed(2)+'" r="1.1" fill="#FFCC00"/>';} return g; },
   ES:function(){ return fH(['#AA151B','#F1BF00','#AA151B'],[1,2,1]); },
+  EN:function(){ return '<rect width="30" height="20" fill="#fff"/><path d="M13 0h4v8h13v4H17v8h-4v-8H0V8h13z" fill="#CE1124"/>'; },
+  SC:function(){ return '<rect width="30" height="20" fill="#005EB8"/><path d="M0 0L30 20M30 0L0 20" stroke="#fff" stroke-width="4"/>'; },
   PT:function(){ return fV(['#046A38','#DA291C'],[2,3]) + fC(12,10,3.1,'#FFE900'); },
   FR:function(){ return fV(['#0055A4','#FFFFFF','#EF4135']); },
   IT:function(){ return fV(['#009246','#FFFFFF','#CE2B37']); },
