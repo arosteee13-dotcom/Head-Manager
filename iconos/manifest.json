@@ -1,0 +1,12 @@
+{
+  "name": "Head Manager",
+  "short_name": "Head Manager",
+  "start_url": "./index.html",
+  "display": "fullscreen",
+  "background_color": "#0f1450",
+  "theme_color": "#0f1450",
+  "icons": [
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon.svg", "sizes": "any", "type": "image/svg+xml"}
+  ]
+}

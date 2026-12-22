@@ -27,8 +27,8 @@ Los roles se pueden abrir desde **Gestión del equipo → ROLES** o desde la tar
 ## Estructura
 
 - `index.html`: juego completo.
-- `banderas.js`: banderas de países.
-- `personajes.js`: avatares incrustados.
+- `js/`: scripts (banderas, caras, datos del editor, avatares incrustados).
+- `paginas/`: partido, fichajes, guía de equipaciones y herramienta de personajes.
+- `iconos/`: icono y manifest de la app.
 - `recortes/`: recursos gráficos de los avatares.
-- `editor_datos.js`: datos del editor.
-- `personajes.html`: herramienta auxiliar de personajes.
+- `pruebas/`: páginas de prueba (no se suben al repositorio).
