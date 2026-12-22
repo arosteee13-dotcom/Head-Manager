@@ -151,7 +151,7 @@ def main():
     }
 
     payload = json.dumps(personajes, ensure_ascii=False, separators=(",", ":"))
-    with open("personajes.js", "w", encoding="utf-8") as out:
+    with open("js/personajes.js", "w", encoding="utf-8") as out:
         out.write("/* personajes.js — generado por recortes/empaquetar_personajes.py.\n")
         out.write("   Todos los recortes de personajes van incrustados en este único archivo. */\n")
         out.write("window.PERSONAJES=" + payload + ";\n")
@@ -171,7 +171,7 @@ def main():
     total = sum(os.path.getsize(path) for path in files)
     print("Archivos incrustados: %d" % len(files))
     print("Tamaño de los recortes: %.2f MB" % (total / 1024 / 1024))
-    print("Tamaño de personajes.js: %.2f MB" % (os.path.getsize("personajes.js") / 1024 / 1024))
+    print("Tamaño de personajes.js: %.2f MB" % (os.path.getsize("js/personajes.js") / 1024 / 1024))
 
 
 if __name__ == "__main__":
