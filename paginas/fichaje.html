@@ -702,6 +702,12 @@ function dePie(pose,m){
  const detras=br.map(clase).join('')+mg.map((x,i)=>alto[i]?clase(x,i):'').join(''), delante=mg.map((x,i)=>alto[i]?'':clase(x,i)).join('');
  return `${c.piernas}${c.cadera}${detras}${testaF(m)}${c.tronco}${delante}${peloF()}`;
 }
+/* MVP del torneo: el mismo cuerpo, con los brazos girados desde el hombro para sujetar el trofeo */
+function figuraMvp(trofeo){
+ const c=cuerpo(true), gira=x=>{const i=x.indexOf('<g transform="translate(752,0) scale(-1,1)">');return [x.slice(0,i),x.slice(i)].map(y=>y.replace(/class="brazo( manga)?"/,'transform="rotate(-40)"')).join('')};
+ const s=PIELES[E.piel], mano=x=>`<ellipse cx="${x}" cy="932" rx="30" ry="34" fill="${s}" stroke="${oscuro(s,.48)}" stroke-width="9"/>`;
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -90 772 1260" width="772" height="1260">${c.piernas}${c.cadera}${testaF('4')}${c.tronco}${gira(c.antebrazos)}${gira(c.mangas)}${peloF()}<g transform="translate(376,1000) scale(1.22) translate(-376,-952)">${trofeo}</g>${mano(314)}${mano(438)}</svg>`;
+}
 function destello(x,y,t,r){
  return `<g transform="translate(${x},${y})"><g class="flash" style="animation-delay:${t}s"><circle r="${r*.45}" fill="#fff" opacity=".85"/><path d="M0,${-r} L${r*.13},${-r*.13} L${r},0 L${r*.13},${r*.13} L0,${r} L${-r*.13},${r*.13} L${-r},0 L${-r*.13},${-r*.13} Z" fill="#fff"/></g></g>`;
 }
@@ -1079,6 +1085,7 @@ if(location.hash==='#juego'){(function(){
    diseno:'lisa',c1:x.c1,c2:x.c2,mangas:x.c1,cuello:x.c2,pantalon:x.c2,medias:x.c1,franja:x.c2,detPantalon:x.c1,
    nombre:x.nombre||'',dorsal:x.dorsal||'',club:x.club||'',nombreE:x.nombreE||'',escudo:x.escudo||undefined};
   const k=x.kit;if(k){const {d,visit:v,...r}=k;Object.assign(E,r,{diseno:DIS[d]?d:'lisa'});if(v)E.visitante={...v,diseno:DIS[v.d]?v.d:'lisa'}}
+  if(d.mvp){parent.postMessage({fichaje:'mvp',id:d.mvp.id,svg:figuraMvp(d.mvp.trofeo)},'*');return}
   cola=d.tipos.slice();siguiente()});
  // primer toque: salta al final; el segundo pasa a la siguiente
  let visto=null;
