@@ -40,6 +40,8 @@ La pantalla de simulación reutiliza la cabecera normal del club y la misma tabl
 - **Simular hasta el final de la temporada:** fila dorada al final del calendario para simular la temporada completa.
 - **Botón `i`:** abre la ayuda con la instrucción de uso.
 
+Durante la simulación, la clasificación de la liga reutiliza la misma tabla y los mismos colores que la pantalla de Clasificaciones, incluidas las franjas de zona (Europa, descenso, etc.).
+
 La simulación se puede detener en cualquier momento y, al continuar, vuelve al calendario.
 
 ## Estructura
