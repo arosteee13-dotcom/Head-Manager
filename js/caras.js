@@ -454,24 +454,31 @@ function expresion(piel,m){
 const cache={};
 // data: URI para que los ids de cada SVG no choquen entre caras
 window.CARASVG=function(f,player){
- const k=[f.piel,f.pelo,f.color,f.barba,f.colorBarba,f.moral].join('|')+(player?'|p':'');
+ const k=[f.piel,f.pelo,f.color,f.barba,f.colorBarba,f.moral,f.gafas,f.cinta,f.coleta].join('|')+(player?'|p':'');
  if(!cache[k]){
   const cam=String(f.pelo).replace(/_(\w)/g,(m,c)=>c.toUpperCase()), pe=PEINADO_ID[f.pelo]||cam, ba=BARBA_ID[f.barba]||f.barba;
   const piel=PIELES[PIEL_ID[f.piel]??1], L=capasCabeza(piel);
   const longHair=(f.pelo==='trenzas_largas'||f.pelo==='rastas_largas');
   const vb=player?(longHair?'-259 -300 1270 1200':'-195 -300 1143 1080'):'-44 -112 840 793';
-  cache[k]='data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+vb+'" width="360" height="340">'+(f.moral?expresion(piel,f.moral).replace(/<g id="cuello">[\s\S]*?<\/g>(?=<g id="|$)/,''):L.orejas+L.base+L.cejas+L.ojos+L.nariz+L.boca)+barba(ba in BARBAS?ba:'sin',f.colorBarba)+pelo(PEINADOS[pe]?pe:'crew',f.color)+'</svg>');
+  cache[k]='data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+vb+'" width="360" height="340">'+(f.coleta?'<path d="M610 470Q735 500 712 610Q700 700 748 745Q640 750 632 640Q628 570 590 540Z" fill="'+f.color+'" stroke="#000" stroke-opacity=".45" stroke-width="10" stroke-linejoin="round"/>':'')+(f.moral?expresion(piel,f.moral).replace(/<g id="cuello">[\s\S]*?<\/g>(?=<g id="|$)/,''):L.orejas+L.base+L.cejas+L.ojos+L.nariz+L.boca)+barba(ba in BARBAS?ba:'sin',f.colorBarba)+pelo(PEINADOS[pe]?pe:'crew',f.color)+(f.gafas?GAFAS:'')+(f.cinta?'<path d="M104 268Q376 182 648 268" fill="none" stroke="#f2f2f2" stroke-width="44"/>':'')+'</svg>');
  }
  return cache[k];
 };
 window.CARASVG_FIT=function(f){return window.CARASVG(f,true)};
+const GAFAS='<g fill="none" stroke="#2a2f3a" stroke-width="13" stroke-linejoin="round"><rect x="176" y="362" width="134" height="112" rx="40"/><rect x="442" y="362" width="134" height="112" rx="40"/><path d="M310 405Q376 380 442 405M176 400L112 390M576 400L640 390"/></g>';
+const GAFASSOL='<g stroke="#15171d" stroke-width="13" stroke-linejoin="round"><g fill="#171b26"><path d="M172 368H312V420Q306 480 244 480Q178 480 172 420Z"/><path d="M440 368H580V420Q574 480 508 480Q446 480 440 420Z"/></g><path fill="none" d="M312 392Q376 368 440 392M172 390L112 385M580 390L640 385"/><path fill="none" stroke="#fff" stroke-width="10" opacity=".35" d="M198 398L228 398M466 398L496 398"/></g>';
+const osc=(h,k)=>'#'+[1,3,5].map(i=>Math.round(parseInt(h.substr(i,2),16)*k).toString(16).padStart(2,'0')).join('');
+/* gorra o gorro: tapa el pelo de arriba, los lados siguen asomando */
+function tocado(tipo,c){const l=osc(c,.55);
+ if(tipo==='gorra')return `<g stroke="${l}" stroke-width="11" stroke-linejoin="round"><path d="M88 268C80 90 210-10 376-10S672 90 664 268Q376 205 88 268Z" fill="${c}"/><path fill="none" d="M376-8V222M376-8Q235 50 225 235M376-8Q517 50 527 235" stroke-width="7"/><ellipse cx="376" cy="-10" rx="26" ry="14" fill="${c}"/><path d="M104 262Q376 178 648 262Q690 292 640 312Q376 232 112 312Q62 292 104 262Z" fill="${osc(c,.8)}"/></g>`;
+ return `<g stroke="${l}" stroke-width="11" stroke-linejoin="round">${tipo==='pompon'?`<circle cx="376" cy="-42" r="62" fill="${osc(c,.85)}"/>`:''}<path d="M92 250C76 80 210-20 376-20S676 80 660 250Z" fill="${c}"/><path d="M76 190Q376 130 676 190L668 292Q376 232 84 292Z" fill="${osc(c,.82)}"/><path fill="none" stroke-width="7" d="M150 186V262M225 172V248M300 163V240M376 160V237M452 163V240M527 172V248M602 186V262"/></g>`;}
 window.CARAS_LAYERS=function(f){
  const cam=String(f.pelo).replace(/_(\w)/g,(m,c)=>c.toUpperCase()), pe=PEINADO_ID[f.pelo]||cam, ba=BARBA_ID[f.barba]||f.barba;
  const L=capasCabeza(PIELES[PIEL_ID[f.piel]??1]);
  return {
   cabeza:L.cuello+L.orejas+L.base+L.cejas+L.ojos+L.nariz+L.boca,
   barba:barba(ba in BARBAS?ba:'sin',f.colorBarba),
-  pelo:pelo(PEINADOS[pe]?pe:'crew',f.color)
+  pelo:(f.tocado?'<clipPath id="bajo"><rect x="-200" y="278" width="1200" height="900"/></clipPath><g clip-path="url(#bajo)">'+pelo(PEINADOS[pe]?pe:'crew',f.color)+'</g>':pelo(PEINADOS[pe]?pe:'crew',f.color))+(f.gafas?(f.gafas==='sol'?GAFASSOL:GAFAS):'')+(f.tocado?tocado(f.tocado,f.tocadoColor||'#1b2a56'):'')
  };
 };
 })();
