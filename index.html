@@ -5778,6 +5778,30 @@ ensureScreen();wireHub();renderHubRole(window.CTEAM||null);
    return '<path d="M316,706 L398,690 L396,716 L436,706 L436,950 L316,950 Z" fill="#f6f7fb" '+O+'/>'
     +'<path d="M398,694 L433,712 L433,842 L390,880 L404,800 L372,748 Z" fill="'+c+'"/><path d="M322,842 L362,736 L384,752 L346,842 Z" fill="'+c+'"/>'
     +'<rect x="330" y="852" width="62" height="24" rx="4" fill="'+r+'"/><g font-family="Arial Narrow,Arial" font-weight="900" font-size="23" fill="#101d52" text-anchor="middle"><text x="376" y="906">HOMEM</text><text x="376" y="936">DO JOGO</text></g>'}
+     if(comp==='tl'){var E2=TOTSTATE.season||SEASONLBL(),K='fill="none" stroke="#0d0d10" stroke-width="7" stroke-linejoin="miter"';
+    return '<rect x="314" y="662" width="124" height="236" rx="5" fill="#8c1f27" fill-opacity=".82" stroke="#e9eef2" stroke-width="5"/>'
+     +'<path d="M320,690 L332,672 L338,688 L352,670 M360,674 L392,708 M392,694 V709 H377 M322,704 l14,14 m0,-14 l-14,14" '+K+'/>'
+     +'<path d="M322,872 L342,846 L342,866 L364,838 M386,842 l26,28 m0,-28 l-26,28 M412,848 L434,822 M326,890 H348" '+K+'/>'
+     +'<circle cx="376" cy="732" r="34" fill="none" stroke="#fff" stroke-width="8"/><path d="M392,708 L366,729 L378,732 L348,772 L392,738 L379,735 L404,714 H386 Z" fill="#fff" stroke="#8c1f27" stroke-width="2"/>'
+     +'<g font-family="Arial Narrow,Arial" font-weight="900" text-anchor="middle"><text x="376" y="796" font-size="17" fill="#fff" textLength="88" lengthAdjust="spacingAndGlyphs">TAÇA DA LIGA</text><rect x="340" y="803" width="72" height="20" fill="#fff"/><text x="376" y="819" font-size="17" fill="#15151a" textLength="62" lengthAdjust="spacingAndGlyphs">PLACARD</text></g>'
+     +'<rect x="302" y="894" width="148" height="62" rx="4" fill="#101014" '+O.replace('7','3')+'/><g font-family="Arial Narrow,Arial" fill="#fff" text-anchor="middle" font-weight="700"><text x="376" y="908" font-size="12">FINAL</text><text x="376" y="919" font-size="8" textLength="124" lengthAdjust="spacingAndGlyphs">TAÇA DA LIGA PLACARD '+E2+'</text><text x="376" y="932" font-size="9">PRÉMIO</text><text x="376" y="949" font-size="17" font-weight="900" textLength="132" lengthAdjust="spacingAndGlyphs">MELHOR JOGADOR</text></g>'}
+  if(comp==='su'){var R='#d8232a',S='#b9bfc6',q=function(x,y){return '<path d="M'+x+','+y+'h20v17q0,10 -10,14q-10,-4 -10,-14z" fill="'+R+'" stroke="#8f1218" stroke-width="2"/>'};
+    return '<path d="M304,668 L448,656 V770 Q448,830 376,872 Q304,830 304,770 Z" fill="#f4f6f8" fill-opacity=".88" stroke="'+R+'" stroke-width="9" stroke-linejoin="round"/>'
+     +'<path fill-rule="evenodd" d="M312,678 L440,668 V772 Q440,822 376,860 Q312,822 312,772 Z M334,696 V770 Q334,806 376,834 Q418,806 418,770 V690 Z" fill="'+S+'" '+O.replace('7','4')+'/>'
+     +'<path d="M318,686 V772 Q320,816 376,850" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="5"/>'
+     +q(366,704)+q(340,737)+q(366,737)+q(392,737)+q(366,770)
+     +'<path d="M346,856 H406 L414,924 H338 Z" fill="'+S+'" '+O.replace('7','4')+'/><path d="M359,872 H393 V890 Q393,904 376,910 Q359,904 359,890 Z" fill="none" stroke="'+R+'" stroke-width="3"/><text x="376" y="893" text-anchor="middle" font-family="Arial Narrow,Arial" font-weight="900" font-size="10" fill="'+R+'">SAGRES</text>'
+     +'<path d="M318,924 H434 L450,956 H302 Z" fill="#cfd4da" '+O.replace('7','4')+'/><text x="376" y="945" text-anchor="middle" font-family="Arial Narrow,Arial" font-weight="900" font-size="11" fill="#2b2f36" textLength="128" lengthAdjust="spacingAndGlyphs">HOMEM DO JOGO SAGRES</text>'}
+  if(comp==='co'){var E=TOTSTATE.season||SEASONLBL(),V='#b58ab0',Z='#a9c6cc',sh=function(x,y){return '<path d="M'+x+','+y+'h13v11q0,7 -6.5,9q-6.5,-2 -6.5,-9z" fill="#fff"/>'};
+    return '<rect x="310" y="666" width="132" height="286" rx="3" fill="#eceef1" '+O.replace('7','5')+'/><clipPath id="tz"><rect x="313" y="669" width="126" height="280"/></clipPath><g clip-path="url(#tz)">'
+     +'<path d="M439,676 V722 L346,815 H313 V790 Z" fill="'+V+'" opacity=".75"/><path d="M439,748 V778 L346,871 H316 Z" fill="'+Z+'"/><path d="M439,806 V900 H346 Z" fill="'+Z+'" opacity=".8"/><path d="M346,818 H420 L346,892 Z" fill="'+V+'" opacity=".85"/>'
+     /* cruz de Cristo */
+     +'<path d="M356,678 H396 L386,692 V704 L400,696 V740 L386,730 H366 L352,740 V696 L366,704 V692 Z" fill="'+V+'"/>'
+     /* corazón de la Taça */
+     +'<path d="M376,766 L348,738 V722 L361,712 H376 Z" fill="#0f7a55" stroke="#fff" stroke-width="2"/><path d="M376,766 L404,738 V722 L391,712 H376 Z" fill="#c8202e" stroke="#fff" stroke-width="2"/><path d="M352,727 H400 M362,742 H390" stroke="#fff" stroke-width="3"/>'
+     +'<g font-family="Arial Narrow,Arial" text-anchor="middle"><text x="376" y="778" font-size="7" font-weight="700" fill="#111">F P F</text><text x="376" y="791" font-size="13" font-weight="900" fill="#111" textLength="112" lengthAdjust="spacingAndGlyphs">TAÇA DE PORTUGAL</text><g font-family="Georgia,serif" font-size="12"><text x="376" y="805" fill="#8e1f2c" textLength="70" lengthAdjust="spacingAndGlyphs">GENERALI</text><text x="376" y="818" fill="#1d5c4a" textLength="104" lengthAdjust="spacingAndGlyphs">TRANQUILIDADE</text></g></g>'
+     +sh(370,828)+sh(348,851)+sh(370,851)+sh(392,851)+sh(370,874)
+     +'</g><rect x="307" y="898" width="138" height="56" rx="2" fill="#e0301e" '+O.replace('7','4')+'/><g font-family="Arial Narrow,Arial" fill="#fff" text-anchor="middle"><text x="376" y="915" font-size="13">PRÉMIO</text><text x="376" y="934" font-size="17" font-weight="700" textLength="122" lengthAdjust="spacingAndGlyphs">MELHOR JOGADOR</text><text x="376" y="948" font-size="10">'+E+'</text></g>'}
   var col={co:'#0a7a3a',tl:'#c8102e',su:'#c9a227',uel:'#f29a1f',uecl:'#3ecf6a'}[comp]||'#c9a227';
   return '<path d="M376,682 L444,752 L418,912 L334,912 L308,752 Z" fill="'+col+'" '+O+'/><path d="M376,682 L376,912 M308,752 H444" stroke="#fff" stroke-opacity=".5" stroke-width="7" fill="none"/><rect x="308" y="912" width="136" height="40" rx="8" fill="#1a1d2e" '+O+'/>'}
  /* mismas piezas que el resto del juego: cabecera de competición y filas claras inclinadas */
@@ -5805,7 +5829,7 @@ ensureScreen();wireHub();renderHubRole(window.CTEAM||null);
  function totFigSend(){if(MVPOK&&MVPD)MVPF.contentWindow.postMessage({fichaje:{mvp:MVPD,datos:MVPD.datos}},'*')}
  function totFig(p,comp){var t=FIND(p.team)||[p.team,['#333','#fff']],pl=((SQUADS[p.team]||{}).sq||[]).filter(function(x){return x[3]===p.name&&(x[1]||'')===(p.nat||'')})[0]||[p.num,p.nat,null,p.name,null,'#c98f68'];
   var d=fichajeDatos(t,pl);if(p.pos==='PO'&&d.kit&&d.kit.gk)d.kit=d.kit.gk;
-  var id=[comp,p.team,p.name,p.pos].join('|'),img=TOTSCR.querySelector('#totFig');if(!img)return;
+  var id=[comp,p.team,p.name,p.pos,TOTSTATE.season].join('|'),img=TOTSCR.querySelector('#totFig');if(!img)return;
   if(MVPC[id]){img.src=MVPC[id];return}
   MVPD={id:id,datos:d,trofeo:totTrophy(comp)};
   if(!MVPF){MVPF=document.createElement('iframe');MVPF.style.display='none';MVPF.src='paginas/fichaje.html#juego';document.body.appendChild(MVPF)}else totFigSend()}
