@@ -430,7 +430,8 @@ window.CARASVG=function(f,player){
  if(!cache[k]){
   const cam=String(f.pelo).replace(/_(\w)/g,(m,c)=>c.toUpperCase()), pe=PEINADO_ID[f.pelo]||cam, ba=BARBA_ID[f.barba]||f.barba;
   const L=capasCabeza(PIELES[PIEL_ID[f.piel]??1]);
-  const vb=player?'-195 -300 1143 1080':'-44 -112 840 793';
+  const longHair=(f.pelo==='trenzas_largas'||f.pelo==='rastas_largas');
+  const vb=player?(longHair?'-259 -300 1270 1200':'-195 -300 1143 1080'):'-44 -112 840 793';
   cache[k]='data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+vb+'" width="360" height="340">'+L.orejas+L.base+L.cejas+L.ojos+L.nariz+L.boca+barba(ba in BARBAS?ba:'sin',f.colorBarba)+pelo(PEINADOS[pe]?pe:'crew',f.color)+'</svg>');
  }
  return cache[k];
