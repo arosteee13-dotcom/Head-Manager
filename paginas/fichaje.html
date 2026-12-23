@@ -50,7 +50,8 @@ nav.sub button.ver{background:#5b8cff;color:#fff;flex:1.6;font-weight:700}
 #msg{margin:0;min-height:0;flex:none}
 #escena.apaisada{background:#10162a!important}
 #fichaje.girado{right:auto!important;bottom:auto!important;width:100vh;width:100dvh;height:100vw;left:100vw!important;transform-origin:0 0;transform:rotate(90deg);padding:8px 40px!important}
-</style></head><body><main>
+html.juego body>*{visibility:hidden}html.juego.ya body>#fichaje{visibility:visible}
+</style><script>if(location.hash==='#juego')document.documentElement.classList.add('juego')</script></head><body><main>
 <div id="top"><div id="modo" style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px"><button data-k="jugador">Jugador</button><button data-k="ficha">Ficha (solo cabeza)</button></div><div id="vista"></div><div id="anims" style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px"><button data-k="parado">Parado</button><button data-k="esperar">Esperar</button><button data-k="saltar">Saltar</button><button data-k="celebrar">Celebrar</button></div></div>
 <nav id="tabs"><button data-t="cara">Cara</button><button data-t="equipo">Equipo</button><button data-t="entrenador">Míster</button><button data-t="fichar">Fichar</button><button data-t="guardar">Guardar</button></nav>
 <nav class="sub" data-t="cara"><button data-s="peinado">Peinado</button><button data-s="barba">Barba</button><button data-s="piel">Piel</button><button data-s="moral">Moral</button></nav>
@@ -1086,7 +1087,7 @@ if(location.hash==='#juego'){(function(){
    nombre:x.nombre||'',dorsal:x.dorsal||'',club:x.club||'',nombreE:x.nombreE||'',escudo:x.escudo||undefined};
   const k=x.kit;if(k){const {d,visit:v,...r}=k;Object.assign(E,r,{diseno:DIS[d]?d:'lisa'});if(v)E.visitante={...v,diseno:DIS[v.d]?v.d:'lisa'}}
   if(d.mvp){parent.postMessage({fichaje:'mvp',id:d.mvp.id,svg:figuraMvp(d.mvp.trofeo)},'*');return}
-  cola=d.tipos.slice();siguiente()});
+  cola=d.tipos.slice();siguiente();document.documentElement.classList.add('ya')});
  // primer toque: salta al final; el segundo pasa a la siguiente
  let visto=null;
  addEventListener('click',e=>{e.stopPropagation();e.preventDefault();if(!FICHAJE)return;if(visto!==FICHAJE){visto=FICHAJE;saltarFinal()}else siguiente()},true);
