@@ -2715,4 +2715,199 @@ if(EXT){
  parent.postMessage({partido:'listo'},'*');
 }else arrancar();
 if(!FOTO)requestAnimationFrame(bucle);
-</script></body></html>
+</script><script>
+/* ===== Laboratorio de escenas: pruebas visuales del modo partido ===== */
+(function(){
+ 'use strict';
+ const R0=Math.random, D0=dueloAereo;
+ const pauseBtn=document.getElementById('p');
+ const lab=window.__lab={current:'',req:0,pending:null,aerial:null};
+ const POS=['PO','LI','DFC','DFC','LD','MI','MC','MC','MD','DC','DC'];
+ const FILA=[0,1,1,1,1,2,2,2,2,3,3];
+ const P=(t,i)=>J[t*11+i];
+ function setPaused(v){parado=v;if(pauseBtn){pauseBtn.classList.toggle('si',v);pauseBtn.setAttribute('aria-label',v?'Seguir':'Pausa')}}
+ function restoreAll(){Math.random=R0;dueloAereo=D0;lab.aerial=null}
+ function freeze(j,on){if(!j)return;if(on){j.acc={nombre:'x',t:0,dur:99999};j.corre=false;j.rapidez=0}else if(j.acc&&j.acc.nombre==='x')j.acc=null}
+ function freezeAll(){J.forEach(function(j){freeze(j,true)})}
+ function pose(j,u,v,face){j.u=u;j.v=v;j.bu=u;j.bv=v;j.giro=face||0;j.fase=Math.random();j.acc=null;j.corre=false;j.freno=0;j.burst=0;j.lag=0;j.cd=0;j.rapidez=0;j.salta=false;return j}
+ function give(j){freeze(j,false);j.freno=8;j.giro=0;balon_={u:j.u,v:j.v,z:0};dueno=j;ultimo=j.t}
+ function passTo(from,to,dur,after){
+  if(!from||!to)return;freeze(to,true);
+  const u=to.u,v=to.v;
+  from.giro=mira(u-from.u,v-from.v);accion(from,'chutar',.34);ultimo=from.t;
+  lanzar(from,{u:u,v:v},dur,10,function(){
+   freeze(to,false);to.freno=8;to.giro=0;balon_={u:to.u,v:to.v,z:0};dueno=to;ultimo=to.t;
+   if(after)after(to);
+  });
+ }
+ function passSpace(from,u,v,dur,runner,after){
+  if(!from||!runner)return;
+  from.giro=mira(u-from.u,v-from.v);accion(from,'chutar',.34);ultimo=from.t;
+  lanzar(from,{u:u,v:v},dur,16,function(){
+   freeze(runner,false);runner.freno=2;suelto={du:0,dv:0,t:0,para:runner};
+   if(after)after(runner);
+  });
+  if(vuelo)vuelo.para=runner;
+ }
+ function schedule(t,fn){setT(t,fn)}
+ function setGol(j,a){gol={s:j.t,p:XI[j.t][j.i].idx,a:a==null?-1:a,m:minuto}}
+ function finishAt(t,label){
+  setT(t,function(){
+   restoreAll();setPaused(true);
+   parent.postMessage({partido:'escenaPausa',nombre:label},'*');
+  });
+ }
+ function installAerial(mode){
+  lab.aerial=mode;
+  dueloAereo=function(t,meta,cabeceador,ventaja){
+   const att=cabeceador&&!fuera(cabeceador)?cabeceador:J.filter(function(o){return o.t===t&&o.i>0&&!fuera(o)}).sort(function(a,b){return dist(a,meta)-dist(b,meta)})[0];
+   if(!att)return;
+   const def=J.filter(function(o){return o.t!==t&&o.i>0&&!fuera(o)}).sort(function(a,b){return dist(a,meta)-dist(b,meta)})[0];
+   const mov=[[att,meta.u,meta.v]];if(def)mov.push([def,acota(meta.u+(t?.012:-.012),.02,.98),acota(meta.v,.04,.96)]);
+   parar(.24,mov,function(){
+    if(def)def.acc=null;
+    const z=Math.max(0,balon_.z);
+    if(lab.aerial==='clear'){
+     if(def){accion(def,'cabeza',.72);despejar(def,z)}else despejar(att,z);
+    }else if(lab.aerial==='goal'){
+     const ck=LANZ[att.t]&&LANZ[att.t].ck,tk=J.find(function(o){return o.t===att.t&&XI[att.t][o.i].nombre===ck});
+     setGol(att,tk?XI[att.t][tk.i].idx:-1);chutar(att,true,55,'cabeza',z);
+    }else if(lab.aerial==='wide'){
+     const d=att.t?-1:1,linea=d>0?1:0;accion(att,'cabeza',.65);
+     lanzar(att,{u:linea+d*.09,v:.32},.55,50,function(){saquePorteria(1-att.t)},0,z);
+    }else if(lab.aerial==='save'){
+     const por=J[(1-att.t)*11];accion(att,'cabeza',.65);
+     lanzar(att,por,.45,45,function(){accion(por,'blocar',.9);dueno=por;ultimo=por.t;por.freno=.8},0,z);
+    }
+   },'');
+   accion(att,'cabeza',.72);if(def)accion(def,'cabeza',.72);
+  };
+ }
+ function reset(){
+  restoreAll();
+  avisos=[];parado=true;intro=null;listo=true;salen=null;
+  jugada=null;parada=null;vuelo=null;suelto=null;dueno=null;tirando=false;cartel='';celebrado=null;
+  pausa=0;reloj=0;TOCADO=false;forzado=true;MIO=0;
+  TS=null;TANDA=false;gol=null;roja=null;ROJAS.length=0;ROJAS_TOTAL.length=0;FUERA.clear();
+  GOLES=[];FIN=999;ET=0;marcador=[0,0];ANIMO[0]=0;ANIMO[1]=0;
+  PLAN[0]={m:1,p:1,e:1};PLAN[1]={m:1,p:1,e:1};
+  document.getElementById('mandos').style.display='';
+  crear();
+  J.forEach(function(j){j.acc=null;j.corre=false;j.rapidez=0;j.freno=0;j.burst=0;j.lag=0;j.cd=0;j.salta=false});
+  balon_={u:.5,v:.5,z:0};
+  rapido=1;var v=document.getElementById('vel');if(v)v.textContent='1x';
+ }
+ var SCENES={
+  salida:{label:'Salida de balón desde atrás',min:14,setup:function(){
+   const gk=P(0,0),cb=P(0,2),mc=P(0,7),lb=P(0,1);
+   pose(gk,.065,.5);pose(cb,.22,.42);pose(mc,.37,.55);pose(lb,.27,.16);
+   pose(P(1,9),.66,.56);pose(P(1,10),.68,.36);pose(P(1,7),.58,.5);
+   freezeAll();give(gk);
+   schedule(.5,function(){passTo(gk,cb,.55,function(t){t.bu=.27;t.bv=.4})});
+   schedule(1.55,function(){passTo(cb,mc,.55,function(t){t.bu=.45;t.bv=.54})});
+   schedule(2.7,function(){passTo(mc,lb,.55,function(t){t.bu=.33;t.bv=.14})});
+   finishAt(4.4,'salida');
+   Math.random=function(){return .99};
+  }},
+  contra:{label:'Contraataca',min:47,setup:function(){
+   const own=P(0,7),wing=P(0,8),st=P(0,9);
+   pose(own,.28,.5);pose(wing,.48,.73);pose(st,.68,.42);
+   pose(P(0,10),.58,.62);pose(P(0,6),.44,.44);
+   pose(P(1,1),.58,.18);pose(P(1,2),.6,.42);pose(P(1,3),.6,.58);pose(P(1,4),.58,.82);
+   pose(P(1,5),.56,.3);pose(P(1,6),.56,.45);pose(P(1,7),.56,.58);pose(P(1,8),.56,.72);
+   pose(P(1,9),.62,.42);pose(P(1,10),.63,.58);
+   freezeAll();give(own);
+   schedule(.3,function(){passTo(own,wing,.48,function(t){t.bu=.73;t.bv=.72})});
+   schedule(1.55,function(){passTo(wing,st,.45,function(t){t.bu=.87;t.bv=.45})});
+   schedule(2.45,function(){setGol(st,XI[0][8].idx);chutar(st,true,8)});
+   finishAt(4.6,'contra');
+   Math.random=function(){return .99};
+  }},
+  espacio:{label:'Balón a espacio',min:56,setup:function(){
+   const own=P(0,7),run=P(0,10);
+   pose(own,.46,.55);pose(run,.58,.28);pose(P(0,9),.56,.5);pose(P(0,8),.58,.78);
+   pose(P(1,1),.62,.18);pose(P(1,2),.62,.42);pose(P(1,3),.62,.58);pose(P(1,4),.62,.82);
+   pose(P(1,6),.58,.45);pose(P(1,7),.58,.58);
+   freezeAll();give(own);freeze(run,false);run.bu=.9;run.bv=.2;run.burst=8;
+   schedule(.45,function(){passSpace(own,.86,.21,.9,run)});
+   schedule(4.15,function(){if(!dueno){run.acc=null;run.freno=8;run.burst=0;dueno=run;ultimo=run.t;balon_={u:run.u,v:run.v,z:0}}});
+   finishAt(5.1,'espacio');
+   Math.random=function(){return .99};
+  }},
+  mano:{label:'Mano a mano: tiro normal',min:73,setup:function(){
+   const att=P(0,9),gk=P(1,0);
+   pose(att,.74,.5);pose(gk,.92,.5);
+   pose(P(0,10),.55,.58);pose(P(0,8),.54,.8);pose(P(0,7),.52,.5);
+   pose(P(1,2),.56,.42);pose(P(1,3),.56,.58);pose(P(1,5),.45,.35);pose(P(1,6),.45,.5);
+   freezeAll();give(att);att.bu=.86;att.bv=.5;att.freno=8;
+   schedule(.65,function(){setGol(att,-1);chutar(att,true,6)});
+   finishAt(3.7,'mano');
+   Math.random=function(){return .99};
+  }},
+  vaselina:{label:'Mano a mano: vaselina',min:74,setup:function(){
+   const att=P(0,9),gk=P(1,0);
+   pose(att,.76,.5);pose(gk,.91,.5);
+   pose(P(0,10),.55,.58);pose(P(0,8),.54,.8);pose(P(0,7),.52,.5);
+   pose(P(1,2),.56,.42);pose(P(1,3),.56,.58);pose(P(1,5),.45,.35);pose(P(1,6),.45,.5);
+   freezeAll();give(att);att.bu=.88;att.bv=.5;att.freno=8;
+   schedule(.55,function(){setGol(att,-1);chutar(att,true,92)});
+   finishAt(3.8,'vaselina');
+   Math.random=function(){return .99};
+  }},
+  falta:{label:'Falta directa a gol',min:78,setup:function(){
+   const shooter=P(0,7);
+   freezeAll();
+   schedule(.35,function(){faltaGol({s:0,p:XI[0][7].idx,m:1,how:'fk'})});
+   finishAt(5.4,'falta');
+   Math.random=function(){return .5};
+  }},
+  cornerDespeje:{label:'Córner: despeja la defensa',min:86,setup:function(){
+   cornerScene('clear',4.6,'cornerDespeje');
+  }},
+  cornerGol:{label:'Córner: remate y gol',min:87,setup:function(){
+   cornerScene('goal',5.2,'cornerGol');
+  }},
+  cornerFuera:{label:'Córner: remate fuera',min:88,setup:function(){
+   cornerScene('wide',4.7,'cornerFuera');
+  }},
+  cornerParada:{label:'Córner: remate y parada',min:89,setup:function(){
+   cornerScene('save',4.8,'cornerParada');
+  }}
+ };
+ function cornerScene(mode,finish,label){
+  pose(P(0,9),.9,.5);P(0,9).bu=.96;P(0,10).bu=.9;P(0,10).bv=.42;P(0,3).bu=.88;P(0,3).bv=.55;P(0,4).bu=.88;P(0,4).bv=.38;
+  balon_={u:.98,v:.1,z:0};freezeAll();
+  installAerial(mode);
+  schedule(.35,function(){corner(0)});
+  finishAt(finish,label);
+  Math.random=function(){return 0};
+ }
+ function launch(key){
+  const sc=SCENES[key];if(!sc)return;
+  lab.current=key;reset();
+  var skip=document.querySelector('#menu button[aria-label="Saltar partido"]');if(skip)skip.remove();
+  ARBITRO=sc.label;ESTADIO='Laboratorio de escenas';minuto=sc.min||30;
+  sc.setup();setPaused(false);
+  parent.postMessage({partido:'escena',nombre:key,label:sc.label},'*');
+ }
+ function request(key){
+  if(!SCENES[key])return;
+  lab.req++;const id=lab.req;lab.pending=key;
+  function go(){
+   if(lab.req!==id)return;
+   if(intro){if(intro.listos)intro.saltar=true;setTimeout(go,90);return}
+   if(!listo){setTimeout(go,90);return}
+   lab.pending=null;launch(key);
+  }
+  go();
+ }
+ addEventListener('message',function(ev){
+  if(ev.source!==parent||!ev.data)return;
+  if(ev.data.escena)request(ev.data.escena);
+  if(ev.data.escenaPausa===true)setPaused(true);
+  if(ev.data.escenaPausa===false)setPaused(false);
+ });
+ parent.postMessage({partido:'labListo'},'*');
+})();
+</script>
+</body></html>

@@ -24,11 +24,17 @@ Los roles se pueden abrir desde **Gestión del equipo → ROLES** o desde la tar
 - Los puestos de lanzador no se repiten: si eliges a un lanzador que ya ocupa otro puesto, se intercambian.
 - Las asignaciones se guardan con la partida.
 
+## Escenas del partido
+
+El modo partido se puede previsualizar por situaciones desde **PRACTICAR** en el menú principal o abriendo [`paginas/partido_escenas.html`](paginas/partido_escenas.html).
+
+Incluye salida de balón, contraataque, balón a espacio, mano a mano con tiro normal o vaselina, falta directa y cuatro finales de córner: despeje, gol, tiro fuera y parada del portero. Cada escena usa el mismo motor del partido, se pausa al terminar y se puede repetir. No modifica tu partida.
+
 ## Estructura
 
 - `index.html`: juego completo.
 - `js/`: scripts (banderas, caras, datos del editor, avatares incrustados).
-- `paginas/`: partido, fichajes, guía de equipaciones y herramienta de personajes.
+- `paginas/`: partido, escenas de partido, fichajes, guía de equipaciones y herramienta de personajes.
 - `iconos/`: icono y manifest de la app.
 - `recortes/`: recursos gráficos de los avatares.
 - `pruebas/`: páginas de prueba (no se suben al repositorio).

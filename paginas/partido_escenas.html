@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Escenas del partido · Head Manager</title>
+<style>
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:#050816;color:#eef2ff;font:600 15px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+body{display:flex;overflow:hidden}
+#panel{flex:0 0 344px;width:344px;max-height:100vh;overflow-y:auto;padding:20px 18px 18px;background:linear-gradient(180deg,#111938,#090d24);border-right:1px solid rgba(255,255,255,.12);box-shadow:10px 0 40px rgba(0,0,0,.35);scrollbar-width:thin;scrollbar-color:#5868a8 transparent;z-index:5}
+#panel[hidden]{display:none!important}
+#panel .kicker{font-size:11px;letter-spacing:2.2px;text-transform:uppercase;color:#8fa2e6;font-weight:800}
+#panel h1{font-size:27px;line-height:1.1;margin:8px 0 8px;letter-spacing:-.4px}
+#panel .sub{font-size:13px;color:#aeb9e8;margin:0 0 16px}
+#panel .sub b{color:#fff}
+#panel h2{font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:#8fa2e6;margin:18px 0 8px;font-weight:800}
+#panel .scene{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;margin:5px 0;padding:10px 12px;border:1px solid rgba(255,255,255,.12);border-radius:10px;background:rgba(255,255,255,.055);color:#f3f6ff;font:inherit;text-align:left;cursor:pointer;transition:background .15s,border-color .15s,transform .15s}
+#panel .scene:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.28)}
+#panel .scene:active{transform:scale(.99)}
+#panel .scene.on{background:linear-gradient(90deg,#2d5fd0,#6b3df0);border-color:rgba(255,255,255,.55);box-shadow:0 8px 22px rgba(45,95,208,.28)}
+#panel .scene:disabled{opacity:.45;cursor:wait}
+#panel .scene .n{width:24px;height:24px;flex:0 0 24px;display:flex;align-items:center;justify-content:center;border-radius:7px;background:rgba(0,0,0,.25);font-size:12px;color:#b9c6ff}
+#panel .scene.on .n{background:rgba(0,0,0,.28);color:#fff}
+#panel .scene .t{flex:1}
+#panel .scene .go{font-size:18px;opacity:.55}
+#panel .bottom{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+#panel button.action{flex:1 1 130px;border:1px solid rgba(255,255,255,.18);border-radius:9px;background:rgba(255,255,255,.08);color:#fff;padding:10px 12px;font:inherit;cursor:pointer}
+#panel button.action:hover{background:rgba(255,255,255,.14)}
+#panel button.action:disabled{opacity:.4;cursor:default}
+#panel .status{margin:14px 0 0;min-height:34px;font-size:12px;line-height:1.45;color:#b7c4f0;border-top:1px solid rgba(255,255,255,.1);padding-top:12px}
+#panel .status b{color:#fff}
+#panel .menu{margin-top:16px;display:inline-block;color:#9db4ff;text-decoration:none;font-size:13px}
+#panel .menu:hover{color:#fff;text-decoration:underline}
+#stage{position:relative;flex:1 1 auto;min-width:0;height:100vh;background:#000}
+#stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000;display:block}
+#show-panel{position:fixed;left:14px;top:14px;z-index:8;border:1px solid rgba(255,255,255,.28);border-radius:10px;background:rgba(9,14,40,.88);color:#fff;padding:10px 14px;font:800 13px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;letter-spacing:.4px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.35);backdrop-filter:blur(8px)}
+#show-panel:hover{background:#1d3d93}
+#show-panel[hidden]{display:none}
+@media(max-width:820px){
+ body{display:block}
+ #stage{height:100vh}
+ #panel{position:fixed;left:10px;top:10px;width:min(328px,calc(100vw - 20px));max-height:calc(100vh - 20px);border:1px solid rgba(255,255,255,.18);border-radius:16px;box-shadow:0 18px 60px rgba(0,0,0,.6)}
+}
+</style>
+</head>
+<body>
+<aside id="panel" aria-label="Escenas del partido">
+ <div class="kicker">Head Manager</div>
+ <h1>Escenas del partido</h1>
+ <p class="sub">Elige una situación para verla en el campo. <b>Se pausa al terminar.</b></p>
+ <h2>Jugada abierta</h2>
+ <button class="scene" type="button" data-scene="salida" disabled><span class="n">1</span><span class="t">Salida de balón desde atrás</span><span class="go">›</span></button>
+ <button class="scene" type="button" data-scene="contra" disabled><span class="n">2</span><span class="t">Contraataque</span><span class="go">›</span></button>
+ <button class="scene" type="button" data-scene="espacio" disabled><span class="n">3</span><span class="t">Balón a espacio</span><span class="go">›</span></button>
+ <h2>Mano a mano</h2>
+ <button class="scene" type="button" data-scene="mano" disabled><span class="n">4</span><span class="t">Tiro normal en el mano a mano</span><span class="go">›</span></button>
+ <button class="scene" type="button" data-scene="vaselina" disabled><span class="n">5</span><span class="t">Vaselina por encima del portero</span><span class="go">›</span></button>
+ <h2>Balón parado</h2>
+ <button class="scene" type="button" data-scene="falta" disabled><span class="n">6</span><span class="t">Falta directa a gol</span><span class="go">›</span></button>
+ <button class="scene" type="button" data-scene="cornerDespeje" disabled><span class="n">7</span><span class="t">Córner: despeja la defensa</span><span class="go">›</span></button>
+ <button class="scene" type="button" data-scene="cornerGol" disabled><span class="n">8</span><span class="t">Córner: remate y gol</span><span class="go">›</span></button>
+ <button class="scene" type="button" data-scene="cornerFuera" disabled><span class="n">9</span><span class="t">Córner: remate fuera</span><span class="go">›</span></button>
+ <button class="scene" type="button" data-scene="cornerParada" disabled><span class="n">10</span><span class="t">Córner: remate y parada</span><span class="go">›</span></button>
+ <div class="bottom">
+  <button class="action" type="button" id="repeat" disabled>↻ Repetir</button>
+  <button class="action" type="button" id="hide-panel">Ocultar panel</button>
+ </div>
+ <p class="status" id="status">Cargando el campo…</p>
+ <a class="menu" href="../index.html">← Volver al menú</a>
+</aside>
+<button id="show-panel" type="button" hidden>☰ Escenas</button>
+<main id="stage" aria-label="Campo de fútbol"></main>
+
+<script>
+(function(){
+ const POS=['PO','LI','DFC','DFC','LD','MI','MC','MC','MD','DC','DC'];
+ const FILA=[0,1,1,1,1,2,2,2,2,3,3];
+ const NUM=[1,3,4,5,2,8,6,10,7,9,11];
+ const N0=['Mateo Ruiz','Hugo Vidal','Iván Costa','Rafa Pérez','Sergio León','Pablo Marín','Diego Santos','Mario Gil','Nico Vega','Lucas Ferrer','Martín Rojo'];
+ const N1=['Aitor Soler','Bruno Cano','César Mora','Dani Vela','Enzo Parejo','Fede Rivas','Gonzalo Sáez','Iker Pardo','Jorge Luna','Kevin Nadal','Luis Ortiz'];
+ const HAIR=['#2b211d','#4a3426','#1f1a18','#c9a15a','#3f2a20','#746052'];
+ const PELO=['rapado','cortinas','afroCorto','tupe','crew','rizado','mono','flequillo','cortinas','rapado','tupe'];
+ const PIEL=['melocoton_claro','medio_calido','moreno','muy_claro','melocoton_claro','oscuro','medio_calido','muy_claro','moreno','melocoton_claro','medio_calido'];
+ const AT0=[[60,68,45,72,75,84],[74,72,62,80,78,84],[76,73,62,82,79,86],[75,72,61,81,78,85],[74,71,61,79,77,83],[78,82,75,72,82,70],[79,83,75,72,82,70],[78,82,74,71,81,69],[78,81,74,71,81,69],[84,74,86,66,83,58],[85,75,87,67,84,59]];
+ const AT1=[[58,66,45,70,73,82],[73,70,60,79,77,83],[75,71,60,81,78,85],[74,70,59,80,77,84],[73,69,59,78,76,82],[77,80,73,71,80,69],[78,81,73,71,81,69],[77,80,72,70,80,68],[77,79,72,70,80,68],[83,73,84,65,82,57],[84,74,85,66,83,58]];
+ function team(name,nombres,attrs,c1,c2,posBase){
+  const once=nombres.map(function(n,i){
+   return {af:1,gas:1,idx:i,en:100,at:attrs[i].slice(),med:Math.round(attrs[i].reduce(function(a,b){return a+b},0)/6),fila:FILA[i],nombre:n,pos:POS[i],cara:'',num:NUM[i],piel:PIEL[i],pelo:PELO[i],barba:i===2||i===6?'barba_espesa':'ninguna',color:HAIR[(i+posBase)%HAIR.length],colorBarba:HAIR[(i+posBase+1)%HAIR.length]}
+  });
+  return {once:once,lanz:{pen:nombres[9],fk:nombres[7],ck:nombres[8],takers:[nombres[0],nombres[10],nombres[9]]},tactica:'4-4-2',plan:null,nombre:name,c1:c1,c2:c2,escudo:'',equipaciones:null};
+ }
+ function config(){
+  return {local:team('Puerto Azul',N0,AT0,'#2f4a8a','#bc3150',0),visitante:team('Real Sierra',N1,AT1,'#f4f5f8','#c8303a',4),estadio:'Laboratorio de escenas',arbitro:'Escenas',tanda:false,gestion:false,mio:0,recinto:'',fin:999,et:0,rojas:[],goles:[]};
+ }
+ const panel=document.getElementById('panel'),stage=document.getElementById('stage'),showPanel=document.getElementById('show-panel');
+ const status=document.getElementById('status'),repeat=document.getElementById('repeat');
+ const scenes=document.querySelectorAll('[data-scene]');
+ let iframe=null,configured=false,current='',autoTimer=null;
+ function markActive(key){scenes.forEach(function(b){b.classList.toggle('on',b.dataset.scene===key);b.setAttribute('aria-current',b.dataset.scene===key?'true':'false')})}
+ function setStatus(html){status.innerHTML=html}
+ function enableButtons(){scenes.forEach(function(b){b.disabled=false});repeat.disabled=false}
+ function sendScene(key){
+  if(!configured||!iframe||!iframe.contentWindow||!key)return;
+  current=key;if(autoTimer){clearTimeout(autoTimer);autoTimer=null}
+  markActive(key);setStatus('<b>Preparando escena…</b>');iframe.contentWindow.postMessage({escena:key},'*');
+ }
+ scenes.forEach(function(b){b.addEventListener('click',function(){sendScene(b.dataset.scene)})});
+ repeat.addEventListener('click',function(){if(current)sendScene(current)});
+ document.getElementById('hide-panel').addEventListener('click',function(){panel.hidden=true;showPanel.hidden=false});
+ showPanel.addEventListener('click',function(){panel.hidden=false;showPanel.hidden=true});
+ iframe=document.createElement('iframe');
+ iframe.title='Modo partido';
+ iframe.setAttribute('allow','autoplay');
+ window.addEventListener('message',function(ev){
+  if(!iframe||ev.source!==iframe.contentWindow||!ev.data)return;
+  const d=ev.data;
+  if(d.partido==='labListo'&&!configured){
+   configured=true;
+   iframe.contentWindow.postMessage({config:config()},'*');
+   enableButtons();
+   setStatus('Preparando la primera escena…');
+   autoTimer=setTimeout(function(){if(!current)sendScene('salida')},260);
+  }else if(d.partido==='escena'){
+   current=d.nombre||current;markActive(current);
+   setStatus('Reproduciendo: <b>'+(d.label||current)+'</b>');
+  }else if(d.partido==='escenaPausa'){
+   setStatus('<b>Escena terminada.</b> Pulsa «Repetir» o elige otra.');
+  }
+ });
+ stage.appendChild(iframe);
+ iframe.src='partido.html?v=8#juego';
+})();
+</script>
+</body>
+</html>
