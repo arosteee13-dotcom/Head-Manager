@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Escenas del partido · Head Manager</title>
+<link rel="icon" href="../iconos/icon.svg" type="image/svg+xml">
 <style>
 *{box-sizing:border-box}
 html,body{height:100%;margin:0;background:#050816;color:#eef2ff;font:600 15px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
@@ -125,11 +126,11 @@ body{display:flex;overflow:hidden}
    current=d.nombre||current;markActive(current);
    setStatus('Reproduciendo: <b>'+(d.label||current)+'</b>');
   }else if(d.partido==='escenaPausa'){
-   setStatus('<b>Escena terminada.</b> Pulsa «Repetir» o elige otra.');
+   setStatus('<b>'+(d.texto||'Escena terminada')+'</b> · pulsa «Repetir» o elige otra.');
   }
  });
  stage.appendChild(iframe);
- iframe.src='partido.html?v=8#juego';
+ iframe.src='partido.html?v=9#juego';
 })();
 </script>
 </body>

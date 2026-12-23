@@ -4365,7 +4365,7 @@ Object.keys(FACE_DEF).forEach(function(n){if(!FM[n])FM[n]=FACE_DEF[n]});
        if(!window.SQUADOF(yo).sq[10])return;var o=once(yo,f.S&&f.S[s]);window.show=real;tapa.remove();show(prev);F.style.display='';
        F.contentWindow.postMessage({tactica:{once:o,f:SQUADOF(yo).f,plan:PLANUI(),lanz:LANZADORES(yo[0],SQUADOF(yo).sq)}},'*')}}
    window.ENPARTIDO=1;
-   addEventListener('message',oir);F.src='paginas/partido.html?v=8#juego';F.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;background:#000;z-index:99999';document.body.appendChild(F)}
+   addEventListener('message',oir);F.src='paginas/partido.html?v=9#juego';F.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;background:#000;z-index:99999';document.body.appendChild(F)}
   function hex(c){return /^#[0-9a-f]{6}$/i.test(c)?c:/^#[0-9a-f]{3}$/i.test(c)?'#'+c[1]+c[1]+c[2]+c[2]+c[3]+c[3]:'#8a8f99'}
   function recinto(m){return (window.STAD&&STAD[m.h[0]]||[])[0]||''}
   // fondo de la simulacion: el estadio de partido.html sin jugadores
@@ -4374,7 +4374,7 @@ Object.keys(FACE_DEF).forEach(function(n){if(!FM[n])FM[n]=FACE_DEF[n]});
    function oir(e){if(e.source!==F.contentWindow||!e.data)return;
     if(e.data.partido=='listo')F.contentWindow.postMessage({config:{local:eq(m.h),visitante:eq(m.a),estadio:'',recinto:recinto(m)}},'*');
     if(e.data.partido=='foto'){removeEventListener('message',oir);F.remove();MS.style.background='linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.25)),url('+e.data.url+') center/cover'}}
-   addEventListener('message',oir);F.src='paginas/partido.html?v=8#foto';F.style.display='none';document.body.appendChild(F)}
+   addEventListener('message',oir);F.src='paginas/partido.html?v=9#foto';F.style.display='none';document.body.appendChild(F)}
   function startMatch(){var m=LR.res[0],f=m.f,tm=0,done=0,ref=m.ref||(m.ref=REF[R(REF.length)]),evs=f.ev.filter(function(e){return !e.hid}),ix=0,sa=0,sb=0,tmr;PH='live';
   estadio(m);MS.innerHTML=head(m.h,m.a,0,0,0)+band(ref,lab())+'<div class="abs" id="mlL" style="left:0;top:210px;width:988px;height:205px;background:rgba(80,72,20,.55);overflow-y:auto;scrollbar-width:none;font-size:34px;line-height:41px;padding:12px 28px 0 0;box-sizing:border-box"></div><div class="abs" id="mlR" style="left:1000px;top:210px;width:1000px;height:205px;background:rgba(80,72,20,.55);overflow-y:auto;scrollbar-width:none;font-size:34px;line-height:41px;padding:12px 0 0 28px;box-sizing:border-box"></div><div class="abs" id="mtx" style="left:0;width:2000px;top:560px;text-align:center;font-size:54px;font-weight:700;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.5)"></div>';
   show('match');
