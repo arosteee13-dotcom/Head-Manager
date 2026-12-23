@@ -434,4 +434,13 @@ window.CARASVG=function(f){
  }
  return cache[k];
 };
+window.CARAS_LAYERS=function(f){
+ const cam=String(f.pelo).replace(/_(\w)/g,(m,c)=>c.toUpperCase()), pe=PEINADO_ID[f.pelo]||cam, ba=BARBA_ID[f.barba]||f.barba;
+ const L=capasCabeza(PIELES[PIEL_ID[f.piel]??1]);
+ return {
+  cabeza:L.cuello+L.orejas+L.base+L.cejas+L.ojos+L.nariz+L.boca,
+  barba:barba(ba in BARBAS?ba:'sin',f.colorBarba),
+  pelo:pelo(PEINADOS[pe]?pe:'crew',f.color)
+ };
+};
 })();

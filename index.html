@@ -14,7 +14,7 @@
 <script>(function(){var F=[],E=[];function ver(){var t=(F.length?'No se han podido cargar: '+F.join(', ')+'. Deben estar en la misma carpeta que este archivo. ':'')+(E.length?'Detalle: '+E.join(' | '):'');if(!t||!document.body)return;var d=document.getElementById('diag');if(!d){d=document.createElement('div');d.id='diag';d.style.cssText='position:fixed;left:0;right:0;top:0;z-index:99999;background:#7a0d1c;color:#fff;font:14px sans-serif;padding:10px;max-height:45%;overflow:auto';d.onclick=function(){d.remove()};document.body.appendChild(d)}d.textContent=t+' (toca para cerrar)'}
 window.FALTA=function(n){F.push(n);ver()};window.addEventListener('error',function(e){/* sin línea por web = script ajeno al juego (extensión o bloqueador del navegador) */if(e.message==='Script error.'&&!e.lineno&&location.protocol!='file:')return;if(E.length<4){E.push((e.message||'error')+(e.lineno?' (línea '+e.lineno+')':''));ver()}});window.addEventListener('DOMContentLoaded',ver)})();</script>
 <script src="js/banderas.js" onerror="FALTA('banderas.js')"></script>
-<script src="js/caras.js"></script>
+<script src="js/caras.js?v=3"></script>
 <script src="js/personajes.js?v=2" onerror="FALTA('personajes.js')"></script>
 <script src="js/editor_datos.js?v=2" onerror="FALTA('editor_datos.js')"></script>
 <script>/* dorsales: actualiza el editor guardado */(function(){try{var r=localStorage.getItem('cm_editor');if(!r)return;var O=JSON.parse(r),U={"Club Brujas|Yann Sommer":["10","1"],"SSC Napoli|Alex Meret":["10","1"],"RB Leipzig|Leopold Zingerle":["10","25"],"Chelsea FC|G. Slonina":["10","44"],"FC Porto|Martim Fernandes":["14","52"],"FC Barcelona|Andreas Christensen":["9","15"],"FC Barcelona|A. Christensen":["9","15"],"FC Barcelona|Xavi Espart":["3","12"],"FC Barcelona|Joan García":["21","1"],"FC Barcelona|Jules Koundé":["14","23"],"FC Barcelona|J. Koundé":["14","23"],"FC Barcelona|Pedri":["20","8"],"FC Barcelona|Gavi":["23","6"],"FC Barcelona|Brian Fariñas":["6","4"],"FC Barcelona|Fermín":["25","7"],"FC Barcelona|Dani Olmo":["17","20"],"FC Barcelona|Karim Adeyemi":["19","14"],"FC Barcelona|K. Adeyemi":["19","14"],"FC Barcelona|Lamine Yamal":["26","10"],"FC Barcelona|Roony Bardghji":["24","19"],"FC Barcelona|R. Bardghji":["24","19"],"FC Barcelona|Hamza Abdelkarim":["4","29"],"FC Barcelona|H. Abdelkarim":["4","29"],"FC Barcelona|Wojciech Szczęsny":["7","13"],"FC Barcelona|W. Szczęsny":["7","13"],"Paris Saint-Germain|M. Safonov":["13","39"],"Paris Saint-Germain|Nuno Mendes":["17","25"],"Paris Saint-Germain|Marquinhos":["8","5"],"Real Madrid|Thibaut Courtois":["10","1"],"Real Madrid|T. Courtois":["10","1"],"Arsenal FC|David Raya":["2","1"],"Arsenal FC|D. Rice":["8","41"],"Arsenal FC|Mikel Merino":["4","23"],"Chelsea FC|E. Martínez":["6","1"],"Manchester City|G. Donnarumma":["9","1"],"FC Barcelona|Alejandro Balde":["22","3"],"FC Barcelona|Balde":["22","3"],"FC Barcelona|Frenkie de Jong":["10","21"],"FC Barcelona|F. de Jong":["10","21"],"FC Barcelona|Jesse Bisiwu":["5","27"],"FC Barcelona|J. Bisiwu":["5","27"],"Real Madrid|Andriy Lunin":["25","13"],"Real Madrid|A. Lunin":["25","13"],"Real Madrid|Álvaro Carreras":["29","18"],"Real Madrid|Ferland Mendy":["13","23"],"Real Madrid|F. Mendy":["13","23"],"Real Madrid|Marc Cucurella":["21","17"],"Real Madrid|Cucurella":["21","17"],"Real Madrid|Ibrahima Konaté":["18","16"],"Real Madrid|I. Konaté":["18","16"],"Real Madrid|Éder Militão":["22","3"],"Real Madrid|A. Rüdiger":["11","22"],"Real Madrid|D. Huijsen":["32","4"],"Real Madrid|Raúl Asencio":["3","2"],"Real Madrid|Asencio":["3","2"],"Real Madrid|Jesús Fortea":["2","32"],"Real Madrid|Fortea":["2","32"],"Real Madrid|A. Tchouaméni":["23","14"],"Real Madrid|Fede Valverde":["20","8"],"Real Madrid|F. Valverde":["20","8"],"Real Madrid|E. Camavinga":["26","6"],"Real Madrid|Thiago Pitarch":["7","27"],"Real Madrid|Jorge Cestero":["8","29"],"Real Madrid|Cestero":["8","29"],"Real Madrid|Arda Güler":["28","15"],"Real Madrid|A. Güler":["28","15"],"Real Madrid|Brahim":["15","21"],"FC Barcelona|Dominik Livaković":["15","25"],"FC Barcelona|D. Livaković":["15","25"],"FC Barcelona|Anthony Gordon":["16","17"],"FC Barcelona|A. Gordon":["16","17"]},c=0;Object.keys(O).forEach(function(k){var o=O[k];if(!o||!o.data)return;var i=k.indexOf('|'),t=i<0?'':k.slice(0,i),s=i<0?k:k.slice(i+1),u=U[t+'|'+(o.data.name||s)]||U[t+'|'+s];if(u&&String(o.data.num)===String(u[0])){o.data.num=String(u[1]);c++}});if(c)localStorage.setItem('cm_editor',JSON.stringify(O))}catch(e){}})()</script>
@@ -3658,54 +3658,111 @@ try{var _q=window.SLDATA()[window.CURSLOT];if(_q&&window.CTEAM&&_q.team==CTEAM[0
   function col(id){var q=colorById(id);return q?q.hex:'#3D261C'}
   return '<div style="position:relative;width:'+w+'px;height:'+h+'px"><img draggable="false" alt="" src="'+CARASVG({piel:st.piel,pelo:st.pelo,color:col(st.peloColor),barba:st.barba,colorBarba:col(st.barbaColor||st.peloColor)})+'" style="position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none"></div>';
  }
- function bodySVG(st){
-  var c1=rhex(st.ropaColor),c2=rhex(st.ropaColor2),dk=shade(c1,.55),dk2=shade(c2,.55),sk=skinHex(st.piel);
-  var torso='M50,170 C60,178 74,183 90,183 C106,183 120,178 130,170 C152,176 168,188 178,208 C181,214 182,224 182,235 L182,250 L-2,250 L-2,235 C-2,224 -1,214 2,208 C12,188 28,176 50,170 Z';
-  var neck='M64,170 C70,187 80,196 90,196 C100,196 110,187 116,170 C108,166 99,164 90,164 C81,164 72,166 64,170 Z';
-  var pre='',s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 250" width="100%" height="100%" style="display:block;overflow:visible">';
-  if(st.ropa==='sudadera'){
-   pre+='<path d="M57,169 C57,151 70,142 90,142 C110,142 123,151 123,169 C123,184 110,196 90,200 C70,196 57,184 57,169 Z" fill="'+shade(c1,.82)+'" stroke="'+dk+'" stroke-width="3" stroke-linejoin="round"/>';
-  }
-  s+=pre+'<path d="'+torso+'" fill="'+c1+'" stroke="'+dk+'" stroke-width="3" stroke-linejoin="round"/>';
-  s+='<path d="'+neck+'" fill="'+sk+'"/>';
-  if(st.ropa==='chandal'){
-   s+='<path d="M60,170 C64,187 75,200 90,207 C105,200 116,187 120,170" fill="none" stroke="'+c2+'" stroke-width="4" stroke-linecap="round"/>';
-   s+='<path d="M90,178 L90,250" stroke="'+c2+'" stroke-width="4"/>';
-   s+='<path d="M66,171 C54,180 43,194 39,214" fill="none" stroke="'+c2+'" stroke-width="7" stroke-linecap="round"/>';
-   s+='<path d="M114,171 C126,180 137,194 141,214" fill="none" stroke="'+c2+'" stroke-width="7" stroke-linecap="round"/>';
-  }else if(st.ropa==='sudadera'){
-   s+='<path d="M81,198 C79,212 77,225 78,238" fill="none" stroke="'+c2+'" stroke-width="4" stroke-linecap="round"/>';
-   s+='<path d="M99,198 C101,212 103,225 102,238" fill="none" stroke="'+c2+'" stroke-width="4" stroke-linecap="round"/>';
-   s+='<path d="M63,230 Q90,242 117,230" fill="none" stroke="'+dk+'" stroke-width="3" stroke-linecap="round"/>';
-  }else if(st.ropa==='polo'){
-   s+='<path d="M61,170 L79,199 L90,187 L83,166 Z" fill="'+c1+'" stroke="'+dk+'" stroke-width="2.5" stroke-linejoin="round"/>';
-   s+='<path d="M119,170 L101,199 L90,187 L97,166 Z" fill="'+c1+'" stroke="'+dk+'" stroke-width="2.5" stroke-linejoin="round"/>';
-   s+='<path d="M90,188 L90,216" stroke="'+dk+'" stroke-width="3"/>';
-   [194,204,214].forEach(function(y){s+='<circle cx="90" cy="'+y+'" r="2.4" fill="'+c2+'" stroke="'+dk2+'" stroke-width="1"/>'});
-  }else if(st.ropa==='camisa'){
-   s+='<path d="M61,170 L78,201 L90,188 L84,164 Z" fill="'+c1+'" stroke="'+dk+'" stroke-width="2.5" stroke-linejoin="round"/>';
-   s+='<path d="M119,170 L102,201 L90,188 L96,164 Z" fill="'+c1+'" stroke="'+dk+'" stroke-width="2.5" stroke-linejoin="round"/>';
-   s+='<path d="M90,189 L90,250" stroke="'+dk+'" stroke-width="3"/>';
-   [198,211,224,237].forEach(function(y){s+='<circle cx="90" cy="'+y+'" r="2.4" fill="'+c2+'" stroke="'+dk2+'" stroke-width="1"/>'});
-   s+='<path d="M108,212 L127,212 L127,231 L108,231 Z" fill="none" stroke="'+dk+'" stroke-width="2" opacity=".7"/>';
-  }else if(st.ropa==='traje'){
-   s+='<path d="M62,170 C70,183 79,198 90,222 C101,198 110,183 118,170 C108,163 98,161 90,161 C82,161 72,163 62,170 Z" fill="#f4f4f7" stroke="#c4c4cf" stroke-width="2"/>';
-   s+='<path d="M90,163 L83,172 L87,193 L90,205 L93,193 L97,172 Z" fill="'+c2+'" stroke="'+dk2+'" stroke-width="2" stroke-linejoin="round"/>';
-   s+='<path d="M85,161 L95,161 L93,170 L87,170 Z" fill="'+c2+'" stroke="'+dk2+'" stroke-width="2" stroke-linejoin="round"/>';
-   s+='<path d="M61,170 L90,215 L79,250 L50,183 Z" fill="'+c1+'" stroke="'+dk+'" stroke-width="3" stroke-linejoin="round"/>';
-   s+='<path d="M119,170 L90,215 L101,250 L130,183 Z" fill="'+c1+'" stroke="'+dk+'" stroke-width="3" stroke-linejoin="round"/>';
-  }else if(st.ropa==='camiseta'){
-   s+='<path d="M63,170 C69,189 80,199 90,199 C100,199 111,189 117,170" fill="none" stroke="'+c2+'" stroke-width="5" stroke-linecap="round"/>';
-  }
-  s+='</svg>';
-  return s;
+ /* ===== Figura completa del manager: cabeza, torso, brazos, piernas y ropa ===== */
+ var BR='#0e1222';
+ function t(d,w,c,e){return '<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round" '+(e||'')+'/>'}
+ function crest(x,y,t,c1,c2){
+  return '<g transform="translate('+x+','+y+') scale('+(t/100)+')"><path d="M-40,-44 L40,-44 L40,6 Q36,34 0,48 Q-36,34 -40,6 Z" fill="'+c1+'" stroke="#ffd54a" stroke-width="7" stroke-linejoin="round"/><path d="M-12,-40 L12,-40 L12,37 L0,42 L-12,37 Z" fill="'+c2+'"/><circle cy="-6" r="14" fill="#fff"/></g>';
  }
- function bustHTML(st,w){
-  var hw=w,hh=Math.round(w*170/180),th=Math.round(w*250/180);
-  function col(id){var q=colorById(id);return q?q.hex:'#3D261C'}
-  return '<div style="position:relative;width:'+w+'px;height:'+th+'px"><div style="position:absolute;left:0;top:0;width:100%;height:100%">'+bodySVG(st)+'</div><img draggable="false" alt="" src="'+CARASVG({piel:st.piel,pelo:st.pelo,color:col(st.peloColor),barba:st.barba,colorBarba:col(st.barbaColor||st.peloColor)})+'" style="position:absolute;left:0;top:0;width:'+hw+'px;height:'+hh+'px;pointer-events:none"></div>';
+ function managerFigure(st){
+  var piel=skinHex(st.piel),linea=shade(piel,.48),c1=rhex(st.ropaColor),c2=rhex(st.ropaColor2),top=st.ropa;
+  var abajo=top==='traje'?'traje':top==='chandal'?'chandal':(top==='camiseta'||top==='sudadera')?'tejanos':'traje';
+  var calzado=(top==='traje'||top==='polo'||top==='camisa')?'zapatos':'blancas';
+  var colorAb=abajo==='traje'?'#252c46':abajo==='tejanos'?'#3f6596':shade(c1,.62);
+  function mano(x,y){return '<ellipse cx="'+x+'" cy="'+y+'" rx="33" ry="30" fill="'+piel+'" stroke="'+linea+'" stroke-width="9"/>'}
+  function pierna(x){
+   var s='<path d="M'+x+',915 L'+(x+106)+',915 L'+(x+96)+',1110 L'+(x+10)+',1110 Z" fill="'+colorAb+'" stroke="'+BR+'" stroke-width="9" stroke-linejoin="round"/>';
+   if(abajo==='tejanos')s+=t('M'+(x+18)+',936 Q'+(x+42)+',962 '+(x+80)+',940 M'+(x+20)+',1086 L'+(x+88)+',1086',6,'#e0a457','stroke-dasharray="11 10"');
+   else if(abajo==='chandal')s+=t('M'+(x+(x<376?16:90))+',928 L'+(x+(x<376?22:84))+',1102',13,c2);
+   else s+=t('M'+(x+53)+',945 L'+(x+53)+',1100',5,'#3b4468');
+   return s;
+  }
+  function zapato(cx){
+   if(calzado==='zapatos')return '<ellipse cx="'+cx+'" cy="1124" rx="60" ry="24" fill="#17181f" stroke="'+BR+'" stroke-width="9"/>'+t('M'+(cx-30)+',1114 Q'+cx+',1106 '+(cx+26)+',1113',6,'#5a5e70');
+   return '<path d="M'+(cx-62)+',1130 C'+(cx-64)+',1096 '+(cx-32)+',1092 '+cx+',1092 C'+(cx+40)+',1092 '+(cx+66)+',1104 '+(cx+62)+',1130 Z" fill="#f4f6fb" stroke="'+BR+'" stroke-width="9" stroke-linejoin="round"/>'+
+    '<path d="M'+(cx-64)+',1128 L'+(cx+64)+',1128 Q'+(cx+68)+',1148 '+(cx+48)+',1148 L'+(cx-48)+',1148 Q'+(cx-68)+',1148 '+(cx-64)+',1128 Z" fill="#fff" stroke="'+BR+'" stroke-width="8" stroke-linejoin="round"/>'+
+    t('M'+(cx-40)+',1118 Q'+cx+',1126 '+(cx+40)+',1104',10,'#aab4cc')+
+    t('M'+(cx-12)+',1098 L'+(cx+12)+',1098 M'+(cx-14)+',1108 L'+(cx+14)+',1108',6,'#8a94ad');
+  }
+  var piernas=pierna(254)+pierna(392)+zapato(304)+zapato(448)+(top==='traje'?'':'<path d="M262,915 L490,915 L486,948 L266,948 Z" fill="'+colorAb+'"/>');
+
+  var J='M318,664 C272,664 232,680 222,722 L218,930 Q376,956 534,930 L530,722 C520,680 480,664 434,664 Q418,716 376,720 Q334,716 318,664 Z';
+  var cuelloPiel='<path d="M316,660 Q340,712 376,722 Q412,712 436,660 Z" fill="'+piel+'"/>';
+  var base=cuelloPiel+'<path d="'+J+'" fill="'+c1+'" stroke="'+BR+'" stroke-width="9" stroke-linejoin="round"/>';
+  var torso='';
+  if(top==='traje'){
+   var Js='M322,660 C276,662 232,678 222,722 L212,940 Q376,968 540,940 L530,722 C520,678 476,662 430,660 L376,790 Z';
+   torso='<path d="M316,660 L436,660 L376,800 Z" fill="#fff"/>'
+    +'<path d="M322,658 Q340,712 376,722 Q412,712 430,658 Z" fill="'+piel+'"/>'
+    +'<path d="'+Js+'" fill="'+c1+'" stroke="'+BR+'" stroke-width="9" stroke-linejoin="round"/>'
+    +'<path d="M362,728 L390,728 L398,790 L376,826 L354,790 Z" fill="'+c2+'" stroke="'+BR+'" stroke-width="7" stroke-linejoin="round"/>'
+    +'<path d="M358,720 L394,720 L392,732 L360,732 Z" fill="'+c2+'" stroke="'+BR+'" stroke-width="5" stroke-linejoin="round"/>'
+    +'<path d="M318,664 L340,658 L376,724 L346,742 Z M434,664 L412,658 L376,724 L406,742 Z" fill="#fff" stroke="'+BR+'" stroke-width="7" stroke-linejoin="round"/>'
+    +'<path d="M322,662 L296,692 L312,722 L294,736 L374,832 L346,742 Z M430,662 L456,692 L440,722 L458,736 L378,832 L406,742 Z" fill="'+shade(c1,.72)+'" stroke="'+BR+'" stroke-width="8" stroke-linejoin="round"/>'
+    +'<path d="M446,764 L478,752 L484,772 L452,785 Z" fill="'+c2+'" stroke="'+BR+'" stroke-width="4" stroke-linejoin="round"/>'
+    +t('M376,828 L376,952',8,BR)+'<circle cx="394" cy="862" r="9" fill="'+BR+'"/>';
+  }else if(top==='chandal'){
+   torso=base
+    +'<clipPath id="mc"><path d="'+J+'"/></clipPath><path d="M200,650 L330,650 L292,760 L200,792 Z M552,650 L422,650 L460,760 L552,792 Z" fill="'+c2+'" clip-path="url(#mc)"/><path d="'+J+'" fill="none" stroke="'+BR+'" stroke-width="9" stroke-linejoin="round"/>'
+    +'<path d="M320,662 Q334,722 376,730 Q418,722 432,662 L446,676 Q430,748 376,756 Q322,748 306,676 Z" fill="'+shade(c1,.8)+'" stroke="'+BR+'" stroke-width="8" stroke-linejoin="round"/>'
+    +t('M376,752 L376,940',10,'#e6e9f2')+'<rect x="367" y="752" width="18" height="34" rx="7" fill="#e6e9f2" stroke="'+BR+'" stroke-width="5"/>'
+    +t('M226,908 Q376,934 526,908',24,shade(c1,.72))+crest(456,806,58,c1,c2);
+  }else if(top==='sudadera'){
+   torso=base
+    +'<path d="M306,664 Q322,742 376,750 Q430,742 446,664 L466,677 Q446,766 376,776 Q306,766 286,677 Z" fill="'+shade(c1,.8)+'" stroke="'+BR+'" stroke-width="8" stroke-linejoin="round"/>'
+    +t('M364,776 L360,860',9,c2)+t('M388,776 L392,860',9,c2)
+    +'<circle cx="360" cy="864" r="8" fill="'+c2+'" stroke="'+BR+'" stroke-width="3"/><circle cx="392" cy="864" r="8" fill="'+c2+'" stroke="'+BR+'" stroke-width="3"/>'
+    +t('M286,902 Q376,922 466,902',8,shade(c1,.75))+t('M286,902 L284,940 M466,902 L468,940',8,shade(c1,.75));
+  }else if(top==='polo'){
+   torso=base
+    +'<path d="M326,662 L356,656 L376,710 L344,726 Z" fill="'+c1+'" stroke="'+BR+'" stroke-width="7" stroke-linejoin="round"/>'
+    +'<path d="M426,662 L396,656 L376,710 L408,726 Z" fill="'+c1+'" stroke="'+BR+'" stroke-width="7" stroke-linejoin="round"/>'
+    +t('M332,668 L356,664 L372,706',4,c2)+t('M420,668 L396,664 L380,706',4,c2)
+    +'<path d="M366,712 L386,712 L388,838 L376,852 L364,838 Z" fill="'+shade(c1,.88)+'" stroke="'+BR+'" stroke-width="5" stroke-linejoin="round"/>'
+    +'<circle cx="376" cy="730" r="6" fill="'+c2+'" stroke="'+BR+'" stroke-width="2"/><circle cx="376" cy="764" r="6" fill="'+c2+'" stroke="'+BR+'" stroke-width="2"/><circle cx="376" cy="798" r="6" fill="'+c2+'" stroke="'+BR+'" stroke-width="2"/>'
+    +crest(458,800,40,c1,c2);
+  }else if(top==='camisa'){
+   torso=base
+    +'<path d="M326,662 L358,655 L376,712 L342,728 Z" fill="'+c2+'" stroke="'+BR+'" stroke-width="7" stroke-linejoin="round"/>'
+    +'<path d="M426,662 L394,655 L376,712 L410,728 Z" fill="'+c2+'" stroke="'+BR+'" stroke-width="7" stroke-linejoin="round"/>'
+    +'<path d="M365,720 L387,720 L387,922 L376,936 L365,922 Z" fill="'+shade(c1,.95)+'" stroke="'+BR+'" stroke-width="4" stroke-linejoin="round"/>'
+    +[748,784,820,856,892].map(function(y){return '<circle cx="376" cy="'+y+'" r="5.5" fill="'+c2+'" stroke="'+BR+'" stroke-width="2"/>'}).join('')
+    +'<path d="M430,774 L488,774 L488,832 L430,832 Z" fill="'+c1+'" stroke="'+BR+'" stroke-width="6" stroke-linejoin="round"/>'+t('M434,786 L484,786',4,c2);
+  }else if(top==='camiseta'){
+   torso=base+t('M314,670 Q332,740 376,744 Q420,740 438,670',24,c2);
+  }
+
+  var dArm='M262,718 L204,884';
+  var shortSleeve=(top==='camiseta'||top==='polo');
+  var arm;
+  if(shortSleeve){
+   arm=t(dArm,80,BR)+t(dArm,62,piel)+t('M262,718 L235,790',80,BR)+t('M262,718 L235,790',62,c1);
+   if(top==='polo')arm+=t('M207,779 L263,800',14,c2);
+  }else{
+   arm=t(dArm,80,BR)+t(dArm,62,c1)+(top==='chandal'?t(dArm,12,c2):'');
+   arm+=t('M205,876 L202,890',20,top==='traje'?'#fff':c2);
+  }
+  arm+=mano(200,916);
+  var lado=arm,otro='<g transform="translate(752,0) scale(-1,1)">'+arm+'</g>';
+
+  var colorPelo=colorById(st.peloColor),colorBarba=colorById(st.barbaColor||st.peloColor);
+  var capas=window.CARAS_LAYERS({piel:st.piel,pelo:st.pelo,color:colorPelo?colorPelo.hex:'#3D261C',barba:st.barba,colorBarba:colorBarba?colorBarba.hex:'#3D261C'});
+  return piernas+lado+otro+capas.cabeza+torso+capas.barba+capas.pelo;
  }
- window.AVATARHTML=avatarHTML;window.BUSTHTML=bustHTML;
+ function managerHTML(st,w){
+  var h=Math.round(w*1380/872);
+  var svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="-60 -200 872 1380" width="360" height="570">'
+   +'<ellipse cx="376" cy="1147" rx="190" ry="20" fill="#c3cde0"/>'+managerFigure(st)+'</svg>';
+  return '<div style="position:relative;width:'+w+'px;height:'+h+'px"><img draggable="false" alt="" src="data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)+'" style="position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;display:block"></div>';
+ }
+ function headHTML(st,w){
+  var h=Math.round(w*1350/872);
+  var colorPelo=colorById(st.peloColor),colorBarba=colorById(st.barbaColor||st.peloColor);
+  var capas=window.CARAS_LAYERS({piel:st.piel,pelo:st.pelo,color:colorPelo?colorPelo.hex:'#3D261C',barba:st.barba,colorBarba:colorBarba?colorBarba.hex:'#3D261C'});
+  var svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="-60 -200 872 1350" width="360" height="557">'+capas.cabeza+capas.barba+capas.pelo+'</svg>';
+  return '<div style="position:relative;width:'+w+'px;height:'+h+'px"><img draggable="false" alt="" src="data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)+'" style="position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;display:block"></div>';
+ }
+ window.AVATARHTML=avatarHTML;window.BUSTHTML=managerHTML;window.MANAGERHTML=managerHTML;window.HEADHTML=headHTML;
  function secTitle(t){return '<div style="font-size:26px;font-weight:700;letter-spacing:2px;color:#c9c9ff;margin:0 0 9px 4px">'+t+'</div>'}
  function optCell(attr,val,label,on,avatar,w,h){
   return '<div class="go" '+attr+'="'+val+'" title="'+esc(label)+'" style="width:'+w+'px;height:'+h+'px;border-radius:8px;background:linear-gradient(#f1f3ff,#c9ccf5);border:4px solid '+(on?'#ffffff':'#2a2f8a')+';box-sizing:border-box;padding:3px 2px;text-align:center">'
@@ -3729,7 +3786,7 @@ try{var _q=window.SLDATA()[window.CURSLOT];if(_q&&window.CTEAM&&_q.team==CTEAM[0
   var h=window.HDR;
   h+='<div class="abs" style="left:0;top:139px;width:2000px;height:63px;background:rgba(10,10,30,.82);text-align:center;line-height:63px;font-size:35px;font-weight:700">PERFIL · CREAR MANAGER</div>';
   h+='<div class="abs" style="left:90px;top:215px;width:590px;height:675px;border-radius:14px;background:linear-gradient(#f4f6ff,#d9dcff);box-shadow:0 4px 10px rgba(0,0,0,.4)">';
-  h+='<div class="abs" style="left:120px;top:16px;width:350px">'+bustHTML(P,350)+'</div>';
+  h+='<div class="abs" style="left:145px;top:16px;width:300px">'+managerHTML(P,300)+'</div>';
   h+='<div class="abs" style="left:45px;top:506px;font-size:16px;font-weight:700;letter-spacing:2px;color:#4c4c8a">NOMBRE</div>';
   h+='<div class="abs" style="left:305px;top:506px;font-size:16px;font-weight:700;letter-spacing:2px;color:#4c4c8a">APELLIDO</div>';
   h+='<input id="pfn" autocomplete="off" maxlength="18" placeholder="Nombre" value="'+esc(P.nombre)+'" style="position:absolute;left:45px;top:530px;width:240px;height:46px;border:2px solid #b8b8d8;border-radius:6px;background:#fff;color:#1a1450;font-size:23px;font-weight:700;padding:0 10px;outline:none;box-sizing:border-box">';
@@ -3764,13 +3821,13 @@ try{var _q=window.SLDATA()[window.CURSLOT];if(_q&&window.CTEAM&&_q.team==CTEAM[0
   }else if(TAB==='BARBA'){
    c+=secTitle('BARBA');
    c+='<div style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 4px 2px">';
-   BEARDS.forEach(function(be){var st=Object.assign({},P,{barba:be.id});c+=optCell('data-b',be.id,be.label,P.barba===be.id,avatarHTML(st,110),140,160)});
+   BEARDS.forEach(function(be){var st=Object.assign({},P,{barba:be.id});c+=optCell('data-b',be.id,be.label,P.barba===be.id,headHTML(st,108),140,202)});
    c+='</div>';
    c+='<div style="margin:10px 0 0 8px;font-size:18px;color:#aeb1e6">El color de la barba se elige en la pestaña PIEL Y COLORES.</div>';
   }else if(TAB==='VESTIMENTA'){
    c+=secTitle('ESTILO');
    c+='<div style="display:flex;flex-wrap:wrap;gap:10px;margin:0 0 10px 2px">';
-   ROPA.forEach(function(ro){var st=Object.assign({},P,{ropa:ro.id});c+=optCell('data-r',ro.id,ro.label,P.ropa===ro.id,bustHTML(st,112),156,196)});
+   ROPA.forEach(function(ro){var st=Object.assign({},P,{ropa:ro.id});c+=optCell('data-r',ro.id,ro.label,P.ropa===ro.id,managerHTML(st,104),156,202)});
    c+='</div>';
    c+=secTitle('COLOR PRINCIPAL · '+esc((rcolor(P.ropaColor)||{}).label||''));
    c+='<div style="display:grid;grid-template-columns:repeat(8,54px);gap:10px 8px;margin:0 0 8px 8px">';
