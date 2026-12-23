@@ -425,15 +425,17 @@ const PEINADO_ID={rizadopuntas:'rizado',texturizado_corto:'texturado',rubio_cort
 const BARBA_ID={ninguna:'sin',barba_espesa:'espesa',balbo:'candado'};
 const cache={};
 // data: URI para que los ids de cada SVG no choquen entre caras
-window.CARASVG=function(f){
- const k=[f.piel,f.pelo,f.color,f.barba,f.colorBarba].join('|');
+window.CARASVG=function(f,player){
+ const k=[f.piel,f.pelo,f.color,f.barba,f.colorBarba].join('|')+(player?'|p':'');
  if(!cache[k]){
   const cam=String(f.pelo).replace(/_(\w)/g,(m,c)=>c.toUpperCase()), pe=PEINADO_ID[f.pelo]||cam, ba=BARBA_ID[f.barba]||f.barba;
   const L=capasCabeza(PIELES[PIEL_ID[f.piel]??1]);
-  cache[k]='data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="-44 -112 840 793" width="360" height="340">'+L.orejas+L.base+L.cejas+L.ojos+L.nariz+L.boca+barba(ba in BARBAS?ba:'sin',f.colorBarba)+pelo(PEINADOS[pe]?pe:'crew',f.color)+'</svg>');
+  const vb=player?'-195 -300 1143 1080':'-44 -112 840 793';
+  cache[k]='data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+vb+'" width="360" height="340">'+L.orejas+L.base+L.cejas+L.ojos+L.nariz+L.boca+barba(ba in BARBAS?ba:'sin',f.colorBarba)+pelo(PEINADOS[pe]?pe:'crew',f.color)+'</svg>');
  }
  return cache[k];
 };
+window.CARASVG_FIT=function(f){return window.CARASVG(f,true)};
 window.CARAS_LAYERS=function(f){
  const cam=String(f.pelo).replace(/_(\w)/g,(m,c)=>c.toUpperCase()), pe=PEINADO_ID[f.pelo]||cam, ba=BARBA_ID[f.barba]||f.barba;
  const L=capasCabeza(PIELES[PIEL_ID[f.piel]??1]);
