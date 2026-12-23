@@ -1397,7 +1397,14 @@ function forma(t){if(!XI)return FORMA;const x=XI[t], n=Math.max(...x.map(f=>f.fi
  return x.map((f,i)=>{if(!f.fila)return FORMA[0];const l=x.filter(o=>o.fila===f.fila),k=l.indexOf(f),r=rol(t,i),banda=r==='carril'?.08:r==='extremo'?.12:0;
   return [.19+.45*(f.fila-1)/(n-1),banda?(k?1-banda:banda):.5+(k-(l.length-1)/2)*.23]})}
 function crear(){J=[];for(let t=0;t<2;t++)forma(t).forEach(([u,v],i)=>{const casa=t?1-u:u;if(EXT&&t)v=1-v;J.push({t,i,asp:EXT?i:i===0?5:(i-1)%5,u:casa,v,bu:casa,bv:v,giro:t?270:90,fase:Math.random(),corre:false,acc:null,freno:0,rol:rol(t,i)})});for(const j of J){j.ido=fuera(j);j.u0b=j.bu;j.v0b=j.bv}for(const t of [0,1])recolocar(t)}
-function saque(t){tirando=false;jugada=null;parada=null;ultimo=t;crear();celebrado=null;balon_={u:.5,v:.5,z:0};vuelo=null;suelto=null;dueno=J[(t?11:0)+9];dueno.u=.5-(t?-.012:.012);dueno.v=.5;pausa=1.2;dueno.freno=az(.3,.6)}
+function saque(t){tirando=false;jugada=null;parada=null;ultimo=t;crear();celebrado=null;balon_={u:.5,v:.5,z:0};vuelo=null;suelto=null;
+ const act=J.filter(o=>o.t===t&&o.i>0&&!fuera(o));
+ const j=act.find(o=>o.i===9)||act.sort((a,b)=>Math.hypot(a.u-.5,a.v-.5)-Math.hypot(b.u-.5,b.v-.5))[0]||J[(t?11:0)+9];
+ const r=act.filter(o=>o!==j&&(o.i===6||o.i===5||o.i===7)).sort((a,b)=>Math.abs(a.v-.5)-Math.abs(b.v-.5))[0]||act.find(o=>o!==j);
+ dueno=j;dueno.u=.5-(t?-.012:.012);dueno.v=.5;pausa=1.2;dueno.freno=az(.3,.6);
+ // saque de centro: el balon se juega hacia atras a un companero
+ if(r)setT(1.05,()=>{if(dueno!==j)return;j.giro=mira(r.u-j.u,r.v-j.v);accion(j,'chutar',.35);ultimo=t;lanzar(j,{u:acota(r.u,.05,.95),v:acota(r.v,.05,.95)},.42,14,()=>{dueno=r;r.freno=.25});vuelo.para=r});
+}
 const dist=(a,b)=>Math.hypot((a.u-b.u)*1.75,a.v-b.v);
 const mira=(du,dv)=>((Math.round(Math.atan2(du*1400,dv*752)*4/Math.PI)*45)+360)%360;
 function accion(j,nombre,dur){j.acc={nombre,t:0,dur}}
@@ -1453,7 +1460,7 @@ function chutar(j,gol,alto,tipo,z0){
  dueno=null;ultimo=j.t;
  let zIni=z0||0;const lz=(de,a,dur,alto2,fin)=>{const z=zIni;zIni=0;lanzar(de,a,dur,alto2,fin,0,z)};
  pausa=0;
- setT(.2,()=>{
+ setT(tipo==='cabeza'?0:.2,()=>{
   por.giro=d>0?270:90;
   if(suerte>=.34)ANIMO[j.t]=.7;
   if(suerte<.34){accion(por,'estirada',1.1);lz(j,{u:linea+d*.015,v},.55*t,alto||45,()=>{marcador[j.t]++;cartel='GOL';ANIMO[j.t]=5;
@@ -1532,7 +1539,7 @@ function dueloAereo(t,meta,cabeceador,ventaja){
  if(!att)return;
  const def=J.filter(o=>o.t!==t&&o.i>0&&!fuera(o)).sort((a,b)=>dist(a,meta)-dist(b,meta))[0];
  const mov=[[att,meta.u,meta.v]];if(def)mov.push([def,acota(meta.u+(t?.012:-.012),.02,.98),acota(meta.v,.04,.96)]);
- parar(.55,mov,()=>{
+ parar(.24,mov,()=>{
   if(def)def.acc=null;
   const p=acota(.52+((atr(att,'dis')+atr(att,'ent')*.45)-((def?atr(def,'def')+atr(def,'ent')*.45:0)))/180+(ventaja||0),.15,.88);
   if(!def||Math.random()<p)chutar(att,false,55,'cabeza',Math.max(0,balon_.z));
