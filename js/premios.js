@@ -120,7 +120,7 @@ function golazoSimulado(){
 }
 function puskas(){
  var T=window.TEMP,g=(T.golazos||[]).filter(function(x){return x.y===T.y})[0]||golazoSimulado();if(!g)return null;
- return {n:g.n,t:g.t,nat:g.nat,d:TIPO[g.tipo]+' · '+g.dist+' m · min '+g.min+(g.riv?' · vs '+g.riv:''),comp:g.comp};
+ return {n:g.n,t:g.t,nat:g.nat,d:TIPO[g.tipo]+' · '+g.dist+' m · min '+g.min+(g.riv?' · vs '+g.riv:''),comp:g.comp,gol:{tipo:g.tipo,n:g.n,t:g.t,riv:g.riv}};
 }
 
 function cierra(){
@@ -223,7 +223,8 @@ function tarjetas(w){
   var fila=function(top,h,css,v){return '<div style="position:absolute;left:8px;right:8px;top:'+top+'px;height:'+h+'px;line-height:'+h+'px;display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;overflow:hidden;'+css+'">'+v+'</div>'};
   var cuerpo=!g?fila(330,40,'font-size:24px','Desierto')
    :fila(318,38,'font-size:23px;font-weight:700',fl(g.nat,30)+'<span>'+(/^Entrenador del /.test(g.n)?'Su entrenador':g.n)+'</span>')+fila(362,34,'font-size:19px',escudo(g.t,30)+'<span>'+g.t+'</span>')
-    +'<div style="position:absolute;left:14px;right:14px;top:412px;font-size:17px;line-height:23px;font-weight:700;color:#4a4a6a;text-align:center">'+(g.d||'').split(' · ').join('<br>')+'</div>';
+    +'<div style="position:absolute;left:14px;right:14px;top:412px;font-size:17px;line-height:23px;font-weight:700;color:#4a4a6a;text-align:center">'+(g.d||'').split(' · ').join('<br>')+'</div>'
+    +(k==='puskas'?'<div style="position:absolute;left:54px;top:516px;width:160px;height:44px;line-height:44px;border-radius:8px;background:#14307a;color:#fff;text-align:center;font-size:19px;font-weight:700;cursor:pointer;z-index:2" onclick="event.stopPropagation();VERGOL(0)">▶ VER GOL</div>':'');
   return '<div style="position:absolute;left:'+x+'px;top:240px;width:268px;height:56px;line-height:56px;background:#3a3a46;font-size:20px;font-weight:700;text-align:center;text-transform:uppercase;white-space:nowrap;'+C+'">'+t[1]+'</div>'
    +'<div style="position:absolute;left:'+x+'px;top:298px;width:268px;height:490px;background:'+(mio?'#fff':'#c9c9d6')+';border-bottom:6px solid #4a4a6a;color:#1c1c40;'+C+'">'
    +(g&&window.BUSTHTML?fila(2,312,'',figura(k,g,196)):fila(90,140,'',ico(k,140)))+cuerpo+'</div>';
