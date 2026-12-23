@@ -1396,7 +1396,7 @@ function saque(t){tirando=false;jugada=null;parada=null;ultimo=t;crear();celebra
 const dist=(a,b)=>Math.hypot((a.u-b.u)*1.75,a.v-b.v);
 const mira=(du,dv)=>((Math.round(Math.atan2(du*1400,dv*752)*4/Math.PI)*45)+360)%360;
 function accion(j,nombre,dur){j.acc={nombre,t:0,dur}}
-let ROJAS=[], roja=null, ET=0; const FUERA=new Set(); // expulsados, por equipo e indice en la plantilla
+let ROJAS=[], ROJAS_TOTAL=[], roja=null, ET=0; const FUERA=new Set(); // expulsados, por equipo e indice en la plantilla
 const fuera=j=>FUERA.size>0&&FUERA.has(j.t+':'+XI[j.t][j.i].idx);
 let suelto=null;const acota=(x,a,b)=>Math.max(a,Math.min(b,x));
 function lanzar(desde,a,dur,alto,fin){suelto=null;vuelo={u0:desde.u,v0:desde.v,u1:a.u,v1:a.v,t:0,dur,alto,fin};dueno=null}
@@ -1749,6 +1749,8 @@ function marcadorArriba(x){const k=W/2000, luz=c=>{const n=parseInt(c.slice(1),1
  x.textAlign='right';x.fillStyle=luz(a)>150?'#111':'#fff';x.fillText(EQUIPOS[0].nombre,838,69,630);
  x.textAlign='left';x.fillStyle=luz(b)>150?'#111':'#ffd23a';x.fillText(EQUIPOS[1].nombre,1150,69,630);
  x.textAlign='center';x.fillStyle='#fff';x.fillText(marcador[0],920,69);x.fillText(marcador[1],1076,69);x.fillStyle='#ffe600';const mc=Math.floor(minuto),mclock=(!ET&&mc>90)?"90'+"+(mc-90):String(mc);x.font='700 '+(mclock.length>2?32:46)+'px '+f;x.fillText(mclock,998,69);
+ const rc=[0,0];for(const r of ROJAS_TOTAL)if(r.m<=Math.floor(minuto))rc[r.s]++;
+ for(let t=0;t<2;t++){const n=rc[t];if(!n)continue;const cx=t?1076:920,total=n*18+(n-1)*4;for(let i=0;i<n;i++){const sx=cx-total/2+i*22;x.fillStyle='#e02020';x.strokeStyle='#fff';x.lineWidth=2;x.fillRect(sx,102,18,26);x.strokeRect(sx,102,18,26)}}
  if(parada&&parada.txt){x.fillText(parada.txt,998,170)}
  if(TS){x.fillStyle='#000c';x.fillRect(700,200,600,150);x.textAlign='center';x.font='700 30px '+f;x.fillStyle='#fff';x.fillText('PENALTIS',1000,222);
   for(const t of [0,1]){const y=265+t*52,L=TS.hist[t];x.fillStyle='#fff';x.fillText(L.filter(v=>v).length,1265,y);x.textAlign='left';x.fillText(EQUIPOS[t].nombre,720,y,190);x.textAlign='center';
@@ -2639,7 +2641,7 @@ if(EXT){
  const s=document.createElement('button');s.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5l8 7-8 7zM13 5l8 7-8 7z" fill="currentColor"/></svg>';s.setAttribute('aria-label','Saltar partido');s.onclick=acabar;document.getElementById('menu').appendChild(s);
  velocidad(1);
  addEventListener('message',ev=>{const c=ev.data&&ev.data.config;if(!c||ev.source!==parent||GOLES)return;
-  vestir(1,c.visitante,vestir(0,c.local));XI=[c.local.once,c.visitante.once];[c.local,c.visitante].forEach((e,k)=>{FORM[k]=e.tactica;LANZ[k]=e.lanz||{};if(e.plan)PLAN[k]=e.plan});MIO=c.mio||0;document.getElementById('t').hidden=!c.gestion;GOLES=c.goles;TANDA=!!c.tanda;ROJAS=c.rojas||[];FIN=c.fin;ET=c.et||0;ESTADIO=c.estadio;ARBITRO=c.arbitro||'';RECINTO=c.local.nombre==='Casa Pía'?'Estádio Municipal de Rio Maior':c.recinto||'';if(FOTO)foto();else arrancar()});
+  vestir(1,c.visitante,vestir(0,c.local));XI=[c.local.once,c.visitante.once];[c.local,c.visitante].forEach((e,k)=>{FORM[k]=e.tactica;LANZ[k]=e.lanz||{};if(e.plan)PLAN[k]=e.plan});MIO=c.mio||0;document.getElementById('t').hidden=!c.gestion;GOLES=c.goles;TANDA=!!c.tanda;ROJAS=c.rojas||[];ROJAS_TOTAL=ROJAS.slice();FIN=c.fin;ET=c.et||0;ESTADIO=c.estadio;ARBITRO=c.arbitro||'';RECINTO=c.local.nombre==='Casa Pía'?'Estádio Municipal de Rio Maior':c.recinto||'';if(FOTO)foto();else arrancar()});
  parent.postMessage({partido:'listo'},'*');
 }else arrancar();
 if(!FOTO)requestAnimationFrame(bucle);
