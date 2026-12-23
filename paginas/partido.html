@@ -693,20 +693,20 @@ function paso(t){ // t: 0..1 o null (quieto)
 const trazo=(d,c,l=BORDE,w=9)=>`<path d="${d}" fill="${c}" stroke="${l}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`;
 
 // ---------- cuerpo de frente y de espaldas ----------
-function cuerpoFrente(p,espalda){
+function cuerpoFrente(p,espalda,alza){
  const q=cuerpo(true), [pi,pd]=partir(q.piernas), [ai,ad]=partir(q.antebrazos), [mi,md]=partir(q.mangas);
  const ri=9+p.s*11, rd=9-p.s*11;
  let tronco=q.tronco;
  if(espalda)tronco=tronco.slice(tronco.indexOf('<clipPath id="tr">')).replace(/<path d="M318,666 C330,692[^>]*\/>/,`<path d="M318,664 Q376,682 434,664" fill="none" stroke="${E.cuello}" stroke-width="17" stroke-linecap="round"/>`);
  return {piernas:mueve(pi,0,-p.pi)+mueve(pd,0,-p.pd),
   torso:q.cadera+tronco,
-  brazos:giraBrazo(ai,ri)+giraBrazo(ad,rd)+giraBrazo(mi,ri)+giraBrazo(md,rd)};
+  brazos:alza?'':giraBrazo(ai,ri)+giraBrazo(ad,rd)+giraBrazo(mi,ri)+giraBrazo(md,rd)};
 }
 const cuelloAlto=(dx)=>{const d=`M${262+dx},706 C${280+dx},660 ${326+dx},642 ${376+dx},642 C${426+dx},642 ${472+dx},660 ${490+dx},706`, lleno=d+` L${430+dx},736 L${322+dx},736 Z`;return `<clipPath id="ca"><path d="${lleno}"/></clipPath><path d="${lleno}" fill="${E.c1}"/><g clip-path="url(#ca)"><g fill="${E.c2}" transform="translate(${dx*1.3},0)">${DIS[E.diseno][1]}</g></g><path d="${d}" fill="none" stroke="${BORDE}" stroke-width="9" stroke-linecap="round"/>`};
 const dorsalSVG=(x,an)=>`<text x="${x}" y="850" text-anchor="middle" font-family="Arial Black,Arial" font-weight="900" font-size="128" fill="#fff" stroke="${BORDE}" stroke-width="12" paint-order="stroke" transform="translate(${x},0) scale(${an},1) translate(${-x},0)">${E.dorsal??9}</text>`;
 
 // ---------- cuerpo de lado (mira a la derecha) ----------
-function cuerpoLado(p){
+function cuerpoLado(p,alza){
  const s=PIELES[E.piel], ln=oscuro(s,.48);
  const pierna=(ang,lejos)=>`<g transform="rotate(${ang},372,950)">
   ${trazo('M332,970 L420,970 L414,1108 L336,1108 Z',lejos?oscuro(s,.87):s,ln)}
@@ -720,12 +720,12 @@ function cuerpoLado(p){
    ${trazo('M334,718 C342,682 392,682 400,720 L404,792 Q372,804 338,792 Z',E.mangas)}</g>`;
  const torso='M318,668 C262,690 246,760 258,830 L252,904 C310,920 450,920 500,900 C500,860 490,830 494,790 C496,730 474,680 424,664 Z';
  return {
-  atras:brazo(p.s*34)+pierna(p.s*30,true),
+  atras:(alza?'':brazo(p.s*34))+pierna(p.s*30,true),
   piernas:pierna(-p.s*30,false),
   torso:trazo('M254,896 C310,914 450,914 498,896 L510,988 C450,1004 300,1004 244,986 Z',E.pantalon)
    +(E.conPantalon?`<path d="M376,906 L378,992" stroke="${E.detPantalon}" stroke-width="20"/>`:'')
    +`<clipPath id="tl"><path d="${torso}"/></clipPath><path d="${torso}" fill="${E.c1}"/><g clip-path="url(#tl)" fill="${E.c2}">${E.diseno==='rayas'?'<rect x="280" y="640" width="60" height="300"/><rect x="420" y="640" width="60" height="300"/>':''}</g><path d="${torso}" fill="none" stroke="${BORDE}" stroke-width="9" stroke-linejoin="round"/>`,
-  delante:brazo(-p.s*34)};
+  delante:alza?'':brazo(-p.s*34)};
 }
 
 // ---------- cabeza de perfil y de espaldas, con las cortinas ----------
@@ -806,8 +806,8 @@ function cabezaEspaldaBase(media){ // media: en diagonal (mirando hacia atras y 
 }
 
 // ---------- montar cada direccion ----------
-async function fotograma(giro,t,sinDorsal){
- if(giro>180){const b=await fotograma(360-giro,t===null?null:(t+.5)%1,true), o=lienzo(), g=o.getContext('2d');
+async function fotograma(giro,t,sinDorsal,alza){ // alza (portero): 'manos' arriba, 'espera' brazos al frente, 'coge' con el balon
+ if(giro>180){const b=await fotograma(360-giro,t===null?null:(t+.5)%1,true,alza), o=lienzo(), g=o.getContext('2d');
   const eje=(CX-VB[0])*ESC;g.translate(2*eje,0);g.scale(-1,1);g.drawImage(b,0,0);g.setTransform(1,0,0,1,0,0);
   if(giro===225)g.drawImage(await cargar(mueve(dorsalSVG(410,.9),0,paso(t).bote)),0,0);
   return o;}
@@ -815,15 +815,18 @@ async function fotograma(giro,t,sinDorsal){
  const pon=async s=>g.drawImage(await cargar(s),0,0);
  const giraCapa=async(s,D)=>g.drawImage(await girado(s,D),0,0);
  const sombra=`<ellipse cx="376" cy="1146" rx="190" ry="30" fill="#000" opacity=".22"/>`;
- await pon(sombra);
+ if(!alza)await pon(sombra);
+ const para=alza==='espera'||alza==='coge';
+ const cogido=(x,y)=>brazoPose([262,725],[x-190,y+20],[x-78,y+8],'cerrado')+(alza==='coge'?balon(x,y,82):'')+brazoPose([490,725],[x+190,y+20],[x+78,y+8],'cerrado');
+ if(para&&giro>=135)await pon(cogido(giro===180?376:540,790)); // de espaldas: el balon queda por delante del cuerpo
  const L=capasCabeza(PIELES[E.piel]), cara=L.cejas+L.ojos+L.nariz+L.boca, arriba=s=>mueve(s,0,p.bote);
  if(giro===0||giro===180){
-  const b=cuerpoFrente(p,giro===180);
+  const b=cuerpoFrente(p,giro===180,alza);
   await pon(b.piernas);await pon(arriba(b.torso));
   if(giro===0){await pon(arriba(L.cuello+b.brazos+L.orejas+L.base+cara+barba(E.barba,E.colorBarba)));await pon(arriba(pelo(E.peinado,E.pelo)));}
   else{await pon(arriba(b.brazos));await pon(arriba(cabezaEspalda(false)+''));await pon(arriba(dorsalSVG(376,1)));}
  }else if(giro===45){
-  const b=cuerpoFrente(p,false), rap=E.peinado==='rapado';
+  const b=cuerpoFrente(p,false,alza), rap=E.peinado==='rapado';
   await giraCapa(b.piernas,18);await giraCapa(arriba(b.torso),24);await giraCapa(arriba(b.brazos),16);
   await pon(arriba(L.cuello+esp(oreja(108,446,.9))+L.base));
   const k=rap?1:E.peinado==='calvo'?1:.55, lado=(c,dx,an=1,cx=0)=>`<g transform="translate(${dx*k+cx},0) scale(${an},1) translate(${-cx},0)">${c}</g>`;
@@ -833,14 +836,16 @@ async function fotograma(giro,t,sinDorsal){
   await pon(arriba(rap?peloDiagFrente():pelo(E.peinado,E.pelo).split(`<path d="${HUECO}"`).map((t,i)=>i?t.slice(t.indexOf('/>')+2):t).join('')));
   await pon(arriba(oreja(100,448,1.12)));
  }else if(giro===90){
-  const b=cuerpoLado(p);
+  const b=cuerpoLado(p,alza);
   const incl=x=>t!==null&&ZANCADA>1?`<g transform="rotate(10,372,950)">${x}</g>`:x;
-  await pon(incl(b.atras));await pon(b.piernas);await pon(incl(arriba(b.torso)));await pon(incl(arriba(b.delante)));await pon(incl(arriba(cabezaLado())));
+  await pon(incl(b.atras));await pon(b.piernas);await pon(incl(arriba(b.torso)));await pon(incl(arriba(b.delante)));if(alza==='manos')await pon(brazoPose([366,738],[540,600],[640,290],'abierto'));else if(para)await pon(brazoPose([366,738],[500,840],[640,770],'cerrado'));await pon(incl(arriba(cabezaLado())));if(alza==='manos')await pon(brazoPose([390,740],[620,690],[750,420],'abierto'));else if(para)await pon((alza==='coge'?balon(665,800,82):'')+brazoPose([390,745],[520,880],[640,850],'cerrado'));
  }else{ // 135
-  const b=cuerpoFrente(p,true);
+  const b=cuerpoFrente(p,true,alza);
   await giraCapa(b.piernas,-26);await giraCapa(arriba(b.torso),-34);await giraCapa(arriba(b.brazos),-24);
   await pon(arriba(cabezaEspalda(true)));if(!sinDorsal)await pon(arriba(dorsalSVG(342,.9)));
  }
+ if(alza==='manos'&&giro!==90)await pon(brazoPose([262,725],[140,690],[55,545],E.guantes?'abierto':'')+brazoPose([490,725],[612,690],[697,545],E.guantes?'abierto':''));
+ else if(para&&(giro===0||giro===45))await pon(cogido(376+giro*2,800));
  return o;
 }
 let N=8;
@@ -993,6 +998,7 @@ let XI=null;
 function aspecto(f){const cam=f.pelo.replace(/_(\w)/g,(m,c)=>c.toUpperCase()), pe=PEINADO_ID[f.pelo]||cam, ba=BARBA_ID[f.barba]||f.barba;
  return {piel:PIEL_ID[f.piel]??1,peinado:PEINADOS[pe]?pe:'crew',pelo:f.color,barba:ba in BARBAS?ba:'sin',colorBarba:f.colorBarba,dorsal:f.num}}
 const gesto=(nombre,pasos)=>Promise.all(posturas(ACC[nombre],pasos).map(p=>imagen(dibujaPostura(ACC[nombre],p,true,EA))));
+async function porDirecciones(alza){const r={};for(const [,a] of DIRS)r[a]=await fotograma(a,null,false,alza);return r}
 const PLANTILLA=[[],[]]; // PLANTILLA[equipo][aspecto]
 async function preparar(listos){
  ESC=.085;N=4;ZANCADA=1.6;
@@ -1004,7 +1010,7 @@ async function preparar(listos){
   }
  listos();
  for(const [v,portero,suyo] of gestos){E=suyo;
-  if(portero){v.estirada=await gesto('estirada',3);v.blocar=await gesto('blocar',3);v.punos=await gesto('punos',3)}
+  if(portero){v.estirada=await gesto('estirada',3);v.blocar=await gesto('blocar',3);v.punos=await gesto('punos',3);v.manos=await porDirecciones('manos');v.espera=await porDirecciones('espera');v.coge=await porDirecciones('coge')}
   else{v.chutar=await gesto('chutar',3);v.entrada=await gesto('entrada',2);v.barrida=await gesto('barrida',2);v.banda=await gesto('banda',2)}
   v.cabeza=await gesto('cabeza',3);
   v.celebrar=await gesto('celebrar',4);
@@ -1293,21 +1299,39 @@ function fondo(){
  const poli=p=>{x.beginPath();p.forEach(([u,v],i)=>{const [a,b]=punto(u,v);i?x.lineTo(a,b):x.moveTo(a,b)});x.closePath()};
  x.fillStyle='#86ad45';poli([[0,0],[1,0],[1,1],[0,1]]);x.fill();
  x.fillStyle='#80a741';for(let i=0;i<12;i+=2){poli([[i/12,0],[(i+1)/12,0],[(i+1)/12,1],[i/12,1]]);x.fill()}
- x.strokeStyle='#eef6e2';x.lineWidth=3;
+ marcas(x,'#eef6e2',3);
+ return c;
+}
+function marcas(x,col,g){
+ const poli=p=>{x.beginPath();p.forEach(([u,v],i)=>{const [a,b]=punto(u,v);i?x.lineTo(a,b):x.moveTo(a,b)});x.closePath()};
+ x.strokeStyle=col;x.lineWidth=g;
  poli([[0,0],[1,0],[1,1],[0,1]]);x.stroke();poli([[.5,0],[.5,1]]);x.stroke();
  for(const d of [0,1]){const u=v=>d?1-v:v;
   poli([[u(0),.19],[u(.16),.19],[u(.16),.81],[u(0),.81]]);x.stroke();poli([[u(0),.36],[u(.06),.36],[u(.06),.64],[u(0),.64]]);x.stroke();
-  const [a,b]=punto(u(.115),.5);x.fillStyle='#eef6e2';x.beginPath();x.arc(a,b,5,0,7);x.fill();
+  const [a,b]=punto(u(.115),.5);x.fillStyle=col;x.beginPath();x.arc(a,b,g+2,0,7);x.fill();
   x.beginPath();x.ellipse(a,b,100,100,0,d?Math.PI-.93:-.93,d?Math.PI+.93:.93);x.stroke();}
  const [mx,my]=punto(.5,.5);x.beginPath();x.ellipse(mx,my,125,103,0,0,7);x.stroke();
- return c;
 }
-function porteria(x,d){ // red con un poco de altura
- const s=d?1:-1, [ax,ay]=punto(d,.43), [bx,by]=punto(d,.57);
- x.strokeStyle='#ffffffaa';x.lineWidth=1.5;
- for(let i=0;i<=8;i++){const t=i/8, px=ax+(bx-ax)*t, py=ay+(by-ay)*t;x.beginPath();x.moveTo(px,py-52);x.lineTo(px+s*38,py-44);x.lineTo(px+s*38,py);x.stroke()}
- for(let j=0;j<=4;j++){const h=j*11;x.beginPath();x.moveTo(ax+s*38,ay-h);x.lineTo(bx+s*38,by-h);x.stroke()}
- x.strokeStyle='#fff';x.lineWidth=5;x.beginPath();x.moveTo(ax,ay);x.lineTo(ax,ay-54);x.lineTo(bx,by-54);x.lineTo(bx,by);x.stroke();
+function porteria(x,d){ // caja con fondo, techo y laterales de red
+ const s=d?1:-1, [ax,ay]=punto(d,.43), [bx,by]=punto(d,.57), H=54;
+ // delante: A,B (suelo) y A1,B1 (larguero); detras: C,E (suelo) y C1,E1 (arriba, algo mas bajo)
+ const A=[ax,ay],B=[bx,by],A1=[ax,ay-H],B1=[bx,by-H],C=[ax+s*46,ay],E=[bx+s*46,by],C1=[ax+s*32,ay-H+5],E1=[bx+s*32,by-H+5];
+ const camino=p=>{x.beginPath();p.forEach((q,i)=>i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1]));};
+ const red=(p,tono)=>{camino(p);x.closePath();x.save();x.fillStyle=tono;x.fill();x.clip();
+  const X=p.map(q=>q[0]),Y=p.map(q=>q[1]),x0=Math.min(...X),x1=Math.max(...X),y0=Math.min(...Y),y1=Math.max(...Y),h=y1-y0;
+  x.strokeStyle='#ffffff8c';x.lineWidth=1;x.beginPath();
+  for(let i=x0-h;i<x1+h;i+=8){x.moveTo(i,y0);x.lineTo(i+h,y1);x.moveTo(i,y0);x.lineTo(i-h,y1)}
+  x.stroke();x.restore();camino(p);x.closePath();x.strokeStyle='#ffffffb0';x.lineWidth=1;x.stroke()};
+ camino([A,C,E,B]);x.fillStyle='#0002';x.fill();
+ red([C,E,E1,C1],'#ffffff24');   // fondo
+ red([A,C,C1,A1],'#ffffff1c');   // lateral de arriba
+ red([A1,B1,E1,C1],'#ffffff14');  // techo
+ red([B,E,E1,B1],'#ffffff10');   // lateral de abajo
+ x.lineCap='round';x.lineJoin='round';
+ x.strokeStyle='#dfe6ee';x.lineWidth=2.5;camino([A1,C1,C,E,E1,B1]);x.stroke();camino([C1,E1]);x.stroke();
+ x.strokeStyle='#0004';x.lineWidth=8;camino([A,A1,B1,B]);x.stroke();
+ x.strokeStyle='#fff';x.lineWidth=5.5;camino([A,A1,B1,B]);x.stroke();
+ x.lineCap='butt';x.lineJoin='miter';
 }
 // ---------- grada: muñequitos sencillos ----------
 const FANS=[], ANIMO=[0,0];
@@ -1360,7 +1384,7 @@ const ENERGIA={}, energiaDe=j=>{const c=j.t+':'+(XI?XI[j.t][j.i].idx:j.i);const 
 function gastar(min){const onces=J.length?J:XI?XI.flatMap((o,t)=>o.map((_,i)=>({t,i}))):[]; // saltado en la presentacion: aun no hay J
  if(min>0)for(const j of onces){if(fuera(j))continue;const s=situacion(j.t),f=energiaDe(j),
  base=s.p===2||s.e===2?(s.p===2&&s.e===2?32:29):s.p===0&&s.e===0?16:22;
- f.energia=Math.max(15,f.energia-min/90*base*(1+(75-atr(j,'res'))*.006)*(j.i?1:.35)*(XI&&XI[j.t][j.i].gas||1))}}
+ f.energia=Math.max(15,f.energia-min/90*base*(CLI&&CLI.t==='nie'?1.1:1)*(1+(75-atr(j,'res'))*.006)*(j.i?1:.35)*(XI&&XI[j.t][j.i].gas||1))}}
 function fichas(){for(const c in ENERGIA)delete ENERGIA[c]}
 const punta=j=>.115*(.45+.55*atr(j,'vel')/99)*(.6+.4*energiaDe(j).energia/100);
 function avanzar(j,mu,mv,ritmo,dt){ // ritmo: fraccion de su velocidad punta
@@ -1381,7 +1405,7 @@ function mover_celebracion(dt){
 let celebrado=null;
 const FORMA=[[.03,.5],[.2,.16],[.18,.39],[.18,.61],[.2,.84],[.45,.14],[.4,.4],[.4,.62],[.45,.86],[.64,.37],[.64,.64]];
 let J=[], balon_={u:.5,v:.5,z:0}, dueno=null, vuelo=null, marcador=[0,0], minuto=0, pausa=0, cartel='', reloj=0;
-let PART_STATS=[{},{}], PASE=null;
+let PART_STATS=[{},{}], PASE=null, GOLAZOS=[];
 function _track(){return EXT&&!FOTO&&!!GOLES}
 function _ps(j){if(!_track()||!j||j.i==null)return null;var f=XI&&XI[j.t]&&XI[j.t][j.i];if(!f||f.idx==null)return null;var k=f.idx;return PART_STATS[j.t][k]||(PART_STATS[j.t][k]={idx:k,sh:0,sot:0,pass:0,passOk:0,loss:0,tack:0,save:0})}
 function _inc(j,k,n){var z=_ps(j);if(z)z[k]=(z[k]||0)+(n||1)}
@@ -1429,10 +1453,37 @@ function saque(t){_passCancel();tirando=false;jugada=null;parada=null;ultimo=t;c
 }
 const dist=(a,b)=>Math.hypot((a.u-b.u)*1.75,a.v-b.v);
 const mira=(du,dv)=>((Math.round(Math.atan2(du*1400,dv*752)*4/Math.PI)*45)+360)%360;
-function accion(j,nombre,dur){j.acc={nombre,t:0,dur}}
+// efectos de sonido: golpeo del balon y palo/larguero
+const SONIDO={golpeo:new Audio('../audio/golpeo.mp3'),palo:new Audio('../audio/palo.mp3')};
+function mudo(){try{return localStorage.getItem('cm_sonido')==='off'}catch(e){return false}} // Ajustes del menú
+function sonar(n){if(mudo())return;const a=SONIDO[n].cloneNode();a.volume=n==='palo'?.9:.5;a.play().catch(()=>{})}
+// grada: canto en bucle durante el partido (WebAudio para que no se note el corte) y celebracion de cada gol
+SONIDO.gol=new Audio('../audio/gol.m4a');
+let canto=null, habiaGol=false;
+async function sonarCanto(){if(mudo())return;
+ if(canto||location.hash==='#foto')return;
+ const C=window.AudioContext||window.webkitAudioContext;
+ try{const c=canto=new C(), buf=await c.decodeAudioData(await(await fetch('../audio/grada.m4a')).arrayBuffer());
+  const n=c.createBufferSource(), g=c.createGain();n.buffer=buf;n.loop=true;n.loopStart=.1;n.loopEnd=8.1;g.gain.value=.35;n.connect(g).connect(c.destination);n.start();c.resume();
+ }catch(e){const a=canto=new Audio('../audio/grada.m4a');a.loop=true;a.volume=.35;a.play().catch(()=>{canto=null})} // abierto como archivo
+}
+/* ambiente del tiempo (soleado no lleva): suena desde la presentacion, en bucle y por debajo de la grada */
+const AMBIENTE={llu:['lluvia',.4],nie:['nieve',.22],nub:['nublado',.28]};
+let ambiente=null;
+async function sonarClima(){const a=CLI&&AMBIENTE[CLI.t];if(!a||ambiente||mudo()||location.hash==='#foto')return;
+ const C=window.AudioContext||window.webkitAudioContext,url='../audio/'+a[0]+'.m4a';
+ try{const c=ambiente=new C(), buf=await c.decodeAudioData(await(await fetch(url)).arrayBuffer());
+  const n=c.createBufferSource(), g=c.createGain();n.buffer=buf;n.loop=true;g.gain.value=a[1];n.connect(g).connect(c.destination);n.start();c.resume();
+ }catch(e){const m=ambiente=new Audio(url);m.loop=true;m.volume=a[1];m.play().catch(()=>{})} // abierto como archivo; si el navegador lo bloquea, arranca al primer toque
+}
+addEventListener('pointerdown',()=>{if(canto&&canto.resume)canto.resume();else sonarCanto();if(ambiente){if(ambiente.resume)ambiente.resume();else ambiente.play().catch(()=>{})}});
+function oirGol(){const hay=cartel==='GOL'||!!(TS&&TS.txt==='¡GOL!');if(hay&&!habiaGol&&!mudo()){const a=SONIDO.gol.cloneNode();a.volume=.9;a.play().catch(()=>{})}habiaGol=hay}
+function accion(j,nombre,dur){j.acc={nombre,t:0,dur};if(nombre==='chutar')sonar('golpeo')}
 // el portero se estira hacia el lado al que va el balon (v): arriba o abajo en pantalla
+function portero(p,nombre,dur,de){accion(p,nombre,dur);p.giro=p.acc.giro=mira(de.u-p.u,de.v-p.v)}
 function estirada(j,v){accion(j,'estirada',1.1);const lado=v<j.v?-1:1;j.acc.lado=lado;j.acc.meta=j.v+lado*acota(Math.abs(v-j.v),.035,.075)}
 let ROJAS=[], ROJAS_TOTAL=[], roja=null, ET=0; const FUERA=new Set(); // expulsados, por equipo e indice en la plantilla
+let AMAR=[], amarilla=null; const AMON=new Set(); // amarillas pendientes, su aviso y los amonestados
 const fuera=j=>FUERA.size>0&&FUERA.has(j.t+':'+XI[j.t][j.i].idx);
 let suelto=null;const acota=(x,a,b)=>Math.max(a,Math.min(b,x));
 /* ---- balística: z en píxeles, u/v en campo normalizado ----
@@ -1448,13 +1499,13 @@ function volar(dt){const f=vuelo;f.t+=dt;const t=Math.min(f.T,f.t), e=Math.exp(-
  balon_.u=f.u0+f.vu*r;balon_.v=f.v0+f.vv*r;balon_.z=Math.max(0,f.z0+vz0*t-f.g*t*t/2);
  const vel={vu:f.vu*e,vv:f.vv*e,vz:vz0-f.g*t};
  if(f.t>=f.T){vuelo=null;balon_.u=f.u1;balon_.v=f.v1;balon_.z=f.z1;f.fin(vel);
-  if(suelto&&!f.z1&&suelto.vz===undefined&&-vel.vz>BOTE){suelto.vz=-vel.vz*.55;suelto.du*=.7;suelto.dv*=.7}}
+  if(suelto&&!f.z1&&suelto.vz===undefined&&-vel.vz>BOTE){suelto.vz=-vel.vz*.65;suelto.bote=true;suelto.du*=.7;suelto.dv*=.7}}
  else if(f.corta&&f.t>.1)interceptar(f,vel)}
 // un rival en la trayectoria, a una altura a la que llega, la corta con el pie o de cabeza
 function interceptar(f,vel){if(jugada||tirando||TS||balon_.z>ALC_CABEZA)return;
- for(const j of J){if(j.t===f.eq||j.i===0||j.acc||fuera(j)||f.visto.has(j)||dist(j,balon_)>=.022)continue;
+ for(const j of J){if(j.t===f.eq||j.i===0||j.acc||fuera(j)||f.visto.has(j)||dist(j,balon_)>=.034)continue;
   f.visto.add(j);const cabeza=balon_.z>ALC_PIE, a=atr(j,cabeza?'def':'ent');
-  if(Math.random()>=acota(.25+(a-60)/80,.15,.85))continue;
+  if(Math.random()>=acota(.45+(a-70)/80,.25,.85))continue;
   accion(j,cabeza?'cabeza':'entrada',.35);vuelo=null;ultimo=j.t;j.robo=reloj;if(PASE)_passEnd(j.t);
   if(!cabeza&&Math.random()<a/140){balon_.z=0;dueno=j;j.freno=az(.2,.5)}
   else suelto={du:-vel.vu*.25+az(-.05,.05),dv:vel.vv*.25+az(-.12,.12),vz:az(60,200),t:0,para:null};
@@ -1465,21 +1516,26 @@ function pasar(j){
  const e=situacion(j.t).e, robo=e===2&&reloj-j.robo<2.5; // Directo: recien robado, balon a los de arriba
  let op=J.filter(o=>o.t===j.t&&o!==j&&o.i>0&&!fuera(o)&&dist(o,j)>.1&&dist(o,j)<(j.i===0?alcance:robo?.95:[.48,.7,.8][e]));
  if(robo){const arriba=op.filter(o=>(d>0?o.bu:1-o.bu)>.5);if(arriba.length)op=arriba}
+ // solo de vez en cuando (juego directo) se busca a alguien lejos; lo normal es el apoyo cercano
+ else if(Math.random()>(e===2?.25:.05)){const cerca=op.filter(o=>dist(o,j)<.34);if(cerca.length)op=cerca}
+ const tapado=o=>{const ax=(o.u-j.u)*1.75,ay=o.v-j.v,l=ax*ax+ay*ay||1;return J.some(r=>{if(r.t===j.t||fuera(r))return false;
+  const px=(r.u-j.u)*1.75,py=r.v-j.v,k=(px*ax+py*ay)/l;return k>.1&&k<1&&Math.hypot(px-ax*k,py-ay*k)<.045})};
  const libre=o=>Math.min(...J.filter(r=>r.t!==j.t).map(r=>dist(r,o)));
- const nota=o=>o.u*d*[.35,1,1.8][e]+libre(o)*[1.6,.8,.6][e]+Math.random()*.45+(e?0:Math.abs(o.v-j.v)*.3-dist(o,j)*.6);
+ const nota=o=>o.u*d*[.35,1,1.8][e]+Math.min(.22,libre(o))*[3.5,2.5,2][e]+Math.random()*.25+(e?0:Math.abs(o.v-j.v)*.3)-dist(o,j)*(robo?0:[2,1.5,1][e])-(tapado(o)?.6:0);
  const o=op.map(o=>[nota(o),o]).sort((a,b)=>b[0]-a[0]).map(x=>x[1])[0]||J[j.t*11+6];
  // 0: al pie, 1: al espacio, 2: se queda largo
  const r=Math.random(), [corto,medio]=[[.85,.98],[.55,.85],[.35,.6]][e], tipo=robo?1:r<corto?0:r<medio?1:2;
  // cuanto peor pasador, mas se desvia (sobre todo al espacio y en largo); se puede ir fuera por la banda
  const error=(100-Math.min(99,pas))/100*.22*dist(j,o)*(tipo?1.6:1);
- const meta={u:acota(o.u+d*[.02,az(.09,.17),az(.2,.3)][tipo]+az(-error,error),.03,.97),v:acota(o.v+(tipo?az(-.09,.09):0)+az(-error,error)*1.75,-.08,1.08)};
+ const meta={u:acota(o.u+d*[.015,az(.05,.1),az(.12,.2)][tipo]+az(-error,error),.03,.97),v:acota(o.v+(tipo?az(-.09,.09):0)+az(-error,error)*1.75,-.08,1.08)};
  j.giro=mira(meta.u-j.u,meta.v-j.v);
- const dur=(.3+dist(j,meta)*.9)*(1.35-pas/200), rueda=[.15,.45,.7][tipo]/dur, du=(meta.u-j.u)*rueda, dv=(meta.v-j.v)*rueda;
- ultimo=j.t;
+ const raso=dist(j,meta)<=.4, piso=!raso||!CLI?1:CLI.t==='llu'?.85:CLI.t==='nie'?1.2:1;
+ const dur=(.3+dist(j,meta)*.9)*(1.35-pas/200)*piso, rueda=[.15,.45,.7][tipo]/dur, du=(meta.u-j.u)*rueda, dv=(meta.v-j.v)*rueda;
+ ultimo=j.t;sonar('golpeo');
  lanzar(j,meta,dur,dist(j,meta)>.4?(e===2?120:60):8,()=>{suelto={du,dv,t:0,para:o}},0,0,1);vuelo.para=o;
 }
 // balon sin dueno: sigue rodando y frenandose, se lo queda el primero que llegue
-function rodar(dt){const s=suelto,f=Math.exp(-(balon_.z>0?.4:2.5)*dt);s.t+=dt;
+function rodar(dt){const s=suelto,roce=CLI&&CLI.t==='llu'?.75:CLI&&CLI.t==='nie'?1.5:1,f=Math.exp(-(balon_.z>0?.4:2.5*roce)*dt);s.t+=dt;
  if(balon_.z>0||s.vz>0){s.vz=(s.vz||0)-G*dt;balon_.z+=s.vz*dt;
   if(balon_.z<=0){balon_.z=0;if(-s.vz>BOTE){s.vz*=-.55;s.du*=.7;s.dv*=.7}else s.vz=0}}
  balon_.u=acota(balon_.u+s.du*dt,.03,.97);balon_.v+=s.dv*dt;s.du*=f;s.dv*=f;
@@ -1489,40 +1545,53 @@ function rodar(dt){const s=suelto,f=Math.exp(-(balon_.z>0?.4:2.5)*dt);s.t+=dt;
   if(c.t!==ata){accion(c,'chutar',.45);despejar(c);return}
   // segundo remate: el portero vuelve a responder (los goles ya estan decididos)
   const por=J[(1-ata)*11];accion(c,'chutar',.45);ultimo=ata;
-  lanzar({u:balon_.u,v:balon_.v},por,.4,20,()=>{accion(por,'blocar',.8);dueno=por;ultimo=por.t;por.freno=1});return}
+  lanzar({u:balon_.u,v:balon_.v},por,.4,20,()=>{portero(por,'coge',1,{u:por.u+(por.t?-.1:.1),v:por.v});dueno=por;ultimo=por.t;por.freno=1});return}
  const c=J.filter(o=>!o.acc&&!fuera(o)&&(o!==s.no||s.t>.5)).sort((a,b)=>dist(a,balon_)-dist(b,balon_))[0];
- if(c&&(dist(c,balon_)<.035&&balon_.z<=ALC_CABEZA||s.t>4)){
+ if(c&&(dist(c,balon_)<.035&&balon_.z<=ALC_CABEZA&&(!s.bote||s.t>.55)||s.t>4)){
   if(PASE)_passEnd(c.t);
   // el que corta el pase cerca de la banda a veces solo llega a despejar
   if(!s.no&&c.t!==ultimo&&(balon_.v<.3||balon_.v>.7)&&Math.random()<.35){despejar(c);return}
   if(c.t!==ultimo)c.robo=reloj;
   suelto=null;dueno=c;ultimo=c.t;c.freno=az(.15,.5)}}
 // despeje por alto hacia la banda mas cercana
-function despejar(j,z0){_passCancel();ultimo=j.t;suelto=null;const l=balon_.v<.5?-1:1;
+function despejar(j,z0){_passCancel();sonar('golpeo');ultimo=j.t;suelto=null;const l=balon_.v<.5?-1:1;
  lanzar({u:balon_.u,v:balon_.v},{u:acota(balon_.u+(j.t?-1:1)*az(.1,.28),.05,.95),v:balon_.v+l*az(.25,.55)},.9,100,()=>{suelto={du:0,dv:l*.2,t:0,para:null,no:j}},0,z0||0,1)}
 // rechace vivo: el balon queda suelto al borde del area y al segundo se decide la disputa
 function rechace(ata,d){const linea=d>0?1:0;
  lanzar({u:balon_.u,v:balon_.v},{u:linea-d*az(.07,.15),v:az(.32,.68)},.45,45,()=>{suelto={du:az(-.03,.03),dv:az(-.06,.06),t:0,para:null,reb:{ata}}})}
 const Q_CORNER=.7, P_FALTA=.8;
+// atacante cerca del area sin ningun defensa de campo entre el y la porteria
+function manoAMano(j){const d=j.t?-1:1;return j.i>0&&(d>0?j.u:1-j.u)>.76&&!J.some(r=>r.t!==j.t&&r.i>0&&!fuera(r)&&(r.u-j.u)*d>0&&Math.abs(r.v-j.v)<.14)}
 function chutar(j,gol,alto,tipo,z0){
  _shot(j);
  const d=j.t?-1:1, por=J[(1-j.t)*11], dis=atr(j,'dis'), def=atr(por,'def'), suerte=!EXT?Math.random():gol?0:az(.34,1);
- const linea=d>0?1:0, v=az(.45,.55), t=1.35-dis/200;j.giro=d>0?90:270;
+ let v=az(.45,.55), t=1.35-dis/200;const linea=d>0?1:0;j.giro=d>0?90:270;
+ // vaselina: cruzada, en diagonal hacia el palo contrario (92 = pedida por la escena de prueba)
+ const picar=tipo!=='cabeza'&&j.i>0&&(alto===92||(alto===undefined&&manoAMano(j)&&Math.random()<.4));
+ if(picar){v=j.v<.5?az(.515,.545):az(.455,.485);alto=100;t*=1.6}
  if(tipo==='cabeza')accion(j,'cabeza',.65);else if(j.i>0)accion(j,'chutar',.55);
  dueno=null;ultimo=j.t;
+ const modo=j.modo, dm=Math.round(Math.hypot((linea-balon_.u)*105,(balon_.v-.5)*68));j.modo=null;
  let zIni=z0||0;const lz=(de,a,dur,alto2,fin)=>{const z=zIni;zIni=0;lanzar(de,a,dur,alto2,fin,0,z)};
  pausa=0;
  setT(tipo==='cabeza'?0:.2,()=>{
   por.giro=d>0?270:90;
   const salirCorner=de=>{const lin=linea,dd=d;lz(de,{u:lin+dd*.04,v:Math.random()<.5?az(.08,.2):az(.8,.92)},.4*t,45,()=>corner(j.t))};
   if(suerte>=.34)ANIMO[j.t]=.7;
-  if(suerte<.34){_onTarget(j);estirada(por,v);lz(j,{u:linea+d*.015,v},.55*t,alto||45,()=>{marcador[j.t]++;cartel='GOL';ANIMO[j.t]=5;
+  if(picar){ // el portero salta justo cuando el balon pasa por encima
+   const paso=acota((por.u-balon_.u)/((linea-balon_.u)||1),.2,.85);
+   setT(Math.max(0,paso*.55*t-.22),()=>{portero(por,'manos',.8,j);por.brinco=reloj;por.alto=34;por.dura=.75});
+   if(suerte>=.34){_onTarget(j);
+    if(puedeParar()&&Math.random()<.5){lz(j,{u:linea+d*.05,v},.6*t,135,()=>saquePorteria(1-j.t));return}
+    _save(por);lz(j,por,.55*t,alto,()=>{portero(por,'coge',1.1,j);dueno=por;ultimo=por.t;por.freno=1.1});return}
+  }
+  if(suerte<.34){_onTarget(j);if(!picar)estirada(por,v);lz(j,{u:linea+d*.015,v},.55*t,alto||45,()=>{marcador[j.t]++;cartel='GOL';ANIMO[j.t]=5;apuntaGol(j,modo||(tipo==='cabeza'?'cabeza':picar?'vaselina':dm>=18?'lejano':'jugada'),dm);
    celebrado={t:j.t,j,u:linea-d*.11,v:j.v<.5?.2:.8};setT(5,()=>{cartel='';saque(1-j.t)})});return}
   // el tiro se marcha fuera de la porteria: se ve salir el balon y luego el saque del portero
   if(!gol&&puedeParar()&&Math.random()<.22){const vf=Math.random()<.5?az(.05,.22):az(.78,.95);estirada(por,vf);lz(j,{u:linea+d*.09,v:vf},.55*t,55,()=>saquePorteria(1-j.t));return}
   // al palo o al larguero: rebota hacia el area y se disputa
   if(!gol&&dis>=70&&Math.random()<.08){const larguero=Math.random()<.35, z=zIni;zIni=0;const vp=larguero?.5+az(-.05,.05):.5+(Math.random()<.5?-.07:.07);estirada(por,vp);
-   lanzar(j,{u:linea,v:vp},.45*t,25,vel=>{
+   lanzar(j,{u:linea,v:vp},.45*t,25,vel=>{sonar('palo');
     suelto={du:-d*Math.max(.25,Math.abs(vel.vu)*.55),dv:vel.vv*.55+az(-.12,.12),vz:larguero?Math.abs(vel.vz)*.55+az(40,120):az(60,160),t:0,para:null}},larguero?54:az(8,40),z);return}
   // defensa o portero la mandan a corner
   if(!gol&&puedeParar()&&Math.random()<Q_CORNER){_onTarget(j);_save(por);accion(por,'punos',.9);salirCorner(j);return}
@@ -1531,7 +1600,7 @@ function chutar(j,gol,alto,tipo,z0){
   if(tapa&&Math.random()<.6){lz(j,tapa,.25*t,20,()=>{if(puedeParar()&&Math.random()<.6)salirCorner(tapa);else rechace(j.t,d)});return}
   // el portero atrapa segun su defensa contra el disparo; si no, puños o fuera
   const atrapa=acota(.5+(def-dis)/60,.12,.88);
-  if(Math.random()<atrapa){_onTarget(j);_save(por);accion(por,'blocar',.9);lz(j,por,.55*t,30,()=>{dueno=por;ultimo=por.t;por.freno=1.1})}
+  if(Math.random()<atrapa){_onTarget(j);_save(por);portero(por,'espera',.55*t+.3,j);lz(j,por,.55*t,30,()=>{portero(por,'coge',1.1,j);dueno=por;ultimo=por.t;por.freno=1.1})}
   else if(Math.random()<.75){_onTarget(j);_save(por);accion(por,'punos',.9);lz(j,por,.5*t,70,()=>{ultimo=por.t;
    if(puedeParar()&&Math.random()<.55){salirCorner(por);return}
    rechace(j.t,d)})}
@@ -1679,14 +1748,16 @@ function faltaLejana(t){const d=t?-1:1,linea=d>0?1:0,saca=lanzador(t,'fk'),
  centro(t,saca,ata,den,[saca,balon_.u-d*.05,balon_.v+.04,balon_.u-d*.012,balon_.v],'FALTA')}
 function penalti(g){const t=g.s,d=t?-1:1,linea=d>0?1:0,
   s=libres(t).find(j=>XI[t][j.i].idx===g.p)||lanzador(t,'pen');
- tirando=true;gol=g;suelto=null;vuelo=null;balon_={u:d>0?.89:.11,v:.5,z:0};
+ tirando=true;gol=g;suelto=null;vuelo=null;balon_={u:d>0?.89:.11,v:.5,z:0};s.modo='pen';
  const resto=J.filter(j=>j!==s&&j.i>0&&!fuera(j));
  parar(2.8,[[s,balon_.u-d*.03,.5],[J[(1-t)*11],linea-d*.008,.5],
   ...resto.map((j,n)=>[j,linea-d*(.19+(n%3)*.025),.14+.72*n/Math.max(1,resto.length-1)])],()=>{GOLES.shift();s.giro=d>0?90:270;chutar(s,true,8)},'PENALTI')}
 // gol de falta directa ya decidido
 function faltaGol(g){const t=g.s,d=t?-1:1,s=libres(t).find(j=>XI[t][j.i].idx===g.p)||lanzador(t,'fk');
  tirando=true;gol=g;suelto=null;vuelo=null;balon_={u:d>0?az(.75,.8):az(.2,.25),v:az(.3,.7),z:0};
- faltaCercana(t,s,g);const fin=parada.fin;parada.fin=()=>{GOLES.shift();fin()}}
+ s.modo='falta';faltaCercana(t,s,g);const fin=parada.fin;parada.fin=()=>{GOLES.shift();fin()}}
+// goles marcados, para el Premio Puskás (los penaltis no cuentan)
+function apuntaGol(j,tipo,dist){const f=XI&&XI[j.t]&&XI[j.t][j.i];if(tipo!=='pen'&&f&&f.idx!=null&&!TANDA)GOLAZOS.push({s:j.t,idx:f.idx,min:Math.max(1,Math.floor(minuto)),tipo,dist})}
 // ---------- jugada de gol: empieza antes del minuto para que el tiro salga a su hora ----------
 let jugada=null;
 // minutos de antelacion: 2.4 (4 s a 1x), y mas si el goleador viene de lejos
@@ -1742,7 +1813,7 @@ function lanzamiento(){
    const r=resolverPenalti(s,por), fin=()=>{TS.hist[t].push(r.gol);if(r.gol)saltan(J.filter(j=>j.t===t&&!fuera(j)),true);TS.txt=r.gol?'¡GOL!':'¡FALLADO!';if(r.gol)ANIMO[t]=3;setT(1.5,()=>{saltan(J,false);TS.txt='';TS.t=1-t;lanzamiento()})};
    const lado=Math.random()<.5?-1:1, alto=r.escuadra?30:12, z1=r.escuadra?55:0;
    if(r.gol){estirada(por,.5+lado*.08);lanzar(s,{u:1.015,v:.5+lado*(r.escuadra?.085:.055)},.5,alto,fin)}
-   else if(r.parada){accion(por,'blocar',.9);lanzar(s,por,.5,alto,fin)}
+   else if(r.parada){portero(por,'espera',.9,s);lanzar(s,por,.5,alto,()=>{portero(por,'coge',1.1,s);fin()})}
    else{estirada(por,.5+lado*.14);lanzar(s,{u:1.03,v:.5+lado*.14},.55,alto,fin)}
    vuelo.z1=r.parada&&!r.gol?0:z1})},'')}
 // solo se celebran los goles de los companeros; en un fallo nadie se mueve
@@ -1778,6 +1849,10 @@ function paso_(dt){
   if(vuelo&&(balon_.v<0||balon_.v>1)){if(puedeParar())saqueBanda(balon_.v<0?0:1);else balon_.v=acota(balon_.v,.02,.98)}
   if(parada)return}
  if(roja&&(roja.t-=dt)<=0)roja=null;
+ if(amarilla&&(amarilla.t-=dt)<=0)amarilla=null;
+ // la amarilla espera a que un rival lleve el balon para pitarle la falta al amonestado (como mucho 2 minutos)
+ if(AMAR[0]&&minuto>=AMAR[0].m&&!tirando){const a=AMAR[0], pitada=dueno&&dueno.t!==a.s&&dueno.i>0&&puedeParar()&&falta(dueno);
+  if(pitada||minuto>=a.m+2){AMAR.shift();AMON.add(a.s+':'+a.p);amarilla={t:3.5,n:(XI[a.s].find(o=>o.idx===a.p)||{}).nombre||''};if(pitada)return}}
  if(ROJAS[0]&&minuto>=ROJAS[0].m&&!tirando){const r=ROJAS.shift();FUERA.add(r.s+':'+r.p);recolocar(r.s);roja={t:3.5,s:r.s,n:(XI[r.s].find(o=>o.idx===r.p)||{}).nombre||'',dbl:r.dbl}}
  if(dueno&&fuera(dueno)){dueno=null;suelto={du:0,dv:0,t:0,para:null}}
  if(suelto)rodar(dt);
@@ -1798,6 +1873,7 @@ function paso_(dt){
   }else if((vuelo&&vuelo.para===j)||(suelto&&suelto.para===j)){mu=vuelo?vuelo.u1:balon_.u;mv=vuelo?vuelo.v1:balon_.v;ritmo=1
   }else if(j.i===0&&suelto&&(j.t?1-balon_.u:balon_.u)<.18){mu=balon_.u;mv=balon_.v;ritmo=1
   }else if(presion.has(j)){mu=balon_.u-(dueno?d*.012:0);mv=balon_.v;ritmo=1}
+  else if(j.i===0&&dueno&&dueno.t!==j.t&&manoAMano(dueno)){mu=j.t?.915:.085;mv=.5+(dueno.v-.5)*.35;ritmo=1.3}
   else if(j.i===0){mu=j.t?.975:.025;mv=Math.max(.44,Math.min(.56,balon_.v));ritmo=Math.abs(j.u-mu)>.2?1.4:.6}
   else{const ataca=dueno&&dueno.t===j.t, T=situacion(j.t), casa=x=>d>0?x:1-x, bloque=(casa(balon_.u)-.5)*.62+.12*(T.m-1);
    let cu=casa(j.bu)+bloque+(ataca?.08:-.03); mv=j.bv+(balon_.v-.5)*.28+Math.sin(reloj*.7+j.i*2.1+j.t)*.035;
@@ -1821,6 +1897,7 @@ function paso_(dt){
   if(j.corre){avanzar(j,mu,mv,ritmo,dt);if(!(j.freno>0&&j===dueno)){const g=mira(du,dv);j.giroT=(j.giroT||0)-dt;if(g!==j.giro&&j.giroT<=0){j.giro=g;j.giroT=.18}}}
   else j.rapidez=0;
   if(!j.corre)j.giro=mira(balon_.u-j.u,balon_.v-j.v);
+  if(j.i===0&&dueno!==j)j.giro=j.acc&&j.acc.giro!==undefined?j.acc.giro:mira(balon_.u-j.u,balon_.v-j.v);
  }
  // que no se amontonen
  for(let a=0;a<J.length;a++)for(let b=a+1;b<J.length;b++){const p=J[a],q=J[b],l=dist(p,q),min=.045;
@@ -1831,7 +1908,7 @@ function paso_(dt){
   const rival=J.find(r=>r.t!==j.t&&r.i>0&&!fuera(r)&&dist(r,j)<.028);
   regate(j,d,dt);
   // falta: basta con que un rival llegue al roce
-  if(j.i>0&&Math.random()<dt*P_FALTA&&puedeParar()&&J.some(r=>r.t!==j.t&&r.i>0&&!fuera(r)&&dist(r,j)<.055)&&falta(j))return;
+  if(j.i>0&&Math.random()<dt*P_FALTA*(CLI&&CLI.t==='llu'?1.25:1)&&puedeParar()&&J.some(r=>r.t!==j.t&&r.i>0&&!fuera(r)&&dist(r,j)<.055)&&falta(j))return;
   // robo segun la entrada del defensor; junto a la banda a veces solo la saca fuera
   if(rival&&!rival.acc&&j.i>0&&!(j.burst>0)&&Math.random()<dt*1.6*acota((atr(rival,'ent')/70)**3,.15,1.8)*[.8,1,1.35][situacion(rival.t).p]){
    const barrida=Math.random()<.34;accion(rival,barrida?'barrida':'entrada',barrida?.5:.32);
@@ -1865,19 +1942,29 @@ function jugador(x,j){
  if(!v)return;
  x.fillStyle='#0003';x.beginPath();x.ellipse(px,py,15,5,0,0,7);x.fill();
  if(j===dueno){x.strokeStyle='#ffe34d';x.lineWidth=3;x.beginPath();x.ellipse(px,py,21,8,0,0,7);x.stroke()}
- if(j.acc&&v[j.acc.nombre]){const l=v[j.acc.nombre], im=l[Math.min(l.length-1,Math.floor(j.acc.t/j.acc.dur*l.length))], ka=ALTO/(1114*EA);
-  x.save();x.translate(px,py);if(j.acc.lado?j.acc.lado<0:j.giro>180)x.scale(-1,1);x.drawImage(im,-(376-VA[0])*EA*ka,-(1146-VA[1])*EA*ka,im.width*ka,im.height*ka);x.restore();return}
+ const b=(reloj-j.brinco)/(j.dura||.5), sy=py-(b>0&&b<1?Math.sin(b*Math.PI)*(j.alto||24):0); // salto de la barrera o del portero
+ const fijo=j.acc&&v[j.acc.nombre]&&!Array.isArray(v[j.acc.nombre])?v[j.acc.nombre][j.giro]:null; // acciones del portero con un dibujo por direccion
+ if(fijo)x.drawImage(fijo,px-(CX-VB[0])*ESC*k,sy-(PIE-VB[1])*ESC*k,fijo.width*k,fijo.height*k);
+ else if(j.acc&&v[j.acc.nombre]){const l=v[j.acc.nombre], im=l[Math.min(l.length-1,Math.floor(j.acc.t/j.acc.dur*l.length))], ka=ALTO/(1114*EA);
+  x.save();x.translate(px,sy);if(j.acc.lado?j.acc.lado<0:j.giro>180)x.scale(-1,1);x.drawImage(im,-(376-VA[0])*EA*ka,-(1146-VA[1])*EA*ka,im.width*ka,im.height*ka);x.restore();return}
  const ka=ALTO/(1114*EA);
- const b=(reloj-j.brinco)/.5, sy=py-(b>0&&b<1?Math.sin(b*Math.PI)*24:0); // salto de la barrera
- if(j.salta&&v.celebrar){const l=v.celebrar, im=l[Math.floor((reloj*2.2+j.i*.13)%1*l.length)];x.drawImage(im,px-(376-VA[0])*EA*ka,py-(1146-VA[1])*EA*ka,im.width*ka,im.height*ka)}
+ if(fijo){}
+ else if(j.salta&&v.celebrar){const l=v.celebrar, im=l[Math.floor((reloj*2.2+j.i*.13)%1*l.length)];x.drawImage(im,px-(376-VA[0])*EA*ka,py-(1146-VA[1])*EA*ka,im.width*ka,im.height*ka)}
  else{const d=v.s[j.giro], im=j.corre?d.corre[Math.floor(j.fase*N)%N]:d.quieto;x.drawImage(im,px-(CX-VB[0])*ESC*k,sy-(PIE-VB[1])*ESC*k,im.width*k,im.height*k)}
- if(fuera(j)){x.fillStyle='#e02020';x.strokeStyle='#fff';x.lineWidth=2;x.fillRect(px+10,py-ALTO-26,14,20);x.strokeRect(px+10,py-ALTO-26,14,20)}
+ const roj=fuera(j), ama=!roj&&AMON.size&&XI&&AMON.has(j.t+':'+XI[j.t][j.i].idx);
+ if(roj||ama){const y=sy-ALTO-(verEnergia?34:24);x.fillStyle=roj?'#e02020':'#ffe600';x.strokeStyle='#fff';x.lineWidth=2;x.fillRect(px-7,y,14,20);x.strokeRect(px-7,y,14,20)} // sube si se ve la energia
  if(verEnergia){const e=energiaDe(j).energia;x.fillStyle='#000a';x.fillRect(px-18,py-ALTO-12,36,7);x.fillStyle=e>65?'#4ade80':e>40?'#facc15':'#f87171';x.fillRect(px-17,py-ALTO-11,34*e/100,5)}
 }
 let verEnergia=false, verNombres=false;
 function escudo(x,cx,cy,t){x.fillStyle='#fff';x.beginPath();x.arc(cx,cy,54,0,7);x.fill();x.fillStyle=EQUIPOS[t].fondo;x.beginPath();x.moveTo(cx-32,cy-34);x.lineTo(cx+32,cy-34);x.lineTo(cx+32,cy+4);x.quadraticCurveTo(cx+28,cy+32,cx,cy+44);x.quadraticCurveTo(cx-28,cy+32,cx-32,cy+4);x.fill();
  x.fillStyle='#fff';x.font='800 30px system-ui';x.textAlign='center';x.fillText(EQUIPOS[t].nombre.slice(0,3).toUpperCase(),cx,cy+10);
  const im=EQUIPOS[t].img;if(im&&im.complete&&im.naturalWidth){x.fillStyle='#fff';x.beginPath();x.arc(cx,cy,62,0,7);x.fill();const k=116/Math.hypot(im.naturalWidth,im.naturalHeight),w=im.naturalWidth*k,h=im.naturalHeight*k;x.drawImage(im,cx-w/2,cy-h/2,w,h)}}
+// aviso emergente de falta, con la amarilla si la hay
+function aviso(x){
+ x.fillStyle='#000c';x.fillRect(W/2-400,440,800,90);x.textAlign='center';x.textBaseline='alphabetic';x.font='800 48px system-ui';
+ if(amarilla){x.fillStyle='#ffe600';x.fillRect(W/2-372,455,42,60);x.fillStyle='#fff';x.fillText('Falta y amarilla: '+amarilla.n,W/2+24,502,690)}
+ else{x.fillStyle='#fff';x.fillText('FALTA',W/2,502)}
+}
 function cartelGol(x){
  const nombre=i=>{const f=gol&&XI&&XI[gol.s].find(o=>o.idx===i);return f?f.nombre:''}, quien=nombre(gol&&gol.p), asiste=nombre(gol&&gol.a);
  const l=W/2-400;x.textAlign='center';x.fillStyle='#0009';x.fillRect(l,440,800,90);x.fillStyle='#fff';x.font='800 70px system-ui';x.fillText('¡¡GOOOOOL!!',W/2,510,760);
@@ -1904,25 +1991,96 @@ function marcadorArriba(x){const k=W/2000, luz=c=>{const n=parseInt(c.slice(1),1
   for(const t of [0,1]){const y=265+t*52,L=TS.hist[t];x.fillStyle='#fff';x.fillText(L.filter(v=>v).length,1265,y);x.textAlign='left';x.fillText(EQUIPOS[t].nombre,720,y,190);x.textAlign='center';
    for(let i=Math.max(0,L.length-5),k=0;k<5;i++,k++){x.beginPath();x.arc(950+k*56,y,17,0,7);x.fillStyle=i<L.length?(L[i]?'#2ecc40':'#e02020'):'#555';x.fill()}}}
  x.fillStyle='#6b6024';x.fillRect(0,139,2000,56);x.fillStyle='#fff';x.font='400 31px '+f;x.textAlign='left';x.fillText(ARBITRO,82,168);x.textAlign='right';x.fillText(ESTADIO,1923,168);
- if(parada&&parada.txt){x.fillStyle='#ffe600';x.font='700 27px '+f;x.textAlign='center';x.fillText(parada.txt,998,168)}
+ if(parada&&parada.txt&&parada.txt!=='FALTA'){x.fillStyle='#ffe600';x.font='700 27px '+f;x.textAlign='center';x.fillText(parada.txt,998,168)}
+ else if(CLI){x.fillStyle='#fff';x.font='700 29px '+f;x.textAlign='center';x.fillText({des:'🌙 Despejado',sol:'☀️ Soleado',nub:'☁️ Nublado',llu:'🌧️ Lluvia',nie:'❄️ Nieve'}[CLI.v||CLI.t]+(CLI.h?' · '+{dia:'Día',tar:'Tarde',noc:'Noche'}[CLI.h]:'')+' · '+CLI.g+'°C',998,169)}
  x.restore()}
+/* ===== Clima: lo manda Head Manager en la config ===== */
+let CLI=null;
+/* el césped según el tiempo: mojado con charcos o nevado. Se pinta una vez y se reutiliza */
+let SUELO=null;
+function climaSuelo(x){if(!CLI||(CLI.t!=='llu'&&CLI.t!=='nie'))return;
+ if(!SUELO){SUELO=document.createElement('canvas');SUELO.width=W;SUELO.height=H;const g=SUELO.getContext('2d');let s=7;const az=()=>(s=(s*16807)%2147483647)/2147483647;
+  const mancha=(u,v,rx,ry,col)=>{const [a,b]=punto(u,v);g.fillStyle=col;g.beginPath();g.ellipse(a,b,rx,ry,(az()-.5)*.3,0,7);g.fill()};
+  g.beginPath();[[0,0],[1,0],[1,1],[0,1]].forEach(([u,v],i)=>{const [a,b]=punto(u,v);i?g.lineTo(a,b):g.moveTo(a,b)});g.closePath();g.save();g.clip();
+  if(CLI.t==='nie'){g.fillStyle='rgba(238,245,252,.80)';g.fillRect(0,0,W,H);
+   for(let i=0;i<150;i++)mancha(az(),az(),14+az()*46,5+az()*14,i%3?'rgba(255,255,255,.55)':'rgba(170,195,225,.28)');
+   for(let i=0;i<34;i++)mancha(az(),az(),8+az()*22,3+az()*8,'rgba(120,160,75,.35)');
+   marcas(g,'rgba(255,255,255,.9)',10);marcas(g,'#ff6a00',5)}
+  else{g.fillStyle='rgba(0,45,40,.26)';g.fillRect(0,0,W,H);
+   for(let i=0;i<70;i++){const [a,b]=punto(az(),az());const h=30+az()*80,r=g.createLinearGradient(0,b,0,b+h);r.addColorStop(0,'rgba(210,240,255,0)');r.addColorStop(.5,'rgba(210,240,255,.13)');r.addColorStop(1,'rgba(210,240,255,0)');g.fillStyle=r;g.fillRect(a,b,6+az()*18,h)}
+   [[.07,.14],[.23,.72],[.34,.3],[.47,.9],[.58,.56],[.69,.12],[.81,.78],[.93,.42],[.14,.46]].forEach(([u,v])=>{const rx=30+az()*42,ry=rx*.3,[a,b]=punto(u,v);
+    mancha(u,v,rx+5,ry+3,'rgba(40,60,30,.35)');mancha(u,v,rx,ry,'rgba(120,165,200,.62)');mancha(u+.012,v+.014,rx*.6,ry*.75,'rgba(120,165,200,.55)');
+    g.strokeStyle='rgba(235,248,255,.75)';g.lineWidth=2.5;g.beginPath();g.ellipse(a-rx*.15,b-ry*.15,rx*.55,ry*.5,0,3.5,4.9);g.stroke()});
+   marcas(g,'rgba(238,246,226,.75)',3)}
+  g.restore()}
+ x.drawImage(SUELO,0,0)}
+/* la luz de la hora: tarde dorada, noche azul con el cesped iluminado y los focos encendidos */
+function luzHora(x,aereo){const h=CLI.h;if(h!=='tar'&&h!=='noc')return;x.save();
+ x.globalCompositeOperation='multiply';
+ if(h==='tar'){const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#ffd7a2');g.addColorStop(1,'#f5c4ae');x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.globalCompositeOperation='screen';x.fillStyle='rgba(120,70,20,.16)';x.fillRect(0,0,W,H)}
+ else{const campo=aereo&&mapa.campo, q=campo?[[campo[0]-22,campo[1]-22],[campo[0]+campo[2]+22,campo[1]-22],[campo[0]+campo[2]+22,campo[1]+campo[3]+22],[campo[0]-22,campo[1]+campo[3]+22]]:[punto(-.025,-.05),punto(1.025,-.05),punto(1.025,1.05),punto(-.025,1.05)];
+  const cx=W/2,cy=(q[0][1]+q[2][1])/2,rx=Math.abs(q[2][0]-q[3][0])*.7,ry=Math.abs(q[2][1]-q[0][1]);
+  const camino=()=>q.forEach(([a,b],i)=>i?x.lineTo(a,b):x.moveTo(a,b));
+  const halo=(a,b,ax,ay,col)=>{x.save();x.translate(a,b);x.scale(1,ay/ax);const g=x.createRadialGradient(0,0,ax*.2,0,0,ax);g.addColorStop(0,col);g.addColorStop(1,col.replace(/[\d.]+\)$/,'0)'));x.fillStyle=g;x.fillRect(-ax,-ax,ax*2,ax*2);x.restore()};
+  /* se oscurece todo menos el césped, que está iluminado */
+  x.fillStyle='#5f68a4';x.beginPath();x.rect(0,0,W,H);camino();x.closePath();x.fill('evenodd');
+  x.fillStyle='#eef4ff';x.beginPath();camino();x.closePath();x.fill();
+  x.globalCompositeOperation='lighter';
+  halo(cx,cy,rx*1.3,ry*1.25,'rgba(34,36,40,.55)'); /* la luz que rebota en las gradas */
+  x.save();x.beginPath();camino();x.closePath();x.clip();halo(cx,cy,rx*.75,ry*.7,'rgba(22,30,16,.6)');x.restore();
+  const focos=campo?[[q[0][0]-40,q[0][1]-30],[q[1][0]+40,q[1][1]-30],[q[3][0]-40,q[3][1]+30],[q[2][0]+40,q[2][1]+30]]:[[90,235],[W-90,235],[30,H-60],[W-30,H-60]];
+  for(const [a,b] of focos){halo(a,b,210,210,'rgba(255,245,205,.34)');halo(a,b,34,34,'rgba(255,255,240,1)')}}
+ x.restore()}
+function climaPintar(x,aereo){if(!CLI)return;const t=performance.now()/1000,c=CLI.t;luzHora(x,aereo);x.save();
+ const velo={sol:CLI.h==='noc'?'rgba(0,0,0,0)':'rgba(255,200,60,.09)',nub:'rgba(60,70,95,.20)',llu:'rgba(20,35,75,.28)',nie:'rgba(215,230,255,.10)'}[c];x.fillStyle=velo;x.fillRect(0,0,W,H);
+ if(c==='sol'&&CLI.h!=='noc'){const g=x.createRadialGradient(W*.92,0,20,W*.92,0,900);g.addColorStop(0,'rgba(255,244,180,.45)');g.addColorStop(1,'rgba(255,244,180,0)');x.fillStyle=g;x.fillRect(0,0,W,H)}
+ if(c==='llu'){x.strokeStyle='rgba(200,225,255,.55)';x.lineWidth=2.5;x.beginPath();for(let i=0;i<260;i++){const a=(i*173.3-t*260)%W,px=a<0?a+W:a,py=(i*97.7+t*1500)%H;x.moveTo(px,py);x.lineTo(px-6,py+30)}x.stroke()}
+ if(c==='nie'){x.fillStyle='rgba(255,255,255,.9)';for(let i=0;i<220;i++){const px=(i*211.7+Math.sin(t*1.3+i)*30+W)%W,py=(i*83.1+t*(60+i%5*22))%H;x.beginPath();x.arc(px,py,2+i%3*1.4,0,7);x.fill()}}
+ x.restore()}
+/* el tiempo visto desde el dron: cesped mojado, nevada sobre todo el barrio o sombras de nubes. El mojado y la nieve se pintan una vez */
+function climaAereo(x,z){const c=CLI&&CLI.t;if(!c||c==='sol')return;x.save();
+ if(c==='nub'){const t=performance.now()/1000;for(let i=0;i<7;i++){const cx=(i*431+t*70)%(W+800)-400,cy=(i*271)%H,g=x.createRadialGradient(cx,cy,40,cx,cy,330);g.addColorStop(0,'rgba(20,26,48,.5)');g.addColorStop(1,'rgba(25,32,55,0)');x.fillStyle=g;x.fillRect(cx-330,cy-330,660,660)}x.restore();return}
+ if(!climaAereo.c||climaAereo.t!==c){const l=climaAereo.c=document.createElement('canvas');climaAereo.t=c;l.width=W;l.height=H;const g=l.getContext('2d'),[fx,fy,fw,fh]=mapa.campo;
+  let s=11;const az=()=>(s=(s*16807)%2147483647)/2147483647;
+  const mancha=(a,b,rx,ry,col)=>{g.fillStyle=col;g.beginPath();g.ellipse(a,b,rx,ry,az()-.5,0,7);g.fill()};
+  const lineas=(col,gr)=>{g.strokeStyle=col;g.lineWidth=gr;g.strokeRect(fx,fy,fw,fh);g.beginPath();g.moveTo(W/2,fy);g.lineTo(W/2,fy+fh);g.stroke();g.beginPath();g.arc(W/2,fy+fh/2,58,0,7);g.stroke();
+   for(const d of [0,1]){g.strokeRect(d?fx+fw-130:fx,fy+fh*.2,130,fh*.6);g.strokeRect(d?fx+fw-52:fx,fy+fh*.34,52,fh*.32)}};
+  if(c==='nie'){g.fillStyle='rgba(238,245,252,.55)';g.fillRect(0,0,W,H);
+   for(let i=0;i<260;i++)mancha(az()*W,az()*H,12+az()*55,6+az()*20,i%3?'rgba(255,255,255,.5)':'rgba(170,195,225,.3)');
+   g.fillStyle='rgba(246,250,255,.93)';g.fillRect(fx-22,fy-22,fw+44,fh+44);
+   for(let i=0;i<60;i++)mancha(fx+az()*fw,fy+az()*fh,6+az()*20,3+az()*8,'rgba(120,160,75,.5)');
+   lineas('rgba(255,255,255,.9)',10);lineas('#ff6a00',5)}
+  else{g.fillStyle='rgba(10,30,60,.22)';g.fillRect(0,0,W,H);g.fillStyle='rgba(8,34,28,.5)';g.fillRect(fx-22,fy-22,fw+44,fh+44);
+   /* charcos vistos desde arriba: varios círculos fundidos en una sola lámina de agua, sin contorno, con borde empapado y el cielo reflejado */
+   const charco=(cx,cy,R)=>{const p=az()*7,q=az()*7,giro=(az()-.5)*.7;
+    const forma=e=>{g.beginPath();for(let k=0;k<=48;k++){const an=k*Math.PI/24,d=R*(1.1+.2*Math.sin(2*an+p)+.13*Math.sin(3*an+q)),x=Math.cos(an)*(d*1.25+e),y=Math.sin(an)*(d*.72+e);g.lineTo(cx+x*Math.cos(giro)-y*Math.sin(giro),cy+x*Math.sin(giro)+y*Math.cos(giro))}g.closePath()};
+    g.fillStyle='rgba(8,26,20,.16)';forma(9);g.fill();forma(4);g.fill();
+    g.save();forma(0);g.clip();g.globalAlpha=.78;const agua=g.createLinearGradient(cx-R,cy-R,cx+R*.6,cy+R);agua.addColorStop(0,'#86a9b8');agua.addColorStop(.5,'#587d86');agua.addColorStop(1,'#456a6a');g.fillStyle=agua;g.fillRect(cx-R*3,cy-R*3,R*6,R*6);
+    g.fillStyle='rgba(220,238,248,.28)';g.beginPath();g.ellipse(cx-R*.25,cy-R*.3,R*.75,R*.22,-.45,0,7);g.fill();
+    g.strokeStyle='rgba(225,242,252,.35)';g.lineWidth=1.5;const a=cx+R*.25,b=cy+R*.2;g.beginPath();g.ellipse(a,b,R*.22,R*.18,0,0,7);g.stroke();g.restore()};
+   [[.1,.22,40],[.2,.71,28],[.32,.4,20],[.4,.8,38],[.47,.17,24],[.62,.6,46],[.7,.27,20],[.81,.77,30],[.9,.35,38],[.05,.86,18],[.76,.5,13]].forEach(([u,v,R])=>charco(fx+u*fw,fy+v*fh,R));
+   lineas('rgba(238,246,226,.7)',3)}}
+ x.drawImage(climaAereo.c,(W-W*z)/2,(H*.5-H*.5*z),W*z,H*z);x.restore()}
 function dibujarPartido(x,base){
- x.drawImage(base,0,0);dibujarGrada(x);techo(x);
+ x.drawImage(base,0,0);climaSuelo(x);dibujarGrada(x);techo(x);
  const orden=[...J].sort((a,b)=>a.v-b.v);let puesto=false;
  porteria(x,0);porteria(x,1);
  for(const j of orden){if(!puesto&&j.v>balon_.v){balonCampo(x);puesto=true}jugador(x,j)}
- if(!puesto||balon_.z>20)balonCampo(x);
+ if((!puesto||balon_.z>20)&&!(dueno&&dueno.acc&&dueno.acc.nombre==='coge'))balonCampo(x);
+ climaPintar(x);
  if(verNombres&&XI)nombres(x);
  marcadorArriba(x);
  if(cartel)cartelGol(x);
  else if(TS&&TS.txt){x.fillStyle='#000b';x.fillRect(W/2-300,440,600,90);x.fillStyle='#fff';x.textAlign='center';x.font='800 54px system-ui';x.fillText(TS.txt,W/2,503)}
  else if(roja){x.fillStyle='#000b';x.fillRect(W/2-400,440,800,90);x.fillStyle='#e02020';x.fillRect(W/2-372,455,42,60);if(roja.dbl){x.fillStyle='#ffe600';x.fillRect(W/2-420,455,42,60)}x.fillStyle='#fff';x.textAlign='center';x.font='800 48px system-ui';x.fillText((roja.dbl?'Doble amarilla: ':'Tarjeta roja: ')+roja.n,W/2+24,502,690)}
+ if(!roja&&(amarilla||(parada&&parada.txt==='FALTA')))aviso(x)
  if(salen){x.fillStyle='#000b';x.fillRect(W/2-300,440,600,90);x.fillStyle='#fff';x.font='800 54px system-ui';x.textAlign='center';x.fillText('Final del partido',W/2,503)}
 }
 
 let gol=null, parado=false, rapido=1, listo=false, antes=0, base=null;
 // #juego: el resultado lo decide Head Manager y aqui solo se escenifica
-const FOTO=location.hash==='#foto', EXT=FOTO||location.hash==='#juego'; let GOLES=null, FIN=90, ESTADIO='Estadio del Puerto', ARBITRO='', RECINTO='', tirando=false;
+const COPA=location.hash==='#copa', FOTO=location.hash==='#foto', EXT=FOTO||location.hash==='#juego'; let GOLES=null, FIN=90, ESTADIO='Estadio del Puerto', ARBITRO='', RECINTO='', TORNEO='', tirando=false;
 const caja=document.getElementById('caja'), ctx=document.getElementById('c').getContext('2d');
 function ajusta(){const vw=innerWidth,vh=innerHeight,gira=vh>vw, a=gira?vh:vw, b=gira?vw:vh, k=Math.min(a/W,b/H), kx=Math.min(a/W,k*1.25);
  caja.style.width=W*kx+'px';caja.style.height=H*k+'px';caja.style.transform=`translate(-50%,-50%)${gira?' rotate(90deg)':''}`}
@@ -1940,7 +2098,7 @@ async function cambiarOnce(d){
  const nuevos=[];
  for(let i=0;i<d.once.length;i++){const f=d.once[i];let v=previo[f.nombre+(i===0)];
   if(!v){E={...BASE,...EQUIPOS[t].kit,...(i===0?EQUIPOS[t].gk:{}),guantes:i===0,...aspecto(f)};v={s:await sprites()};
-   if(i===0){v.estirada=await gesto('estirada',3);v.blocar=await gesto('blocar',3);v.punos=await gesto('punos',3)}else{v.chutar=await gesto('chutar',3);v.entrada=await gesto('entrada',2);v.barrida=await gesto('barrida',2);v.banda=await gesto('banda',2)}
+   if(i===0){v.estirada=await gesto('estirada',3);v.blocar=await gesto('blocar',3);v.punos=await gesto('punos',3);v.manos=await porDirecciones('manos');v.espera=await porDirecciones('espera');v.coge=await porDirecciones('coge')}else{v.chutar=await gesto('chutar',3);v.entrada=await gesto('entrada',2);v.barrida=await gesto('barrida',2);v.banda=await gesto('banda',2)}
    v.cabeza=await gesto('cabeza',3);
    v.celebrar=await gesto('celebrar',4)}
   nuevos[i]=v}
@@ -1952,11 +2110,102 @@ function velocidad(d){const v=[1,2,4];rapido=v[Math.max(0,Math.min(2,v.indexOf(r
 document.getElementById('menos').onclick=()=>velocidad(-1);document.getElementById('mas').onclick=()=>velocidad(1);
 document.getElementById('p').onclick=e=>{parado=!parado;e.currentTarget.classList.toggle('si',parado);e.currentTarget.setAttribute('aria-label',parado?'Seguir':'Pausa')};
 function bucle(ms){const dt=Math.min(.05,(ms-antes)/1000||0);antes=ms;
+ sonarClima();if(listo){if(!canto)sonarCanto();oirGol()}
  if(intro)presentacion(dt);else if(listo){if(salen)irse(dt);else if(!parado)for(let i=0;i<rapido&&!salen;i++)paso_(dt);dibujarPartido(ctx,base)}requestAnimationFrame(bucle)}
 // presentacion: dron sobre el campo (mientras se dibujan los sprites), salida y saludo; un toque la salta
 let intro=null;
-function foto(){base=fondo();crearGrada();ctx.drawImage(base,0,0);dibujarGrada(ctx);techo(ctx);porteria(ctx,0);porteria(ctx,1);
+function foto(){base=fondo();crearGrada();ctx.drawImage(base,0,0);climaSuelo(ctx);dibujarGrada(ctx);techo(ctx);porteria(ctx,0);porteria(ctx,1);climaPintar(ctx);
  parent.postMessage({partido:'foto',url:document.getElementById('c').toDataURL('image/jpeg',.85)},'*')}
+// jugador de la celebracion: cuerpo, brazos y caras del editor. arriba=[izq,der] (brazo en alto)
+function festejo(arriba,cara,boca,capitan){
+ const c=cuerpo(true), piel=PIELES[E.piel], espejado='<g transform="translate(752,0) scale(-1,1)">';
+ const uno=(s,lado)=>{const a=s.slice(0,s.indexOf(espejado));return lado?espejado+a+'</g>':a};
+ const sube=s=>s.replace(/<g class="brazo">/g,'<g transform="rotate(-38) scale(1,-1)">').replace(/<g class="brazo manga">/g,'<g transform="rotate(84)">').replace(/<path class="(costura|interior)"[^>]*\/>/g,m=>m.includes('"costura"')?'':m);
+ let testa=expresion(piel,cara);
+ if(boca){const d=(t,q)=>`<path d="${t}" fill="${q}" stroke="${oscuro(piel,.48)}" stroke-width="10" stroke-linejoin="round"/>`;
+  testa=testa.replace(/<g id="boca">[\s\S]*?<\/g>(?=<g id="|$)/,'<g id="boca">'+d(boca===2?'M290,522 C340,535 412,535 462,522 C464,585 426,618 376,618 C326,618 288,585 290,522 Z':'M306,532 C345,541 407,541 446,532 C446,564 420,584 376,584 C332,584 306,564 306,532 Z','#6b1f2a')+'</g>')}
+ let atras='', mangasAtras='', delante='';
+ for(const l of [0,1]){
+  let m=uno(c.mangas,l);
+  if(capitan&&!l)m=m.replace(/<\/g><\/g><\/g>$/,x=>`<g transform="translate(212,768) rotate(110)"><rect x="-23" y="-44" width="46" height="88" rx="9" fill="#ffd84a" stroke="${BORDE}" stroke-width="8"/><text transform="rotate(-90)" y="17" text-anchor="middle" font-family="Arial Black,Arial" font-size="48" font-weight="900" fill="#1d2350">C</text></g>`+x); // brazalete: gira con el brazo
+  if(arriba[l]){atras+=sube(uno(c.antebrazos,l));mangasAtras+=sube(m)}
+  else{atras+=uno(c.antebrazos,l);delante+=m}
+ }
+ const cabeza_=testa+c.tronco, pelos=barba(E.barba,E.colorBarba)+pelo(E.peinado,E.pelo);
+ return cargar(c.piernas+c.cadera+atras+mangasAtras+cabeza_+delante+pelos);
+}
+// ---------- celebracion de un titulo (#copa): capitan con la copa, compañeros y aficion con los colores del club ----------
+function celebracion(){
+ ['carga','mandos'].forEach(id=>{const e=document.getElementById(id);if(e)e.style.display='none'});
+ addEventListener('message',async ev=>{const c=ev.data&&ev.data.copa;if(!c||ev.source!==parent)return;
+  vestir(0,c);ESC=.42;ZANCADA=1;
+  const trofeo=c.trofeo?await imagen(c.trofeo).catch(()=>null):null;
+  // cada jugador: brazos, cara y boca distintos. El portero lleva su equipacion y sus guantes
+  const hacer=async(f,arriba,cara,boca,capitan)=>{E={...BASE,...EQUIPOS[0].kit,...(f.por?EQUIPOS[0].gk:{}),guantes:!!f.por,...aspecto(f)};return festejo(arriba,cara,boca,capitan)};
+  const lista=c.jugadores.filter((j,i)=>i!==c.cap);
+  const porteros=lista.filter(j=>j.por), resto=lista.filter(j=>!j.por);
+  const BRAZOS=[[1,1],[0,1],[1,1],[1,0],[0,0],[1,1]], CARAS=[['5',0],['4',2],['4',1],['5',0],['4',0],['4',2],['5',0],['4',1]];
+  // tres filas intercaladas: la de en medio va en los huecos de la de atras y la de delante, para que no se tapen las caras
+  const n=lista.length, huecos=[], alas=[Math.ceil(n/2),Math.floor(n/2)].map(w=>{const medio=Math.floor((w-1)/3), atras=Math.ceil((w-medio)/2);return [atras,medio,w-medio-atras]}), laterales=[];
+  const paso=alas[0][0]>1?670/(alas[0][0]-1):0, X=j=>paso?100+paso*j:435; // ala izquierda de 100 a 770; la derecha es el espejo
+  [[715,.8],[855,.9],[1030,1]].forEach(([y,k],f)=>{const ini=huecos.length;
+   alas.forEach((ala,lado)=>{const q=ala[f], libres=f===1?alas[0][0]-1:alas[0][0];
+    for(let h=0;h<q;h++){const j=(q>1?Math.round(h*(libres-1)/(q-1)):(libres-1)>>1)+(f===1?.5:0), px=X(j);huecos.push({x:lado?W-px:px,y,k})}});
+   // extremos de la fila: el mas a la izquierda y el mas a la derecha
+   if(f){const fila=huecos.map((h,i)=>i).slice(ini).sort((a,b)=>huecos[a].x-huecos[b].x);if(fila.length)laterales.unshift(...new Set([fila[0],fila[fila.length-1]]))}
+  });
+  // porteros en los extremos de las filas de delante y de en medio
+  const puesto=[];laterales.slice(0,porteros.length).forEach((h,i)=>puesto[h]=porteros[i]);
+  const otros=[...resto,...porteros.slice(laterales.length)], figuras=[];
+  for(let i=0;i<n;i++){const [cara,boca]=CARAS[i%CARAS.length];
+   figuras.push({...huecos[i],d:(i*.37)%1,im:await hacer(puesto[i]||otros.shift(),BRAZOS[i%BRAZOS.length],cara,boca)})}
+  const capi=await hacer(c.jugadores[c.cap],[1,1],'4',2,true), pielCapi=PIELES[E.piel];
+  // grada de frente
+  const azar=(n=>()=>(n=(n*16807)%2147483647)/2147483647)(11), de=l=>l[azar()*l.length|0];
+  const c1=c.c1, c2=c.c2, publico=[];
+  const G=grada()||{}, munecos={};
+  for(let fila=0;fila<9;fila++)for(let x=-10+(fila%2)*16;x<W+20;x+=33){const color=azar()<.78?EQUIPOS[0].fondo:de(['#e8e2d8','#2b2b30','#8a8f96']), piel=de(['#f6caa8','#d3976c','#8a5a40']), pel=de(['#1f1a18','#4a3426','#c9a15a','#8a3b22']), k=color+piel+pel;
+   munecos[k]??=[muneco(color,piel,pel,false),muneco(color,piel,pel,true)];
+   publico.push({x:x+azar()*4,y:178+fila*52,s:munecos[k],f:azar()*7,v:.8+azar()*.5})}
+  const papel=Array.from({length:170},()=>({x:azar()*W,y:azar()*H,v:90+azar()*130,c:de([c1,c2,'#fff','#ffd84a']),g:azar()*7}));
+  const x=document.getElementById('c').getContext('2d');let t0=null, antes=0;
+  const bloque=(a,y,w,h,col)=>{x.fillStyle=col;x.fillRect(a,y,w,h)};
+  function pinta(ms){t0??=ms;const t=(ms-t0)/1000, dt=Math.min(.05,t-antes);antes=t;
+   const cielo=x.createLinearGradient(0,0,0,200);cielo.addColorStop(0,'#5db2ee');cielo.addColorStop(1,'#bfe4fa');x.fillStyle=cielo;x.fillRect(0,0,W,H);
+   bloque(0,150,W,500,'#2a1f2b');
+   for(let y=196,n=0;y<648;y+=52,n++){for(let i=0;i<W;i+=40)bloque(i,y+6,38,30,G.asiento?G.asiento(i,y):c1);bloque(0,y+36,W,8,'#8d8a92')}
+   for(const p of publico){const arr=Math.sin(t*9*p.v+p.f)>-.4;x.drawImage(p.s[arr?1:0],p.x-20,p.y-Math.abs(Math.sin(t*9*p.v+p.f))*11,40,57)}
+   // cubierta y focos
+   bloque(0,128,W,26,c1);x.strokeStyle=c1;x.lineWidth=10;x.beginPath();for(let i=0;i<W;i+=120){x.moveTo(i,128);x.lineTo(i+60,60);x.lineTo(i+120,128)}x.moveTo(0,60);x.lineTo(W,60);x.stroke();
+   for(let i=150;i<W;i+=350)bloque(i,166,90,14,'#fffbe0');
+   // banderas que ondean
+   [[120,250,1],[520,330,0],[1360,360,1],[1740,250,0]].forEach(([bx,by,cuadros],n)=>{bloque(bx-8,by,8,230,'#d9d9d9');
+    for(let i=0;i<10;i++){const dy=Math.sin(t*4-i*.55+n)*10*i/10;for(let k=0;k<4;k++)bloque(bx+i*20,by+dy+k*30,21,31,cuadros?((i>>1)+k)%2?c2:c1:k===1||k===2?c2:c1)}});
+   // vallas y cesped
+   for(let i=0,n=0;i<W;i+=260,n++)bloque(i,648,260,80,n%2?c2:c1);
+   for(let i=0;i<7;i++)bloque(0,728+i*45,W,45,i%2?'#4e9a3a':'#57a941');
+   x.strokeStyle='#fffc';x.lineWidth=5;x.beginPath();x.moveTo(0,770);x.lineTo(W,770);x.stroke();
+   const figura=(im,px,py,esc,salto)=>{x.fillStyle='#0004';x.beginPath();x.ellipse(px,py,80*esc*(1-salto/300),14*esc,0,0,7);x.fill();
+    x.drawImage(im,px-(CX-VB[0])*ESC*esc,py-salto-(PIE-VB[1])*ESC*esc,im.width*esc,im.height*esc)};
+   for(const f of figuras)figura(f.im,f.x,f.y,f.k*.82,Math.max(0,Math.sin((t*1.3+f.d)*Math.PI*2))*40*f.k);
+   // capitan y copa: sube y baja a la vez. La copa va de lado, en la mano derecha de la foto (690,611 del muñeco)
+   const sube=Math.max(0,Math.sin(t*3))*22, cx=W/2, cy=995, esc=1.12;
+   figura(capi,cx,cy,esc,sube);
+   if(trofeo){const alto=330, ancho=alto*trofeo.width/trofeo.height, u=ESC*esc, mx=cx+(690-CX)*u, my=cy-sube-(PIE-611)*u;
+    x.save();x.translate(mx,my);x.rotate(.25);x.drawImage(trofeo,-ancho/2,30-alto,ancho,alto);x.restore();
+    x.beginPath();x.arc(mx,my,40*u,0,7);x.fillStyle=pielCapi;x.fill();x.lineWidth=9*u;x.strokeStyle=oscuro(pielCapi,.48);x.stroke()}
+   for(const p of papel){p.y+=p.v*dt;p.g+=dt*4;if(p.y>H){p.y=-20;p.x=azar()*W}
+    x.save();x.translate(p.x+Math.sin(p.g)*14,p.y);x.rotate(p.g);bloque(-9,-6,18,12*Math.abs(Math.cos(p.g*1.3))+2,p.c);x.restore()}
+   x.fillStyle='#000a';x.fillRect(24,14,720,104);x.textAlign='center';x.fillStyle='#ffd84a';x.font='900 52px system-ui';x.fillText(c.titulo,384,66,690);
+   x.fillStyle='#fff';x.font='700 32px system-ui';x.fillText(c.nombre+' campeón',384,104,690);
+   x.font='600 26px system-ui';x.fillStyle='#fffc';x.fillText('Toca para continuar',W/2,H-18);
+   requestAnimationFrame(pinta)}
+  requestAnimationFrame(pinta);
+  const gol=new Audio('../audio/gol.m4a');if(!mudo())gol.play().catch(()=>{});sonarCanto();
+  setTimeout(()=>addEventListener('pointerdown',()=>parent.postMessage({partido:'copaFin'},'*'),{once:true}),1200);
+ });
+ parent.postMessage({partido:'copaLista'},'*');
+}
 function arrancar(){
  base=fondo();crearGrada();document.getElementById('carga').remove();document.getElementById('mandos').style.display='none';
  intro={t:0,s:0,listos:false,salida:false,pasar:false,saltar:false,J:null};
@@ -2300,7 +2549,7 @@ function mapa(){
  }
  // estadio: cada club con su planta; el resto, la generica
  const sx=420,sy=200,sw=W-840,sh=700;
- const fx=sx+200,fy=sy+150,fw=sw-400,fh=sh-290;
+ const fx=sx+200,fy=sy+150,fw=sw-400,fh=sh-290;mapa.campo=[fx,fy,fw,fh];
  const linea=(a,b,c,d,col,g=4)=>{x.strokeStyle=col;x.lineWidth=g;x.beginPath();x.moveTo(a,b);x.lineTo(c,d);x.stroke()};
  const rotulo=(a,b,col)=>{const t=EQUIPOS[0].nombre.toUpperCase();x.textAlign='center';x.font='900 58px system-ui';x.lineJoin='round';x.strokeStyle='#0007';x.lineWidth=7;x.strokeText(t,a,b,fw);x.fillStyle=col;x.fillText(t,a,b,fw)};
  const torre=(a,b)=>{x.save();x.translate(a,b);x.rotate(Math.atan2(fy+fh/2-b,W/2-a));const luz=x.createLinearGradient(0,0,130,0);luz.addColorStop(0,'#fff8d066');luz.addColorStop(1,'#fff8d000');x.fillStyle=luz;x.beginPath();x.moveTo(10,-22);x.lineTo(130,-60);x.lineTo(130,60);x.lineTo(10,22);x.fill();caja_(-6,-18,22,52,'#0004',4);caja_(-12,-26,22,52,'#20242c',4);for(let k=-18;k<=18;k+=12)bola(3,k,5,'#fff8d0');x.restore()};
@@ -2662,6 +2911,7 @@ function mapa(){
 function dron(x){
  const c=dron.c||(dron.c=mapa()), z=1.1-.1*Math.min(1,intro.t/ESTADIO_T), estira=(parseFloat(caja.style.width)/W)/(parseFloat(caja.style.height)/H)||1;
  x.drawImage(c,(W-W*z)/2,(H*.5-H*.5*z),W*z,H*z);
+ climaAereo(x,z);climaPintar(x,true);
  cartelDuelo(x,intro.t,estira);
 }
 // presentacion del duelo en el centro: cada mitad con el color y el escudo de su club, entran por los lados
@@ -2684,7 +2934,7 @@ function cartelDuelo(x,t,estira){
   x.translate(0,y0+185);x.scale(v,v);x.fillStyle='#0b1228';x.beginPath();x.arc(0,0,68,0,7);x.fill();x.lineWidth=7;x.strokeStyle='#fff';x.stroke();
   x.fillStyle='#fff';x.font='italic 900 62px system-ui';x.fillText('VS',0,3);x.restore()}
  x.globalAlpha=entra;x.fillStyle='#0b1228f2';x.fillRect(-A/2,y0+AL,A,84);x.fillStyle='#fff';x.fillRect(-A/2,y0+AL,A,5);
- x.font='700 36px system-ui';x.fillText(RECINTO?RECINTO+' · '+ESTADIO:ESTADIO,0,y0+AL+46,A-40);
+ x.font='700 36px system-ui';x.fillText(RECINTO?RECINTO+' · '+(TORNEO||ESTADIO):ESTADIO,0,y0+AL+46,A-40);
  x.globalAlpha=1;x.font='600 28px system-ui';x.lineWidth=6;x.strokeStyle='#000a';x.fillStyle='#fff';x.strokeText('Toca para saltar',0,H-44);x.fillText('Toca para saltar',0,H-44);
  x.restore();
 }
@@ -2776,7 +3026,7 @@ function acabar(){var completed=minuto>=FIN-.5;listo=false;gastar(FIN-minuto);mi
  // al saltar, la tanda que falte se resuelve igual, con los mismos atributos
  if(TANDA){if(!TS)TS=nuevaTanda();while(!decidida()){const t=TS.t;TS.hist[t].push(resolverPenalti(turnoDe(t),J[(1-t)*11]).gol);TS.t=1-t}}
  const en={};for(const f of Object.values(ENERGIA))if(f.t===MIO&&f.nombre)en[f.nombre]=Math.round(f.energia);
- parent.postMessage({partido:'fin',energia:en,pen:TANDA?[golesTanda(0),golesTanda(1)]:null,stats:_finStats(),minuto:minuto,complete:completed},'*')}
+ parent.postMessage({partido:'fin',energia:en,pen:TANDA?[golesTanda(0),golesTanda(1)]:null,stats:_finStats(),golazos:GOLAZOS,minuto:minuto,complete:completed},'*')}
 // colores del club -> equipacion; el visitante cambia si se parece al local
 function vestir(t,e,otro){let [a,b]=[e.c1,e.c2];const rgb=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)),luz=c=>{const [r,g,z]=rgb(c);return r*.3+g*.6+z*.1};
  if(otro&&Math.hypot(...rgb(a).map((v,i)=>v-rgb(otro)[i]))<110){[a,b]=[b,a];if(Math.hypot(...rgb(a).map((v,i)=>v-rgb(otro)[i]))<110){a=luz(otro)>128?'#23252b':'#f4f5f8';b=e.c1}}
@@ -2789,13 +3039,12 @@ function vestir(t,e,otro){let [a,b]=[e.c1,e.c2];const rgb=c=>[1,3,5].map(i=>pars
  if(e.escudo){q.img=new Image();q.img.src=e.escudo}return a}
 if(EXT){
  const s=document.createElement('button');s.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5l8 7-8 7zM13 5l8 7-8 7z" fill="currentColor"/></svg>';s.setAttribute('aria-label','Saltar partido');s.onclick=acabar;document.getElementById('menu').appendChild(s);
- velocidad(1);
  addEventListener('message',ev=>{const c=ev.data&&ev.data.config;if(!c||ev.source!==parent||GOLES)return;
-  PART_STATS=[{},{}];PASE=null;
-  vestir(1,c.visitante,vestir(0,c.local));XI=[c.local.once,c.visitante.once];[c.local,c.visitante].forEach((e,k)=>{FORM[k]=e.tactica;LANZ[k]=e.lanz||{};if(e.plan)PLAN[k]=e.plan});MIO=c.mio||0;document.getElementById('t').hidden=!c.gestion;GOLES=c.goles;TANDA=!!c.tanda;ROJAS=c.rojas||[];ROJAS_TOTAL=ROJAS.slice();FIN=c.fin;ET=c.et||0;ESTADIO=c.estadio;ARBITRO=c.arbitro||'';RECINTO=c.local.nombre==='Casa Pía'?'Estádio Municipal de Rio Maior':c.recinto||'';if(FOTO)foto();else arrancar()});
+  PART_STATS=[{},{}];PASE=null;GOLAZOS=[];
+  vestir(1,c.visitante,vestir(0,c.local));XI=[c.local.once,c.visitante.once];[c.local,c.visitante].forEach((e,k)=>{FORM[k]=e.tactica;LANZ[k]=e.lanz||{};if(e.plan)PLAN[k]=e.plan});MIO=c.mio||0;document.getElementById('t').hidden=!c.gestion;GOLES=c.goles;TANDA=!!c.tanda;ROJAS=c.rojas||[];ROJAS_TOTAL=ROJAS.slice();AMAR=(c.amarillas||[]).slice().sort((a,b)=>a.m-b.m);FIN=c.fin;ET=c.et||0;ESTADIO=c.estadio;TORNEO=c.torneo||'';ARBITRO=c.arbitro||'';RECINTO=c.local.nombre==='Casa Pía'&&!c.neutral?'Estádio Municipal de Rio Maior':c.recinto||'';CLI=c.clima||null;SUELO=null;if(FOTO)foto();else arrancar()});
  parent.postMessage({partido:'listo'},'*');
-}else arrancar();
-if(!FOTO)requestAnimationFrame(bucle);
+}else if(COPA)celebracion();else arrancar();
+if(!FOTO&&!COPA)requestAnimationFrame(bucle);
 </script><script>
 /* ===== Laboratorio de escenas: pruebas visuales del modo partido ===== */
 (function(){
@@ -2867,7 +3116,7 @@ if(!FOTO)requestAnimationFrame(bucle);
      lanzar(att,{u:linea+d*.11,v:.22},.55,50,function(){saquePorteria(1-att.t)},0,z);
     }else if(lab.aerial==='save'){
      const por=J[(1-att.t)*11];accion(att,'cabeza',.65);
-     lanzar(att,por,.45,45,function(){accion(por,'blocar',.9);dueno=por;ultimo=por.t;por.freno=.8},0,z);
+     lanzar(att,por,.45,45,function(){portero(por,'coge',1,att);dueno=por;ultimo=por.t;por.freno=.8},0,z);
     }
    },'');
    accion(att,'cabeza',.72);if(def)accion(def,'cabeza',.72);
@@ -2878,7 +3127,7 @@ if(!FOTO)requestAnimationFrame(bucle);
   avisos=[];parado=true;intro=null;listo=true;salen=null;
   jugada=null;parada=null;vuelo=null;suelto=null;dueno=null;tirando=false;cartel='';celebrado=null;
   pausa=0;reloj=0;TOCADO=false;forzado=true;MIO=0;
-  TS=null;TANDA=false;gol=null;roja=null;ROJAS.length=0;ROJAS_TOTAL.length=0;FUERA.clear();
+  TS=null;TANDA=false;gol=null;roja=null;amarilla=null;AMAR.length=0;AMON.clear();ROJAS.length=0;ROJAS_TOTAL.length=0;FUERA.clear();
   GOLES=[];FIN=999;ET=0;marcador=[0,0];ANIMO[0]=0;ANIMO[1]=0;
   PLAN[0]={m:1,p:1,e:1};PLAN[1]={m:1,p:1,e:1};
   document.getElementById('mandos').style.display='';

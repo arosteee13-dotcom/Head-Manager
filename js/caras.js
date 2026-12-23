@@ -423,16 +423,44 @@ const BARBAS={sin:'Sin barba',perilla:'Perilla',menton:'Perilla sin bigote',barb
 const PIEL_ID={muy_claro:0,melocoton_claro:1,medio_calido:2,moreno:3,oscuro:4};
 const PEINADO_ID={rizadopuntas:'rizado',texturizado_corto:'texturado',rubio_cortina:'cortinas',rapado_texturado:'rapado',recogido_mono:'mono',afrofade:'afroFade',hightop:'highTop'};
 const BARBA_ID={ninguna:'sin',barba_espesa:'espesa',balbo:'candado'};
+// expresiones: del 1 al 5 es la moral; enfadado y lesionado son situaciones puntuales
+const MORAL={'5':'Eufórico','4':'Contento','3':'Normal','2':'Preocupado','1':'Hundido',enfadado:'Enfadado',lesionado:'Lesionado'};
+function expresion(piel,m){
+ let h=cabeza(piel);
+ if(m==='4'||!MORAL[m])return h;
+ const linea=oscuro(piel,.48), osc='#3f241c';
+ const par=x=>x+`<g transform="translate(752,0) scale(-1,1)">${x}</g>`;
+ const trazo=(d,w,c=osc)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+ const pon=(capa,x)=>{h=h.replace(new RegExp(`<g id="${capa}">[\\s\\S]*?</g>(?=<g id="|$)`),`<g id="${capa}">${x}</g>`)};
+ const dientes=d=>`<path d="${d}" fill="#fff" stroke="${linea}" stroke-width="10" stroke-linejoin="round"/>`;
+ const E5={
+  '5':{cejas:par(trazo('M180,335 Q240,296 302,318',22)),ojos:par(trazo('M212,432 Q242,386 272,432',20)),
+       boca:`<path d="M290,522 C340,535 412,535 462,522 C464,575 426,604 376,604 C326,604 288,575 290,522 Z" fill="#6b1f2a" stroke="${linea}" stroke-width="10" stroke-linejoin="round"/><path d="M295,529 C345,540 407,540 457,529 L451,548 C405,558 347,558 301,548 Z" fill="#fff"/><path d="M332,590 C350,562 402,562 420,590 C396,603 356,603 332,590 Z" fill="#e0707c"/>`},
+  '3':{cejas:par(trazo('M180,336 Q240,322 302,336',22)),boca:trazo('M326,558 Q376,562 426,558',13,linea)},
+  '2':{cejas:par(trazo('M180,350 Q245,344 300,308',21)),boca:trazo('M322,568 Q348,548 374,562 Q402,577 432,556',13,linea)},
+  '1':{cejas:par(trazo('M178,366 Q240,356 300,310',21)),
+       ojos:par(`<path d="M209,418 L275,402 L275,427 C275,448 261,458 242,458 C223,458 209,448 209,427 Z" fill="${osc}"/>`),
+       boca:trazo('M320,584 Q376,532 432,584',14,linea)},
+  enfadado:{cejas:par(`<path d="M168,308 C215,315 265,338 310,362 C308,378 298,382 286,376 C248,358 208,344 168,336 Z" fill="${osc}"/>`),
+       ojos:par(`<path d="M209,386 L275,414 L275,427 C275,448 261,458 242,458 C223,458 209,448 209,427 Z" fill="${osc}"/>`),
+       boca:dientes('M304,590 C318,545 345,532 376,532 C407,532 434,545 448,590 C410,570 342,570 304,590 Z')+trazo('M314,567 Q376,548 438,567 M346,538 L346,575 M376,534 L376,573 M406,538 L406,575',6,linea)},
+  lesionado:{cejas:par(trazo('M180,348 Q245,342 300,312',21)),ojos:par(trazo('M218,396 L266,420 L218,444',18)),
+       boca:dientes('M318,544 C350,532 402,532 434,544 C446,558 440,580 424,582 C396,570 356,570 328,582 C312,580 306,558 318,544 Z')+trazo('M314,560 Q376,551 438,560 M348,541 L348,571 M376,537 L376,570 M404,541 L404,571',6,linea)
+        +`<g transform="translate(558,520) rotate(-28)"><rect x="-52" y="-19" width="104" height="38" rx="19" fill="#f2d9a6" stroke="#a8814a" stroke-width="6"/><rect x="-17" y="-16" width="34" height="32" fill="#fbeccb"/></g>`}
+ };
+ for(const [capa,x] of Object.entries(E5[m]))pon(capa,x);
+ return h;
+}
 const cache={};
 // data: URI para que los ids de cada SVG no choquen entre caras
 window.CARASVG=function(f,player){
- const k=[f.piel,f.pelo,f.color,f.barba,f.colorBarba].join('|')+(player?'|p':'');
+ const k=[f.piel,f.pelo,f.color,f.barba,f.colorBarba,f.moral].join('|')+(player?'|p':'');
  if(!cache[k]){
   const cam=String(f.pelo).replace(/_(\w)/g,(m,c)=>c.toUpperCase()), pe=PEINADO_ID[f.pelo]||cam, ba=BARBA_ID[f.barba]||f.barba;
-  const L=capasCabeza(PIELES[PIEL_ID[f.piel]??1]);
+  const piel=PIELES[PIEL_ID[f.piel]??1], L=capasCabeza(piel);
   const longHair=(f.pelo==='trenzas_largas'||f.pelo==='rastas_largas');
   const vb=player?(longHair?'-259 -300 1270 1200':'-195 -300 1143 1080'):'-44 -112 840 793';
-  cache[k]='data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+vb+'" width="360" height="340">'+L.orejas+L.base+L.cejas+L.ojos+L.nariz+L.boca+barba(ba in BARBAS?ba:'sin',f.colorBarba)+pelo(PEINADOS[pe]?pe:'crew',f.color)+'</svg>');
+  cache[k]='data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+vb+'" width="360" height="340">'+(f.moral?expresion(piel,f.moral).replace(/<g id="cuello">[\s\S]*?<\/g>(?=<g id="|$)/,''):L.orejas+L.base+L.cejas+L.ojos+L.nariz+L.boca)+barba(ba in BARBAS?ba:'sin',f.colorBarba)+pelo(PEINADOS[pe]?pe:'crew',f.color)+'</svg>');
  }
  return cache[k];
 };
