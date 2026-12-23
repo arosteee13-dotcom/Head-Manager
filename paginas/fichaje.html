@@ -1071,7 +1071,7 @@ if(location.hash==='#juego'){(function(){
  // no tocar lo que el usuario tiene guardado en el editor
  window.pintar=()=>{};
  function acabar(){if(fin)return;fin=true;clearTimeout(reloj);parent.postMessage({fichaje:'fin'},'*')}
- function siguiente(){clearTimeout(reloj);const t=cola.shift();if(!t)return acabar();fichar(t);$('fichaje').classList.toggle('girado',innerHeight>innerWidth);reloj=setTimeout(siguiente,t==='firma'?7500:7000)}
+ function siguiente(){clearTimeout(reloj);const t=cola.shift();if(!t)return acabar();fichar(t);reloj=setTimeout(siguiente,t==='firma'?7500:7000)}
  addEventListener('message',e=>{const d=e.data&&e.data.fichaje;if(e.source!==parent||!d||!d.datos)return;
   const x=d.datos, f=x.cara||{};
   const cam=String(f.pelo||'').replace(/_(\w)/g,(m,c)=>c.toUpperCase()), pe=ID_PELO[f.pelo]||cam, ba=ID_BARBA[f.barba]||f.barba;
