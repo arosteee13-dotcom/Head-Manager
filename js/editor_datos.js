@@ -1,7 +1,7 @@
 window.EDITOR_DATOS={
  "FC Porto|Martim Fernandes": {
   "data": {
-   "num": "14",
+   "num": "52",
    "name": "Martim Fernandes",
    "pos": "LD",
    "pos2": "LI",
@@ -25,8 +25,8 @@ window.EDITOR_DATOS={
    "barbaColor": "castano_medio"
   },
   "data": {
-   "num": "9",
-   "name": "A. Christensen",
+   "num": "15",
+   "name": "Andreas Christensen",
    "pos": "DF",
    "pos2": "MC",
    "at": [
@@ -49,7 +49,7 @@ window.EDITOR_DATOS={
    "barbaColor": "castano_medio"
   },
   "data": {
-   "num": "3",
+   "num": "12",
    "name": "Xavi Espart",
    "pos": "LD",
    "pos2": "LI",
@@ -73,7 +73,7 @@ window.EDITOR_DATOS={
    "barbaColor": "castano_oscuro"
   },
   "data": {
-   "num": "21",
+   "num": "1",
    "name": "Joan García",
    "pos": "PO",
    "pos2": "",
@@ -98,7 +98,7 @@ window.EDITOR_DATOS={
    "colorUser": 1
   },
   "data": {
-   "num": "14",
+   "num": "23",
    "name": "Jules Koundé",
    "pos": "LD",
    "pos2": "DF",
@@ -122,7 +122,7 @@ window.EDITOR_DATOS={
    "barbaColor": "castano_oscuro"
   },
   "data": {
-   "num": "20",
+   "num": "8",
    "name": "Pedri",
    "pos": "MC",
    "pos2": "MCD",
@@ -146,7 +146,7 @@ window.EDITOR_DATOS={
    "barbaColor": "castano_medio"
   },
   "data": {
-   "num": "23",
+   "num": "6",
    "name": "Gavi",
    "pos": "MC",
    "pos2": "MCD",
@@ -170,7 +170,7 @@ window.EDITOR_DATOS={
    "barbaColor": "castano_oscuro"
   },
   "data": {
-   "num": "6",
+   "num": "4",
    "name": "Brian Fariñas",
    "pos": "MC",
    "pos2": "LD",
@@ -194,7 +194,7 @@ window.EDITOR_DATOS={
    "barbaColor": "castano_oscuro"
   },
   "data": {
-   "num": "25",
+   "num": "7",
    "name": "Fermín",
    "pos": "MCO",
    "pos2": "MC",
@@ -218,7 +218,7 @@ window.EDITOR_DATOS={
    "barbaColor": "castano_claro"
   },
   "data": {
-   "num": "17",
+   "num": "20",
    "name": "Dani Olmo",
    "pos": "MCO",
    "pos2": "MC",
@@ -242,7 +242,7 @@ window.EDITOR_DATOS={
    "barbaColor": "negro"
   },
   "data": {
-   "num": "19",
+   "num": "14",
    "name": "Karim Adeyemi",
    "pos": "EI",
    "pos2": "ED",
@@ -266,7 +266,7 @@ window.EDITOR_DATOS={
    "barbaColor": "negro"
   },
   "data": {
-   "num": "26",
+   "num": "10",
    "name": "Lamine Yamal",
    "pos": "ED",
    "pos2": "MD",
@@ -290,7 +290,7 @@ window.EDITOR_DATOS={
    "barbaColor": "castano_oscuro"
   },
   "data": {
-   "num": "24",
+   "num": "19",
    "name": "Roony Bardghji",
    "pos": "ED",
    "pos2": "MD",
@@ -314,8 +314,8 @@ window.EDITOR_DATOS={
    "barbaColor": "negro"
   },
   "data": {
-   "num": "4",
-   "name": "H. Abdelkarim",
+   "num": "29",
+   "name": "Hamza Abdelkarim",
    "pos": "DC",
    "pos2": "",
    "at": [
@@ -338,8 +338,8 @@ window.EDITOR_DATOS={
    "barbaColor": "castano_medio"
   },
   "data": {
-   "num": "7",
-   "name": "W. Szczęsny",
+   "num": "13",
+   "name": "Wojciech Szczęsny",
    "pos": "PO",
    "pos2": "",
    "at": [
@@ -362,7 +362,7 @@ window.EDITOR_DATOS={
    "barbaColor": "castano_claro"
   },
   "data": {
-   "num": "13",
+   "num": "39",
    "name": "M. Safonov",
    "pos": "PO",
    "pos2": "",
@@ -386,7 +386,7 @@ window.EDITOR_DATOS={
    "barbaColor": "negro"
   },
   "data": {
-   "num": "17",
+   "num": "25",
    "name": "Nuno Mendes",
    "pos": "LI",
    "pos2": "MI",
@@ -410,7 +410,7 @@ window.EDITOR_DATOS={
    "barbaColor": "castano_oscuro"
   },
   "data": {
-   "num": "8",
+   "num": "5",
    "name": "Marquinhos",
    "pos": "DF",
    "pos2": "",
@@ -435,7 +435,7 @@ window.EDITOR_DATOS={
    "colorUser": 1
   },
   "data": {
-   "num": "10",
+   "num": "1",
    "name": "Thibaut Courtois",
    "pos": "PO",
    "pos2": "",
@@ -459,7 +459,7 @@ window.EDITOR_DATOS={
    "barbaColor": "castano_oscuro"
   },
   "data": {
-   "num": "2",
+   "num": "1",
    "name": "David Raya",
    "pos": "PO",
    "pos2": "",
@@ -483,7 +483,7 @@ window.EDITOR_DATOS={
    "barbaColor": "castano_medio"
   },
   "data": {
-   "num": "8",
+   "num": "41",
    "name": "D. Rice",
    "pos": "MCD",
    "pos2": "MC",
@@ -508,7 +508,7 @@ window.EDITOR_DATOS={
    "colorUser": 1
   },
   "data": {
-   "num": "4",
+   "num": "23",
    "name": "Mikel Merino",
    "pos": "MC",
    "pos2": "DC",
@@ -533,7 +533,7 @@ window.EDITOR_DATOS={
    "colorUser": 1
   },
   "data": {
-   "num": "6",
+   "num": "1",
    "name": "E. Martínez",
    "pos": "PO",
    "pos2": "",
@@ -558,7 +558,7 @@ window.EDITOR_DATOS={
    "colorUser": 1
   },
   "data": {
-   "num": "9",
+   "num": "1",
    "name": "G. Donnarumma",
    "pos": "PO",
    "pos2": "",
@@ -575,7 +575,7 @@ window.EDITOR_DATOS={
  },
  "FC Barcelona|Balde": {
   "data": {
-   "num": "22",
+   "num": "3",
    "name": "Alejandro Balde",
    "pos": "LI",
    "pos2": "MI",
@@ -592,7 +592,7 @@ window.EDITOR_DATOS={
  },
  "FC Barcelona|F. de Jong": {
   "data": {
-   "num": "10",
+   "num": "21",
    "name": "Frenkie de Jong",
    "pos": "MC",
    "pos2": "MCD",
@@ -609,7 +609,7 @@ window.EDITOR_DATOS={
  },
  "FC Barcelona|J. Bisiwu": {
   "data": {
-   "num": "5",
+   "num": "27",
    "name": "Jesse Bisiwu",
    "pos": "EI",
    "pos2": "ED",
@@ -626,7 +626,7 @@ window.EDITOR_DATOS={
  },
  "Real Madrid|A. Lunin": {
   "data": {
-   "num": "25",
+   "num": "13",
    "name": "Andriy Lunin",
    "pos": "PO",
    "pos2": "",
@@ -658,7 +658,7 @@ window.EDITOR_DATOS={
    "colorUser": 1
   },
   "data": {
-   "num": "29",
+   "num": "18",
    "name": "Álvaro Carreras",
    "pos": "LI",
    "pos2": "DF",
@@ -683,7 +683,7 @@ window.EDITOR_DATOS={
    "colorUser": 1
   },
   "data": {
-   "num": "13",
+   "num": "23",
    "name": "Ferland Mendy",
    "pos": "LI",
    "pos2": "",
@@ -700,7 +700,7 @@ window.EDITOR_DATOS={
  },
  "Real Madrid|Cucurella": {
   "data": {
-   "num": "21",
+   "num": "17",
    "name": "Marc Cucurella",
    "pos": "LI",
    "pos2": "",
@@ -733,7 +733,7 @@ window.EDITOR_DATOS={
    "colorUser": 1
   },
   "data": {
-   "num": "18",
+   "num": "16",
    "name": "Ibrahima Konaté",
    "pos": "DF",
    "pos2": "",
@@ -758,7 +758,7 @@ window.EDITOR_DATOS={
    "colorUser": 1
   },
   "data": {
-   "num": "22",
+   "num": "3",
    "name": "Éder Militão",
    "pos": "DF",
    "pos2": "",
@@ -783,7 +783,7 @@ window.EDITOR_DATOS={
    "colorUser": 1
   },
   "data": {
-   "num": "11",
+   "num": "22",
    "name": "A. Rüdiger",
    "pos": "DF",
    "pos2": "",
@@ -808,7 +808,7 @@ window.EDITOR_DATOS={
    "colorUser": 1
   },
   "data": {
-   "num": "32",
+   "num": "4",
    "name": "D. Huijsen",
    "pos": "DF",
    "pos2": "",
@@ -832,7 +832,7 @@ window.EDITOR_DATOS={
    "barbaColor": "castano_oscuro"
   },
   "data": {
-   "num": "3",
+   "num": "2",
    "name": "Raúl Asencio",
    "pos": "DF",
    "pos2": "LD",
@@ -849,7 +849,7 @@ window.EDITOR_DATOS={
  },
  "Real Madrid|Fortea": {
   "data": {
-   "num": "2",
+   "num": "32",
    "name": "Jesús Fortea",
    "pos": "LD",
    "pos2": "MD",
@@ -874,7 +874,7 @@ window.EDITOR_DATOS={
    "colorUser": 1
   },
   "data": {
-   "num": "23",
+   "num": "14",
    "name": "A. Tchouaméni",
    "pos": "MCD",
    "pos2": "MC",
@@ -891,7 +891,7 @@ window.EDITOR_DATOS={
  },
  "Real Madrid|F. Valverde": {
   "data": {
-   "num": "20",
+   "num": "8",
    "name": "Fede Valverde",
    "pos": "MC",
    "pos2": "LD",
@@ -922,7 +922,7 @@ window.EDITOR_DATOS={
    "barbaColor": "rubio_medio"
   },
   "data": {
-   "num": "26",
+   "num": "6",
    "name": "E. Camavinga",
    "pos": "MC",
    "pos2": "MCD",
@@ -946,7 +946,7 @@ window.EDITOR_DATOS={
    "barbaColor": "castano_medio"
   },
   "data": {
-   "num": "7",
+   "num": "27",
    "name": "Thiago Pitarch",
    "pos": "MC",
    "pos2": "MCD",
@@ -963,7 +963,7 @@ window.EDITOR_DATOS={
  },
  "Real Madrid|Cestero": {
   "data": {
-   "num": "8",
+   "num": "29",
    "name": "Jorge Cestero",
    "pos": "MC",
    "pos2": "MCD",
@@ -987,7 +987,7 @@ window.EDITOR_DATOS={
  },
  "Real Madrid|A. Güler": {
   "data": {
-   "num": "28",
+   "num": "15",
    "name": "Arda Güler",
    "pos": "MD",
    "pos2": "MC",
@@ -1020,7 +1020,7 @@ window.EDITOR_DATOS={
    "colorUser": 1
   },
   "data": {
-   "num": "15",
+   "num": "21",
    "name": "Brahim",
    "pos": "MD",
    "pos2": "MI",
@@ -1033,6 +1033,40 @@ window.EDITOR_DATOS={
     ""
    ],
    "grl": 81
+  }
+ },
+ "FC Barcelona|D. Livaković": {
+  "data": {
+   "num": "25",
+   "name": "Dominik Livaković",
+   "pos": "PO",
+   "pos2": "",
+   "at": [
+    "78",
+    "75",
+    "",
+    "",
+    "56",
+    "78"
+   ],
+   "grl": "78"
+  }
+ },
+ "FC Barcelona|A. Gordon": {
+  "data": {
+   "num": "17",
+   "name": "Anthony Gordon",
+   "pos": "EI",
+   "pos2": "DC",
+   "at": [
+    "91",
+    "78",
+    "77",
+    "50",
+    "71",
+    ""
+   ],
+   "grl": "82"
   }
  }
 };
