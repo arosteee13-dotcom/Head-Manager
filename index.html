@@ -4213,7 +4213,7 @@ Object.keys(FACE_DEF).forEach(function(n){if(!FM[n])FM[n]=FACE_DEF[n]});
  var AR='<i style="border-left:20px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent"></i>';
  function mkscr(id){var d=document.createElement('div');d.className='scr';d.id=id;d.style.display='none';d.style.background=BG;stage.appendChild(d);return d}
  var J=mkscr('jorn'),A=mkscr('alin');
- ENTER.jorn=function(){var D=matches();if(!D){J.innerHTML='';return}window.WEEKDATA=D;var me=CTEAM[0];
+ ENTER.jorn=function(){var D=window.AIWEEK||matches();if(!D){J.innerHTML='';return}if(!D.aiOnly)window.WEEKDATA=D;var me=CTEAM[0];
   var head=D.am?'linear-gradient(#bdbdbd 0,#bdbdbd 50%,#a9a9a9 50%,#a9a9a9 100%)':'linear-gradient(#1d3262 0,#1d3262 50%,#16254f 50%,#16254f 100%)';
   var logo=D.am?'<div class="abs" style="left:183px;top:28px;width:82px;height:82px;border-radius:50%;background:#fff"><svg width="82" height="82" viewBox="0 0 50 50"><g stroke="#111" stroke-width="6"><path d="M12 8l26 34"/></g><path d="M20 6l22 30" stroke="#e8c400" stroke-width="6"/></svg></div>':'<div class="abs" style="left:190px;top:18px;width:106px;height:104px;background:#fff;display:flex;align-items:center;justify-content:center"><img src="https://cdn.resfu.com/media/img/league_logos/liga-portugal.png?size=120x&lossy=1" width="100" height="98" style="object-fit:contain" alt=""></div>';
   if(D.cup)logo=cupLogo(D.cup);
@@ -4227,7 +4227,7 @@ Object.keys(FACE_DEF).forEach(function(n){if(!FM[n])FM[n]=FACE_DEF[n]});
   D.M.forEach(function(p,i){var own=p[0][0]==me||p[1][0]==me;
    h+='<div class="abs" style="left:0;top:'+(248+i*63.3)+'px;width:2000px;height:63.3px;box-sizing:border-box;border-bottom:5px solid '+(own?'#e4e4f0':'#8f8fb0')+';background:'+(own?'#fff':'#c9c9d5')+';color:#1c1c40;font-size:34px;font-weight:700;line-height:58px">'
    +'<span data-club="'+p[0][0]+'" style="position:absolute;right:1162px;white-space:nowrap">'+p[0][0]+'</span><span data-club="'+p[0][0]+'" style="position:absolute;left:877px;top:2px;width:58px;height:58px">'+CR(p[0],58)+'</span><span style="position:absolute;left:960px;width:80px;text-align:center;font-weight:400;font-size:30px">vs.</span><span data-club="'+p[1][0]+'" style="position:absolute;left:1064px;top:2px;width:58px;height:58px">'+CR(p[1],58)+'</span><span data-club="'+p[1][0]+'" style="position:absolute;left:1162px;white-space:nowrap">'+p[1][0]+'</span></div>'});
-  J.innerHTML=h;window.POPL&&POPL(J,2,70);J.querySelector('#jBack').onclick=function(){show('home')};J.querySelector('#jGo').onclick=function(){window.ALIN=D.M[0];show('alin')};
+  J.innerHTML=h;window.POPL&&POPL(J,2,70);J.querySelector('#jBack').onclick=function(){if(D.aiOnly){window.AIABORT&&AIABORT();return}show('home')};J.querySelector('#jGo').onclick=function(){if(D.aiOnly){window.AISHOWRESULT&&AISHOWRESULT();return}window.ALIN=D.M[0];show('alin')};
   try{localStorage.setItem('cm_screen','home')}catch(e){}};
  /* plantilla: real si existe, si no ficticia (determinista por equipo) */
  var NM=['Rui','Tiago','André','Nuno','Bruno','Hugo','Diogo','Fábio','Marco','Ivo','Duarte','Rafael','Simão','Telmo','Gil'],SN=['Costa','Pereira','Matos','Ribeiro','Lopes','Faria','Teixeira','Moreira','Vieira','Carvalho','Neves','Azevedo','Brito','Seixas','Coelho'];
@@ -4409,24 +4409,39 @@ Object.keys(FACE_DEF).forEach(function(n){if(!FM[n])FM[n]=FACE_DEF[n]});
   var head=am?'linear-gradient(#bdbdbd 0,#bdbdbd 50%,#a9a9a9 50%,#a9a9a9 100%)':'linear-gradient(#1d3262 0,#1d3262 50%,#16254f 50%,#16254f 100%)',tx=am?'#1a3f8f':'#fff',x0=am?290:328;
   var logo=am?'<div class="abs" style="left:183px;top:28px;width:82px;height:82px;border-radius:50%;background:#fff"><svg width="82" height="82" viewBox="0 0 50 50"><g stroke="#111" stroke-width="6"><path d="M12 8l26 34"/></g><path d="M20 6l22 30" stroke="#e8c400" stroke-width="6"/></svg></div>':'<div class="abs" style="left:190px;top:18px;width:106px;height:104px;background:#fff;display:flex;align-items:center;justify-content:center"><img src="https://cdn.resfu.com/media/img/league_logos/liga-portugal.png?size=120x&lossy=1" width="100" height="98" style="object-fit:contain" alt=""></div>';
   if(D.cup)logo=cupLogo(D.cup);
-  var h='<div class="abs" style="left:0;top:0;width:2000px;height:139px;background:'+head+'"></div><div class="abs go" onclick="show(\'mainmenu\')" style="left:114px;top:56px;width:42px;height:28px;border-top:5px solid #fff;border-bottom:5px solid #fff"><i class="abs" style="left:0;top:6px;width:100%;height:5px;background:#fff"></i></div>'+logo
+  var h='<div class="abs" style="left:0;top:0;width:2000px;height:139px;background:'+head+'"></div><div class="abs go" id="rBack" onclick="show(\'mainmenu\')" style="left:114px;top:56px;width:42px;height:28px;border-top:5px solid #fff;border-bottom:5px solid #fff"><i class="abs" style="left:0;top:6px;width:100%;height:5px;background:#fff"></i></div>'+logo
    +'<div class="abs" style="left:'+x0+'px;top:26px;font-size:40px;font-weight:700;line-height:50px;color:'+tx+'">'+(D.cup?D.n:am?'Amistoso':LGN())+'</div><div class="abs" style="left:'+x0+'px;top:72px;font-size:25px;font-weight:700;line-height:32px;color:'+tx+'">'+(D.cup?D.r+' - Resultados':am?'Resultados':'Jornada '+D.j+' - Resultados')+'</div>'
    +'<div class="abs go" id="rGo" style="left:1597px;top:36px;width:292px;height:67px;'+BTN+'">CONTINUAR '+AR+'</div><div class="abs" style="left:1968px;top:139px;width:32px;height:35px;background:#c9a227;clip-path:polygon(0 0,100% 0,100% 100%)"></div>';
   LR.res.forEach(function(r,i){var own=r.h[0]==me||r.a[0]==me;
    h+='<div class="abs" style="left:0;top:'+(248+i*63.3)+'px;width:2000px;height:63.3px;box-sizing:border-box;border-bottom:5px solid '+(own?'#e4e4f0':'#8f8fb0')+';background:'+(own?'#fff':'#c9c9d5')+';color:#1c1c40;font-size:34px;font-weight:700;line-height:58px"><span data-club="'+r.h[0]+'" style="position:absolute;right:1162px;white-space:nowrap">'+r.h[0]+'</span><span data-club="'+r.h[0]+'" style="position:absolute;left:877px;top:2px;width:58px;height:58px">'+CR(r.h,58)+'</span><span style="position:absolute;left:950px;width:100px;text-align:center">'+r.sh+' - '+r.sa+'</span>'+(r.pen?'<span style="position:absolute;right:30px;font-size:24px">pen. '+r.pen[0]+' - '+r.pen[1]+'</span>':'')+'<span data-club="'+r.a[0]+'" style="position:absolute;left:1064px;top:2px;width:58px;height:58px">'+CR(r.a,58)+'</span><span data-club="'+r.a[0]+'" style="position:absolute;left:1162px;white-space:nowrap">'+r.a[0]+'</span></div>'});
-  RS.innerHTML=h;pop(RS,7,70);RS.querySelector('#rGo').onclick=function(){if(am||D.cup)ADV();else{window.CLCONT=1;show('clasif')}};
+  RS.innerHTML=h;pop(RS,7,70);if(D.aiOnly){RS.querySelector('#rBack').onclick=function(){aiAbort()};RS.querySelector('#rGo').onclick=function(){aiNext()}}else RS.querySelector('#rGo').onclick=function(){if(am||D.cup)ADV();else{window.CLCONT=1;show('clasif')}};
   try{localStorage.setItem('cm_screen','home')}catch(e){}};
  /* ---- historial de partidos jugados (tuyos) ---- */
  window.MHREG=function(w,D){var L=window.LASTRES;if(!L||L._mh||!D||!L.res||!L.res[0]||!window.CTEAM)return;L._mh=1;var r=L.res[0],me=CTEAM[0],h=r.h[0]==me;if(!h&&r.a[0]!=me)return;
   var comp=D.cup?['co',D.n+' - '+D.r]:D.am?['am','Amistoso']:['li',LGN()];
   (window.MHIST=window.MHIST||[]).push([w,comp,h?'L':'V',r.sh+' - '+r.sa,h?r.a[0]:r.h[0]])};
+ /* ---- competiciones automáticas sin el usuario: enfrentamiento y resultado ---- */
+ function aiTeam(n){return (window.FIND&&FIND(n))||(window.EXTFICHA&&EXTFICHA(n))||[n,['#999','#222']]}
+ function collectAI(w){if(w!==2)return;var T=window.TEMP,me=window.CTEAM&&CTEAM[0];if(!T||!me)return;
+  window.AIQ=window.AIQ||[];window.AIDONE=window.AIDONE||{};var y=T.y||0,c=T.cup&&T.cup.c&&T.cup.c.su,r=c&&c.r&&c.r[c.r.length-1];
+  if(r&&r.t&&r.t[0]&&r.t[0][2]&&me!=r.t[0][0]&&me!=r.t[0][1]){var k=y+':su';
+   if(!window.AIDONE[k]){window.AIDONE[k]=1;var z=r.t[0][2];window.AIQ.push({cup:'su',n:'Supertaça Cândido de Oliveira',r:r.n||'Final',w:2,h:aiTeam(r.t[0][0]),a:aiTeam(r.t[0][1]),sh:z[0],sa:z[1],pen:(z[2]||z[3])?[z[2],z[3]]:null})}}
+  var x=T.se;if(x&&x.r&&x.a&&x.b){var k2=y+':se';if(me!=x.a&&me!=x.b&&!window.AIDONE[k2]){window.AIDONE[k2]=1;window.AIQ.push({cup:'se',n:'Supercopa de Europa',r:'Final',w:2,h:aiTeam(x.a),a:aiTeam(x.b),sh:x.r[0],sa:x.r[1],pen:(x.r[2]||x.r[3])?[x.r[2],x.r[3]]:null})}}}
+ function aiShowNext(){if(!window.AIQ||!window.AIQ.length){aiFinish();return}if(!window.AISAVE_LR)window.AISAVE_LR=LR;
+  var p=window.AIQ.shift();window.AIWEEK={am:0,cup:p.cup,n:p.n,r:p.r,w:p.w,M:[[p.h,p.a]],aiOnly:1,aiItem:p};show('jorn')}
+ function aiShowResult(){var D=window.AIWEEK;if(!D)return;var p=D.aiItem;LR={D:D,res:[{h:p.h,a:p.a,sh:p.sh,sa:p.sa,pen:p.pen}]};show('res')}
+ function aiFinish(){window.AIWEEK=null;window.AIQ=[];if(window.AISAVE_LR){LR=window.AISAVE_LR;window.AISAVE_LR=null}
+  show(window.CWEEK==4&&window.EUDRAW&&!window.EUSEEN?(window.EUSEEN=1,'eudraw'):'home');setTimeout(function(){window.SHOWMSGS&&SHOWMSGS()},250)}
+ function aiAbort(){window.AIWEEK=null;window.AIQ=[];if(window.AISAVE_LR){LR=window.AISAVE_LR;window.AISAVE_LR=null}show('home')}
+ function aiNext(){if(window.AIQ&&window.AIQ.length)aiShowNext();else aiFinish()}
+ window.AISHOWRESULT=aiShowResult;window.AIABORT=aiAbort;
  /* ---- avanzar semana ---- */
  function ADV(){window.CLCONT=0;var pw=window.CWEEK||1,LD=window.LASTRES&&LASTRES.D;try{MHREG(pw,LD)}catch(e){}
   if(LD&&LD.cup&&MATCHES()){RECUPERA(3);UPDWEEK();try{window.AUTOSAVE()}catch(e){}if(window.SIM)return;show('home');setTimeout(function(){window.SHOWMSGS&&SHOWMSGS()},250);return}
   RECUPERA(window.JUG>1?4:7);window.JUG=0;window.COPAS&&COPAS.resolver(pw);window.CWEEK=Math.min(window.COPAS&&COPAS.vuelta()?38:37,pw+1);if(pw==36&&window.CSEASON){try{CSEASON()}catch(e){}}
   window.OTRA&&OTRA(pw);
   while(window.CWEEK<37&&window.MATCHES&&!MATCHES()){var b=window.CWEEK++;RECUPERA(7);window.OTRA&&OTRA(b);window.COPAS&&COPAS.resolver(b);window.INJTICK&&INJTICK();window.TRTICK&&TRTICK();if(b==36&&window.CSEASON){try{CSEASON()}catch(e){}}}
-  UPDWEEK();window.INJTICK&&INJTICK();window.TRTICK&&TRTICK();var rk=eurk();if(window.CWEEK==4&&!window.EUDRAW&&rk>=0&&rk<4&&!(TEMP.euro&&TEMP.euro.pend))eudo(rk);try{window.REGPARTIDO&&REGPARTIDO();window.AUTOSAVE()}catch(e){}if(window.SIM)return;if(window.FINTEMP&&FINTEMP())return;show(window.CWEEK==4&&window.EUDRAW&&!window.EUSEEN?(window.EUSEEN=1,'eudraw'):'home');setTimeout(function(){window.SHOWMSGS&&SHOWMSGS()},250)}
+  UPDWEEK();window.INJTICK&&INJTICK();window.TRTICK&&TRTICK();var rk=eurk();if(window.CWEEK==4&&!window.EUDRAW&&rk>=0&&rk<4&&!(TEMP.euro&&TEMP.euro.pend))eudo(rk);try{window.REGPARTIDO&&REGPARTIDO();window.AUTOSAVE()}catch(e){}if(window.SIM)return;collectAI(pw);if(window.FINTEMP&&FINTEMP())return;if(window.AIQ&&window.AIQ.length){aiShowNext();return}show(window.CWEEK==4&&window.EUDRAW&&!window.EUSEEN?(window.EUSEEN=1,'eudraw'):'home');setTimeout(function(){window.SHOWMSGS&&SHOWMSGS()},250)}
  function UPDWEEK(){try{window.EUROAPPLY&&EUROAPPLY()}catch(e){console.error(e)}try{window.COPAS&&COPAS.sync()}catch(e){console.error(e)}window.PINTACAL&&PINTACAL();var d=document.getElementById('date');if(d)d.textContent='Año '+(window.TEMP?TEMP.y:1)+' ('+(window.SEASONLBL?SEASONLBL():'2026/27')+') - Semana '+window.CWEEK;
   try{var D=window.MATCHES&&MATCHES(),card=document.querySelector('#home .card');
    if(D&&card){var me=CTEAM[0],m=D.M.filter(function(p){return p[0][0]==me||p[1][0]==me})[0],home=m[0][0]==me,o=home?m[1]:m[0];window.NEXTOPP=o;
@@ -6282,7 +6297,7 @@ window.fichajeDatos=function(club,p){
   window.GANA&&GANA(w,'supeu');z.supeu=(z.supeu||0)+1;C.sync();
   var t='<b>'+x.a+' '+marcador(r,0)+' '+x.b+'</b><br>Campeón: '+w;
   if(mia(x)){var d=4e6+(w==yo()?1e6:0);window.MONEY+=d;window.MONEYSET&&MONEYSET();t+='<br>El club ingresa '+d/1e6+'.000.000 €'}
-  (window.PMSG=window.PMSG||[]).push({k:'seu',t:t})}
+  if(mia(x)||window.SIM)(window.PMSG=window.PMSG||[]).push({k:'seu',t:t})}
  function goles(m){var L=Math.exp(-m),p=1,n=0;do{n++;p*=Math.random()}while(p>L);return n-1}
  C.pendiente=function(w){var D=o.p.call(C,w),x=datos();if(D||w!=2||!mia(x)||x.r)return D;
   return {am:0,cup:'se',n:NOM,r:'Final',w:w,neutral:true,M:[[equipo(x.a),equipo(x.b)]]}};
