@@ -702,9 +702,9 @@ function dePie(pose,m){
  const detras=br.map(clase).join('')+mg.map((x,i)=>alto[i]?clase(x,i):'').join(''), delante=mg.map((x,i)=>alto[i]?'':clase(x,i)).join('');
  return `${c.piernas}${c.cadera}${detras}${testaF(m)}${c.tronco}${delante}${peloF()}`;
 }
-/* MVP del torneo: el mismo cuerpo, con los brazos girados desde el hombro para sujetar el trofeo */
+/* MVP del torneo: el mismo cuerpo, con los brazos girados desde arriba del hombro (266,667) para que la manga no se despegue */
 function figuraMvp(trofeo){
- const c=cuerpo(true), gira=x=>{const i=x.indexOf('<g transform="translate(752,0) scale(-1,1)">');return [x.slice(0,i),x.slice(i)].map(y=>y.replace(/class="brazo( manga)?"/,'transform="rotate(-40)"')).join('')};
+ const c=cuerpo(true), gira=x=>{const i=x.indexOf('<g transform="translate(752,0) scale(-1,1)">');return [x.slice(0,i),x.slice(i)].map(y=>y.replace(/class="brazo( manga)?"/,'transform="rotate(-30,22,-57)"')).join('')};
  const s=PIELES[E.piel], mano=x=>`<ellipse cx="${x}" cy="932" rx="30" ry="34" fill="${s}" stroke="${oscuro(s,.48)}" stroke-width="9"/>`;
  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -90 772 1260" width="772" height="1260">${c.piernas}${c.cadera}${testaF('4')}${c.tronco}${gira(c.antebrazos)}${gira(c.mangas)}${peloF()}<g transform="translate(376,1000) scale(1.22) translate(-376,-952)">${trofeo}</g>${mano(314)}${mano(438)}</svg>`;
 }
