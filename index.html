@@ -4425,26 +4425,44 @@ Object.keys(FACE_DEF).forEach(function(n){if(!FM[n])FM[n]=FACE_DEF[n]});
   (window.MHIST=window.MHIST||[]).push([w,comp,h?'L':'V',r.sh+' - '+r.sa,h?r.a[0]:r.h[0]])};
  /* ---- competiciones automáticas sin el usuario: enfrentamiento y resultado ---- */
  function aiTeam(n){return (window.FIND&&FIND(n))||(window.EXTFICHA&&EXTFICHA(n))||[n,['#999','#222']]}
- function collectAI(w){if(w!==2)return;var T=window.TEMP,me=window.CTEAM&&CTEAM[0];if(!T||!me)return;
-  window.AIQ=window.AIQ||[];window.AIDONE=window.AIDONE||{};var y=T.y||0,c=T.cup&&T.cup.c&&T.cup.c.su,r=c&&c.r&&c.r[c.r.length-1];
-  if(r&&r.t&&r.t[0]&&r.t[0][2]&&me!=r.t[0][0]&&me!=r.t[0][1]){var k=y+':su';
-   if(!window.AIDONE[k]){window.AIDONE[k]=1;var z=r.t[0][2];window.AIQ.push({cup:'su',n:'Supertaça Cândido de Oliveira',r:r.n||'Final',w:2,h:aiTeam(r.t[0][0]),a:aiTeam(r.t[0][1]),sh:z[0],sa:z[1],pen:(z[2]||z[3])?[z[2],z[3]]:null})}}
-  var x=T.se;if(x&&x.r&&x.a&&x.b){var k2=y+':se';if(me!=x.a&&me!=x.b&&!window.AIDONE[k2]){window.AIDONE[k2]=1;window.AIQ.push({cup:'se',n:'Supercopa de Europa',r:'Final',w:2,h:aiTeam(x.a),a:aiTeam(x.b),sh:x.r[0],sa:x.r[1],pen:(x.r[2]||x.r[3])?[x.r[2],x.r[3]]:null})}}}
+ var EKO={24:['po',0],25:['po',1],26:['r16',0],27:['r16',1],29:['qf',0],30:['qf',1],33:['sf',0],34:['sf',1],37:['f',0]};
+ var ENOM={po:'Play-offs',r16:'Octavos',qf:'Cuartos',sf:'Semifinal',f:'Final'};
+ var ECO=[['cl','ucl','Champions League'],['eu','uel','Europa League'],['cf','uecl','Conference League']];
+ function collectAI(w){
+  var T=window.TEMP,me=window.CTEAM&&CTEAM[0];if(!T||!me)return;window.AIQ=window.AIQ||[];window.AIDONE=window.AIDONE||{};var y=T.y||0;
+  if(w===2){
+   var c=T.cup&&T.cup.c&&T.cup.c.su,r=c&&c.r&&c.r[c.r.length-1];
+   if(r&&r.t&&r.t[0]&&r.t[0][2]&&me!=r.t[0][0]&&me!=r.t[0][1]){var k=y+':su';
+    if(!window.AIDONE[k]){window.AIDONE[k]=1;var z=r.t[0][2];window.AIQ.push({cup:'su',n:'Supertaça Cândido de Oliveira',r:r.n||'Final',w:2,matches:[{h:aiTeam(r.t[0][0]),a:aiTeam(r.t[0][1]),sh:z[0],sa:z[1],pen:(z[2]||z[3])?[z[2],z[3]]:null}]})}}
+   var x=T.se;if(x&&x.r&&x.a&&x.b){var k2=y+':se';if(me!=x.a&&me!=x.b&&!window.AIDONE[k2]){window.AIDONE[k2]=1;window.AIQ.push({cup:'se',n:'Supercopa de Europa',r:'Final',w:2,matches:[{h:aiTeam(x.a),a:aiTeam(x.b),sh:x.r[0],sa:x.r[1],pen:(x.r[2]||x.r[3])?[x.r[2],x.r[3]]:null}]})}}
+  }
+  var st=EKO[w];if(!st)return;var ph=st[0],leg=st[1];
+  ECO.forEach(function(c){var S=T[c[1]];if(!S||S.y!=T.y||!S.ko||!S.ko[ph])return;var ties=S.ko[ph];if(!ties.length)return;
+   var ms=[],ok=true,has=false;ties.forEach(function(t){if(t.a==me||t.b==me)has=true;var r=t.l&&t.l[leg];if(!r){ok=false;return}
+    var h,a;if(ph==='f'){h=t.a;a=t.b}else if(leg===0){h=t.b;a=t.a}else{h=t.a;a=t.b}
+    ms.push({h:aiTeam(h),a:aiTeam(a),sh:r[0],sa:r[1],pen:(r[2]||r[3])?[r[2],r[3]]:null})});
+   if(has||!ok||!ms.length)return;var k=y+':'+c[0]+':'+w;if(window.AIDONE[k])return;window.AIDONE[k]=1;
+   window.AIQ.push({cup:c[0],n:c[2],r:ENOM[ph]+(ph==='f'?'':(leg?' (vuelta)':' (ida)')),w:w,matches:ms})});
+ }
  function aiShowNext(){if(!window.AIQ||!window.AIQ.length){aiFinish();return}if(!window.AISAVE_LR)window.AISAVE_LR=LR;
-  var p=window.AIQ.shift();window.AIWEEK={am:0,cup:p.cup,n:p.n,r:p.r,w:p.w,M:[[p.h,p.a]],aiOnly:1,aiItem:p};show('jorn')}
- function aiShowResult(){var D=window.AIWEEK;if(!D)return;var p=D.aiItem;LR={D:D,res:[{h:p.h,a:p.a,sh:p.sh,sa:p.sa,pen:p.pen}]};show('res')}
+  var p=window.AIQ.shift();window.AIWEEK={am:0,cup:p.cup,n:p.n,r:p.r,w:p.w,M:p.matches.map(function(m){return [m.h,m.a]}),aiOnly:1,aiItem:p};show('jorn')}
+ function aiShowResult(){var D=window.AIWEEK;if(!D)return;var p=D.aiItem;LR={D:D,res:p.matches.map(function(m){return {h:m.h,a:m.a,sh:m.sh,sa:m.sa,pen:m.pen}})};show('res')}
  function aiFinish(){window.AIWEEK=null;window.AIQ=[];if(window.AISAVE_LR){LR=window.AISAVE_LR;window.AISAVE_LR=null}
+  if(window.AISEASON){window.AISEASON=0;window.FINTEMP();return}
   show(window.CWEEK==4&&window.EUDRAW&&!window.EUSEEN?(window.EUSEEN=1,'eudraw'):'home');setTimeout(function(){window.SHOWMSGS&&SHOWMSGS()},250)}
- function aiAbort(){window.AIWEEK=null;window.AIQ=[];if(window.AISAVE_LR){LR=window.AISAVE_LR;window.AISAVE_LR=null}show('home')}
+ function aiAbort(){window.AIWEEK=null;window.AIQ=[];if(window.AISAVE_LR){LR=window.AISAVE_LR;window.AISAVE_LR=null}
+  if(window.AISEASON){window.AISEASON=0;window.FINTEMP();return}show('home')}
  function aiNext(){if(window.AIQ&&window.AIQ.length)aiShowNext();else aiFinish()}
  window.AISHOWRESULT=aiShowResult;window.AIABORT=aiAbort;
+ window.AIFINALS=function(){collectAI(37);if(window.AIQ&&window.AIQ.length){window.AISEASON=1;aiShowNext();return true}return false};
  /* ---- avanzar semana ---- */
  function ADV(){window.CLCONT=0;var pw=window.CWEEK||1,LD=window.LASTRES&&LASTRES.D;try{MHREG(pw,LD)}catch(e){}
   if(LD&&LD.cup&&MATCHES()){RECUPERA(3);UPDWEEK();try{window.AUTOSAVE()}catch(e){}if(window.SIM)return;show('home');setTimeout(function(){window.SHOWMSGS&&SHOWMSGS()},250);return}
   RECUPERA(window.JUG>1?4:7);window.JUG=0;window.COPAS&&COPAS.resolver(pw);window.CWEEK=Math.min(window.COPAS&&COPAS.vuelta()?38:37,pw+1);if(pw==36&&window.CSEASON){try{CSEASON()}catch(e){}}
   window.OTRA&&OTRA(pw);
-  while(window.CWEEK<37&&window.MATCHES&&!MATCHES()){var b=window.CWEEK++;RECUPERA(7);window.OTRA&&OTRA(b);window.COPAS&&COPAS.resolver(b);window.INJTICK&&INJTICK();window.TRTICK&&TRTICK();if(b==36&&window.CSEASON){try{CSEASON()}catch(e){}}}
-  UPDWEEK();window.INJTICK&&INJTICK();window.TRTICK&&TRTICK();var rk=eurk();if(window.CWEEK==4&&!window.EUDRAW&&rk>=0&&rk<4&&!(TEMP.euro&&TEMP.euro.pend))eudo(rk);try{window.REGPARTIDO&&REGPARTIDO();window.AUTOSAVE()}catch(e){}if(window.SIM)return;collectAI(pw);if(window.FINTEMP&&FINTEMP())return;if(window.AIQ&&window.AIQ.length){aiShowNext();return}show(window.CWEEK==4&&window.EUDRAW&&!window.EUSEEN?(window.EUSEEN=1,'eudraw'):'home');setTimeout(function(){window.SHOWMSGS&&SHOWMSGS()},250)}
+  if(!window.SIM)collectAI(pw);
+  while(window.CWEEK<37&&window.MATCHES&&!MATCHES()){var b=window.CWEEK++;RECUPERA(7);window.OTRA&&OTRA(b);window.COPAS&&COPAS.resolver(b);if(!window.SIM)collectAI(b);window.INJTICK&&INJTICK();window.TRTICK&&TRTICK();if(b==36&&window.CSEASON){try{CSEASON()}catch(e){}}}
+  UPDWEEK();window.INJTICK&&INJTICK();window.TRTICK&&TRTICK();var rk=eurk();if(window.CWEEK==4&&!window.EUDRAW&&rk>=0&&rk<4&&!(TEMP.euro&&TEMP.euro.pend))eudo(rk);try{window.REGPARTIDO&&REGPARTIDO();window.AUTOSAVE()}catch(e){}if(window.SIM)return;if(window.FINTEMP&&FINTEMP())return;if(window.AIQ&&window.AIQ.length){aiShowNext();return}show(window.CWEEK==4&&window.EUDRAW&&!window.EUSEEN?(window.EUSEEN=1,'eudraw'):'home');setTimeout(function(){window.SHOWMSGS&&SHOWMSGS()},250)}
  function UPDWEEK(){try{window.EUROAPPLY&&EUROAPPLY()}catch(e){console.error(e)}try{window.COPAS&&COPAS.sync()}catch(e){console.error(e)}window.PINTACAL&&PINTACAL();var d=document.getElementById('date');if(d)d.textContent='Año '+(window.TEMP?TEMP.y:1)+' ('+(window.SEASONLBL?SEASONLBL():'2026/27')+') - Semana '+window.CWEEK;
   try{var D=window.MATCHES&&MATCHES(),card=document.querySelector('#home .card');
    if(D&&card){var me=CTEAM[0],m=D.M.filter(function(p){return p[0][0]==me||p[1][0]==me})[0],home=m[0][0]==me,o=home?m[1]:m[0];window.NEXTOPP=o;
@@ -5485,7 +5503,7 @@ ensureScreen();wireHub();renderHubRole(window.CTEAM||null);
   else{window.MONEY+=d.prima;HOMEAPPLY(CTEAM);window.CHUD&&CHUD()}
   window.EUROGEN&&EUROGEN();window.MONEYSET&&MONEYSET();window.TRHUD&&TRHUD();window.UPDWEEK&&UPDWEEK();AUTOSAVE();window.EUROMSG&&EUROMSG();setTimeout(function(){window.SHOWMSGS&&SHOWMSGS()},400);
   O.style.display='none';show('home');if(club)fichajeShow(['entrenador'],fichajeDatos(club))}
- window.FINTEMP=function(){if(!window.CTEAM||(window.CWEEK||1)<37)return false;if(O.style.display!='none')return true;if(window.COPAS){if(COPAS.pendiente(window.CWEEK))return false;COPAS.resolver(99);COPAS.sync()}O.style.display='block';carga();return true};
+ window.FINTEMP=function(){if(!window.CTEAM||(window.CWEEK||1)<37)return false;if(O.style.display!='none')return true;if(window.COPAS){if(COPAS.pendiente(window.CWEEK))return false;COPAS.resolver(99);COPAS.sync()}if(!window.SIM&&window.AIFINALS&&window.AIFINALS())return true;O.style.display='block';carga();return true};
 })();
 </script>
 <script>
