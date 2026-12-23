@@ -1430,6 +1430,8 @@ function saque(t){_passCancel();tirando=false;jugada=null;parada=null;ultimo=t;c
 const dist=(a,b)=>Math.hypot((a.u-b.u)*1.75,a.v-b.v);
 const mira=(du,dv)=>((Math.round(Math.atan2(du*1400,dv*752)*4/Math.PI)*45)+360)%360;
 function accion(j,nombre,dur){j.acc={nombre,t:0,dur}}
+// el portero se estira hacia el lado al que va el balon (v): arriba o abajo en pantalla
+function estirada(j,v){accion(j,'estirada',1.1);const lado=v<j.v?-1:1;j.acc.lado=lado;j.acc.meta=j.v+lado*acota(Math.abs(v-j.v),.035,.075)}
 let ROJAS=[], ROJAS_TOTAL=[], roja=null, ET=0; const FUERA=new Set(); // expulsados, por equipo e indice en la plantilla
 const fuera=j=>FUERA.size>0&&FUERA.has(j.t+':'+XI[j.t][j.i].idx);
 let suelto=null;const acota=(x,a,b)=>Math.max(a,Math.min(b,x));
@@ -1514,13 +1516,13 @@ function chutar(j,gol,alto,tipo,z0){
   por.giro=d>0?270:90;
   const salirCorner=de=>{const lin=linea,dd=d;lz(de,{u:lin+dd*.04,v:Math.random()<.5?az(.08,.2):az(.8,.92)},.4*t,45,()=>corner(j.t))};
   if(suerte>=.34)ANIMO[j.t]=.7;
-  if(suerte<.34){_onTarget(j);accion(por,'estirada',1.1);lz(j,{u:linea+d*.015,v},.55*t,alto||45,()=>{marcador[j.t]++;cartel='GOL';ANIMO[j.t]=5;
+  if(suerte<.34){_onTarget(j);estirada(por,v);lz(j,{u:linea+d*.015,v},.55*t,alto||45,()=>{marcador[j.t]++;cartel='GOL';ANIMO[j.t]=5;
    celebrado={t:j.t,j,u:linea-d*.11,v:j.v<.5?.2:.8};setT(5,()=>{cartel='';saque(1-j.t)})});return}
   // el tiro se marcha fuera de la porteria: se ve salir el balon y luego el saque del portero
-  if(!gol&&puedeParar()&&Math.random()<.22){accion(por,'estirada',1.1);lz(j,{u:linea+d*.09,v:Math.random()<.5?az(.05,.22):az(.78,.95)},.55*t,55,()=>saquePorteria(1-j.t));return}
+  if(!gol&&puedeParar()&&Math.random()<.22){const vf=Math.random()<.5?az(.05,.22):az(.78,.95);estirada(por,vf);lz(j,{u:linea+d*.09,v:vf},.55*t,55,()=>saquePorteria(1-j.t));return}
   // al palo o al larguero: rebota hacia el area y se disputa
-  if(!gol&&dis>=70&&Math.random()<.08){const larguero=Math.random()<.35, z=zIni;zIni=0;accion(por,'estirada',1.1);
-   lanzar(j,{u:linea,v:larguero?.5+az(-.05,.05):.5+(Math.random()<.5?-.07:.07)},.45*t,25,vel=>{
+  if(!gol&&dis>=70&&Math.random()<.08){const larguero=Math.random()<.35, z=zIni;zIni=0;const vp=larguero?.5+az(-.05,.05):.5+(Math.random()<.5?-.07:.07);estirada(por,vp);
+   lanzar(j,{u:linea,v:vp},.45*t,25,vel=>{
     suelto={du:-d*Math.max(.25,Math.abs(vel.vu)*.55),dv:vel.vv*.55+az(-.12,.12),vz:larguero?Math.abs(vel.vz)*.55+az(40,120):az(60,160),t:0,para:null}},larguero?54:az(8,40),z);return}
   // defensa o portero la mandan a corner
   if(!gol&&puedeParar()&&Math.random()<Q_CORNER){_onTarget(j);_save(por);accion(por,'punos',.9);salirCorner(j);return}
@@ -1533,7 +1535,7 @@ function chutar(j,gol,alto,tipo,z0){
   else if(Math.random()<.75){_onTarget(j);_save(por);accion(por,'punos',.9);lz(j,por,.5*t,70,()=>{ultimo=por.t;
    if(puedeParar()&&Math.random()<.55){salirCorner(por);return}
    rechace(j.t,d)})}
-  else{_onTarget(j);_save(por);accion(por,'estirada',1.1);lz(j,{u:linea+d*.03,v:Math.random()<.5?az(.3,.4):az(.6,.7)},.6*t,50,()=>{pausa=.7;setT(.7,()=>{dueno=por;ultimo=por.t;por.freno=.8})})}
+  else{_onTarget(j);_save(por);const vd=Math.random()<.5?az(.3,.4):az(.6,.7);estirada(por,vd);lz(j,{u:linea+d*.03,v:vd},.6*t,50,()=>{pausa=.7;setT(.7,()=>{dueno=por;ultimo=por.t;por.freno=.8})})}
  });
 }
 // ---------- saques de banda y corners: el reloj se para mientras cada uno va a su sitio ----------
@@ -1541,9 +1543,11 @@ let parada=null, ultimo=0, enfriado=0;
 // sin repetirse en bucle (espera tras cada uno) ni estorbar a la jugada de un gol programado
 const puedeParar=()=>reloj>=enfriado&&!jugada&&!tirando&&!(EXT&&GOLES&&GOLES[0]&&minuto>=GOLES[0].m-5);
 function parar(dur,mov,fin,txt){_passCancel();dueno=null;vuelo=null;suelto=null;J.forEach(j=>{j.acc=null;j.corre=false});
- parada={t:0,dur,txt,mov:mov.map(([j,u,v])=>({j,u0:j.u,v0:j.v,u,v})),fin:()=>{parada=null;enfriado=reloj+8;fin()}}}
-function mover_parada(dt){const p=parada;p.t+=dt;const k=Math.min(1,p.t/(p.dur*.8));
- for(const m of p.mov){const j=m.j;j.u=m.u0+(m.u-m.u0)*k;j.v=m.v0+(m.v-m.v0)*k;j.corre=k<1&&Math.hypot(m.u-m.u0,m.v-m.v0)>.02;
+ parada={t:0,dur,txt,mov:mov.map(([j,u,v,cu,cv])=>({j,u0:j.u,v0:j.v,u,v,cu,cv})),fin:()=>{parada=null;enfriado=reloj+8;fin()}}}
+const CARRERA=.55; // segundos de carrera del sacador antes de golpear
+function mover_parada(dt){const p=parada;p.t+=dt;
+ for(const m of p.mov){const j=m.j, corre=m.cu!==undefined, k=Math.min(1,p.t/(corre?(p.dur-CARRERA)*.8:p.dur*.8)), q=corre?(p.t-(p.dur-CARRERA))/CARRERA:0;
+  if(q>0){const r=Math.min(1,q);j.u=m.u+(m.cu-m.u)*r;j.v=m.v+(m.cv-m.v)*r;j.corre=true;j.giro=mira(m.cu-m.u,m.cv-m.v);j.fase=(j.fase+dt*2.2)%1;continue}j.u=m.u0+(m.u-m.u0)*k;j.v=m.v0+(m.v-m.v0)*k;j.corre=k<1&&Math.hypot(m.u-m.u0,m.v-m.v0)>.02;
   if(j.corre){j.giro=mira(m.u-m.u0,m.v-m.v0);j.fase=(j.fase+dt*1.8)%1}else j.giro=mira(balon_.u-j.u,balon_.v-j.v)}
  if(p.t>=p.dur)p.fin()}
 const libres=t=>J.filter(o=>o.t===t&&o.i>0&&!fuera(o));
@@ -1564,14 +1568,38 @@ function saquePorteria(t){_passCancel();
   balon_={u:por.u,v:por.v,z:0};dueno=por;ultimo=t;por.giro=t?270:90;por.freno=.7;
  },'SAQUE DE PORTERÍA');
 }
+// colocacion del corner: [metros desde la linea de fondo, ancho contado desde el lado del corner (0-1)]
+const CK_ZONA=[[5.5,.40],[3,.45],[5.5,.51],[3,.55],[5.5,.59]], CK_MARCA=[[10,.47],[11,.55],[9.5,.63]], CK_FUERA=[[17,.42],[18,.66]],
+ CK_ATAQUE=[[12,.55],[13,.45],[14,.63],[11,.68],[15,.50],[16,.58],[18,.74]], CK_ATRAS=[[48,.35],[50,.65]],
+ // tipos de centro: peso, donde cae, ventaja del rematador
+ CK_CENTRO=[{p:.38,m:9,f:.50,v:0},{p:.25,m:5.5,f:.38,v:0},{p:.22,m:6,f:.63,v:0},{p:.08,m:9,f:.22,v:-.3,suelto:1},{p:.07,m:8,f:.80,v:-.3,suelto:1}];
 function corner(t){_passCancel();
  const d=t?-1:1, u=d>0?1:0, v=balon_.v<.5?0:1;balon_={u,v,z:0};
+ const sitio=([m,f])=>[u-d*m/105,v?1-f:f];
  const saca=lanzador(t,'ck');
- const ata=libres(t).filter(o=>o!==saca).sort((a,b)=>(b.bu-a.bu)*d).slice(0,5);
+ const ata=libres(t).filter(o=>o!==saca).sort((a,b)=>(b.bu-a.bu)*d);
  // a la desesperada desde el 88 tambien sube el portero
- if(minuto>=88&&marcador[t]<marcador[1-t]&&!(t===MIO&&TOCADO))ata.unshift(J[t*11]),ata.length=5;
- const den=libres(1-t).sort((a,b)=>(b.bu-a.bu)*d).slice(0,5);
- centro(t,saca,ata,den,[saca,u-d*.008,v?.99:.01],'CÓRNER');
+ if(minuto>=88&&marcador[t]<marcador[1-t]&&!(t===MIO&&TOCADO))ata.unshift(J[t*11]);
+ const suben=ata.slice(0,7), quedan=ata.slice(7), den=libres(1-t).sort((a,b)=>(b.bu-a.bu)*d),
+  puestos=[...CK_ZONA,...CK_MARCA,...CK_FUERA], por=J[(1-t)*11];
+ parar(2.4,[[saca,u-d*.035,v?1.045:-.045,u-d*.008,v?.99:.01],[por,...sitio([1,.49])],
+  ...suben.map((j,n)=>[j,...sitio(CK_ATAQUE[n%7])]),...quedan.map((j,n)=>[j,...sitio(CK_ATRAS[n%2])]),
+  ...den.map((j,n)=>[j,...sitio(puestos[n%puestos.length])])],()=>{
+  let r=Math.random(), c=CK_CENTRO.find(x=>(r-=x.p)<0)||CK_CENTRO[0];
+  const n=Math.random()*Math.min(5,suben.length)|0, a=suben[n]||saca, [mu,mv]=sitio([c.m+az(-1,1),c.f+az(-.03,.03)]), meta={u:mu,v:mv};
+  // desmarques: cada uno ataca una zona distinta mientras el balon vuela
+  const zonas=[[5,.39],[9,.50],[6,.63],[11,.43],[8,.56]].sort(()=>Math.random()-.5);
+  const va=(j,p,ritmo)=>j.des={u:p[0],v:p[1],t:reloj+1.1,ritmo};
+  suben.forEach((j,i)=>va(j,sitio(i<5?zonas[i]:CK_ATAQUE[i]),1.5));
+  den.forEach((j,i)=>{const p=puestos[i%puestos.length];va(j,sitio(i>=5&&i<8?[p[0]-3,p[1]+az(-.06,.06)]:p),1.2)});
+  if(!c.suelto)va(a,[mu,mv],1.7);
+  // sube el balon al rematador, o se queda corto / se pasa y lo disputa quien este cerca
+  const bien=Math.random()<atr(saca,'pas')/160;
+  saca.giro=mira(meta.u-saca.u,meta.v-saca.v);ultimo=t;
+  accion(saca,'chutar',.55);
+  lanzar(saca,meta,.9,c.suelto?95:130,()=>dueloAereo(t,meta,c.suelto?null:a,c.v+(bien?.12:-.18)),34);
+  if(!c.suelto)vuelo.para=a;
+ },'CÓRNER');
 }
 const SITIO=[[.07,.43],[.11,.55],[.06,.6],[.14,.47],[.17,.36]];
 function centro(t,saca,ata,den,desde,txt){const d=t?-1:1,u=d>0?1:0;
@@ -1623,16 +1651,21 @@ function falta(j){const t=j.t,d=t?-1:1,lejos=d>0?1-j.u:j.u,u=acota(j.u,.04,.96),
  if(lejos<.28)faltaCercana(t,lanzador(t,'fk'));else if(lejos<=.72)faltaLejana(t);
  else{const s=libres(t).sort((a,b)=>dist(a,balon_)-dist(b,balon_))[0];parar(1.2,[[s,u,v]],()=>{dueno=s;ultimo=t;s.freno=.3},'FALTA')}
  return true}
+// falta directa: 5 atacantes en el area, 1 en la frontal y 3 de cobertura; los defensas no puestos en la barrera los marcan
+const FK_ATAQUE=[[9,.40],[10,.51],[8,.58],[11,.66],[7,.71],[19,.77],[45,.30],[50,.50],[45,.70]],
+ FK_DEFENSA=[[8,.42],[8.5,.52],[6.5,.58],[9.5,.66],[5.5,.70],[17,.73],[13,.46]];
 // barrera a 9 metros, entre el balon y la porteria; g es el gol de falta directa si lo hay
 function faltaCercana(t,s,g){const d=t?-1:1,u=balon_.u,v=balon_.v,linea=d>0?1:0,
   x=(linea-u)*105,y=(.5-v)*68,l=Math.hypot(x,y)||1,ex=x/l,ey=y/l,
   sitio=(a,b)=>[u+(ex*a-ey*b)/105,v+(ey*a+ex*b)/68];
  const riv=libres(1-t).sort((a,b)=>dist(a,balon_)-dist(b,balon_)),muro=riv.slice(0,Math.abs(v-.5)<.2?4:3),
-  ata=libres(t).filter(o=>o!==s).sort((a,b)=>(b.bu-a.bu)*d).slice(0,3);
- parar(2.6,[[s,...sitio(-2,0)],...muro.map((j,n)=>[j,...sitio(9.15,(n-(muro.length-1)/2)*1.7)]),
-  ...ata.map((j,n)=>[j,linea-d*.13,[.3,.66,.76][n]]),...riv.filter(j=>!muro.includes(j)).slice(0,3).map((j,n)=>[j,linea-d*.11,[.32,.64,.73][n]]),
+  ata=libres(t).filter(o=>o!==s).sort((a,b)=>(b.bu-a.bu)*d), resto=riv.filter(j=>!muro.includes(j)).sort((a,b)=>(b.bu-a.bu)*d),
+  // [metros desde la linea de fondo, ancho contado desde el lado del balon (0-1)]
+  area=([m,f])=>[linea-d*m/105,v<.5?f:1-f];
+ parar(2.6,[[s,...sitio(-5,-2),...sitio(-.9,-.1)],...muro.map((j,n)=>[j,...sitio(9.15,(n-(muro.length-1)/2)*1.7)]),
+  ...ata.map((j,n)=>[j,...area(FK_ATAQUE[n%FK_ATAQUE.length])]),...resto.map((j,n)=>[j,...area(FK_DEFENSA[n%FK_DEFENSA.length])]),
   [J[(1-t)*11],linea-d*.022,v<.5?.53:.47]],()=>{
-  s.giro=d>0?90:270;
+  s.giro=d>0?90:270;muro.forEach((m,n)=>m.brinco=reloj+.05+n%2*.03);
   if(g){chutar(s,true,120);return}
   if(Math.random()<.4){const m=muro[Math.random()*muro.length|0];accion(s,'chutar',.55);ultimo=t;
    lanzar(s,m,.3,45,()=>{ultimo=m.t;suelto={du:-d*az(.1,.4),dv:az(-.4,.4),t:0,para:null}})}
@@ -1643,7 +1676,7 @@ function faltaLejana(t){const d=t?-1:1,linea=d>0?1:0,saca=lanzador(t,'fk'),
   x=libres(t).filter(o=>o!==saca),cen=x.filter(o=>XI&&XI[t][o.i].fila===1).slice(0,2),
   ata=[...cen,...x.filter(o=>!cen.includes(o)).sort((a,b)=>(b.bu-a.bu)*d)].slice(0,5),
   den=libres(1-t).sort((a,b)=>(b.bu-a.bu)*d).slice(0,5);
- centro(t,saca,ata,den,[saca,balon_.u-d*.012,balon_.v],'FALTA')}
+ centro(t,saca,ata,den,[saca,balon_.u-d*.05,balon_.v+.04,balon_.u-d*.012,balon_.v],'FALTA')}
 function penalti(g){const t=g.s,d=t?-1:1,linea=d>0?1:0,
   s=libres(t).find(j=>XI[t][j.i].idx===g.p)||lanzador(t,'pen');
  tirando=true;gol=g;suelto=null;vuelo=null;balon_={u:d>0?.89:.11,v:.5,z:0};
@@ -1708,9 +1741,9 @@ function lanzamiento(){
   setT(.2,()=>{por.giro=270;ANIMO[t]=.7;
    const r=resolverPenalti(s,por), fin=()=>{TS.hist[t].push(r.gol);if(r.gol)saltan(J.filter(j=>j.t===t&&!fuera(j)),true);TS.txt=r.gol?'¡GOL!':'¡FALLADO!';if(r.gol)ANIMO[t]=3;setT(1.5,()=>{saltan(J,false);TS.txt='';TS.t=1-t;lanzamiento()})};
    const lado=Math.random()<.5?-1:1, alto=r.escuadra?30:12, z1=r.escuadra?55:0;
-   if(r.gol){accion(por,'estirada',1.1);lanzar(s,{u:1.015,v:.5+lado*(r.escuadra?.085:.055)},.5,alto,fin)}
+   if(r.gol){estirada(por,.5+lado*.08);lanzar(s,{u:1.015,v:.5+lado*(r.escuadra?.085:.055)},.5,alto,fin)}
    else if(r.parada){accion(por,'blocar',.9);lanzar(s,por,.5,alto,fin)}
-   else{accion(por,'estirada',1.1);lanzar(s,{u:1.03,v:.5+lado*.14},.55,alto,fin)}
+   else{estirada(por,.5+lado*.14);lanzar(s,{u:1.03,v:.5+lado*.14},.55,alto,fin)}
    vuelo.z1=r.parada&&!r.gol?0:z1})},'')}
 // solo se celebran los goles de los companeros; en un fallo nadie se mueve
 function saltan(l,si){for(const j of l){j.salta=si;if(si){j.giro=0;j.corre=false}}}
@@ -1724,7 +1757,7 @@ function irse(dt){salen.t+=dt;
 function paso_(dt){
  reloj+=dt;
  for(const a of avisos)a.s-=dt;const ya=avisos.filter(a=>a.s<=0);avisos=avisos.filter(a=>a.s>0);ya.forEach(a=>a.f());
- for(const j of J)if(j.acc){j.acc.t+=dt;if(j.acc.t>j.acc.dur)j.acc=null}
+ for(const j of J)if(j.acc){j.acc.t+=dt;if(j.acc.meta!==undefined&&j.acc.t<.55)j.v+=(j.acc.meta-j.v)*Math.min(1,dt*6);if(j.acc.t>j.acc.dur)j.acc=null}
  for(const t of [0,1])ANIMO[t]-=dt;
  if(TS){if(parada)mover_parada(dt);else if(vuelo)volar(dt);return}
  if(cartel){mover_celebracion(dt);return}
@@ -1759,6 +1792,7 @@ function paso_(dt){
   const d=j.t?-1:1; let mu,mv,ritmo=0;
   const cita=jugada&&(j===jugada.o?jugada.spot:j===jugada.a?jugada.apoyo:null);
   if(cita){mu=cita.u;mv=cita.v;ritmo=2.3
+  }else if(j.des&&reloj<j.des.t){mu=j.des.u;mv=j.des.v;ritmo=j.des.ritmo
   }else if(j===dueno){
    if(j.i===0){mu=j.u;mv=j.v}else{mu=j.u+d*.2;mv=j.burst>0?j.lado:j.v+Math.sin(reloj*1.3+j.i)*.12;ritmo=situacion(j.t).e?.85:.6}
   }else if((vuelo&&vuelo.para===j)||(suelto&&suelto.para===j)){mu=vuelo?vuelo.u1:balon_.u;mv=vuelo?vuelo.v1:balon_.v;ritmo=1
@@ -1832,10 +1866,11 @@ function jugador(x,j){
  x.fillStyle='#0003';x.beginPath();x.ellipse(px,py,15,5,0,0,7);x.fill();
  if(j===dueno){x.strokeStyle='#ffe34d';x.lineWidth=3;x.beginPath();x.ellipse(px,py,21,8,0,0,7);x.stroke()}
  if(j.acc&&v[j.acc.nombre]){const l=v[j.acc.nombre], im=l[Math.min(l.length-1,Math.floor(j.acc.t/j.acc.dur*l.length))], ka=ALTO/(1114*EA);
-  x.save();x.translate(px,py);if(j.giro>180)x.scale(-1,1);x.drawImage(im,-(376-VA[0])*EA*ka,-(1146-VA[1])*EA*ka,im.width*ka,im.height*ka);x.restore();return}
+  x.save();x.translate(px,py);if(j.acc.lado?j.acc.lado<0:j.giro>180)x.scale(-1,1);x.drawImage(im,-(376-VA[0])*EA*ka,-(1146-VA[1])*EA*ka,im.width*ka,im.height*ka);x.restore();return}
  const ka=ALTO/(1114*EA);
+ const b=(reloj-j.brinco)/.5, sy=py-(b>0&&b<1?Math.sin(b*Math.PI)*24:0); // salto de la barrera
  if(j.salta&&v.celebrar){const l=v.celebrar, im=l[Math.floor((reloj*2.2+j.i*.13)%1*l.length)];x.drawImage(im,px-(376-VA[0])*EA*ka,py-(1146-VA[1])*EA*ka,im.width*ka,im.height*ka)}
- else{const d=v.s[j.giro], im=j.corre?d.corre[Math.floor(j.fase*N)%N]:d.quieto;x.drawImage(im,px-(CX-VB[0])*ESC*k,py-(PIE-VB[1])*ESC*k,im.width*k,im.height*k)}
+ else{const d=v.s[j.giro], im=j.corre?d.corre[Math.floor(j.fase*N)%N]:d.quieto;x.drawImage(im,px-(CX-VB[0])*ESC*k,sy-(PIE-VB[1])*ESC*k,im.width*k,im.height*k)}
  if(fuera(j)){x.fillStyle='#e02020';x.strokeStyle='#fff';x.lineWidth=2;x.fillRect(px+10,py-ALTO-26,14,20);x.strokeRect(px+10,py-ALTO-26,14,20)}
  if(verEnergia){const e=energiaDe(j).energia;x.fillStyle='#000a';x.fillRect(px-18,py-ALTO-12,36,7);x.fillStyle=e>65?'#4ade80':e>40?'#facc15':'#f87171';x.fillRect(px-17,py-ALTO-11,34*e/100,5)}
 }
