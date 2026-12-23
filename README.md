@@ -30,6 +30,17 @@ El modo partido se puede previsualizar por situaciones desde **PRACTICAR** en el
 
 Incluye salida de balón, contraataque, balón a espacio, mano a mano con tiro normal o vaselina, falta directa y cuatro finales de córner: despeje, gol, tiro fuera y parada del portero. Cada escena usa el mismo motor del partido, se pausa al terminar y se puede repetir. No modifica tu partida.
 
+## Calendario y simulación
+
+En **Calendario**, el botón `SIMULAR TEMPORADA` abre el panel de simulación. El botón de atrás es la flecha situada justo a su izquierda.
+
+- **Simular semana:** avanza una semana.
+- **Simular mes:** avanza cuatro semanas.
+- **Simular temporada:** simula hasta el final de la temporada.
+- **Simular día concreto:** abre la lista de días/partidos para elegir hasta cuál simular.
+
+La simulación se puede detener en cualquier momento y, al continuar, vuelve al calendario. El botón `SIMULAR` del hub abre el mismo panel.
+
 ## Estructura
 
 - `index.html`: juego completo.
