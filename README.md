@@ -32,14 +32,15 @@ Incluye salida de balón, contraataque, balón a espacio, mano a mano con tiro n
 
 ## Calendario y simulación
 
-En **Calendario**, el botón `SIMULAR TEMPORADA` abre el panel de simulación. El botón de atrás es la flecha situada justo a su izquierda.
+En **Calendario**, el botón `SIMULAR` (mismo estilo y flechas del antiguo botón del HUD) abre la selección de día. La flecha de atrás queda justo a su izquierda y el botón `SIMULAR` del HUD se ha eliminado.
 
-- **Simular semana:** avanza una semana.
-- **Simular mes:** avanza cuatro semanas.
-- **Simular temporada:** simula hasta el final de la temporada.
-- **Simular día concreto:** abre la lista de días/partidos para elegir hasta cuál simular.
+La pantalla de simulación reutiliza la cabecera normal del club y la misma tabla `S / COMPETICIÓN / EQUIPO` del calendario, con el título negro `Elige el día a simular`.
 
-La simulación se puede detener en cualquier momento y, al continuar, vuelve al calendario. El botón `SIMULAR` del hub abre el mismo panel.
+- **Tocar una fila:** simula todos los partidos hasta ese día/semana.
+- **Simular hasta el final de la temporada:** fila dorada al final del calendario para simular la temporada completa.
+- **Botón `i`:** abre la ayuda con la instrucción de uso.
+
+La simulación se puede detener en cualquier momento y, al continuar, vuelve al calendario.
 
 ## Estructura
 

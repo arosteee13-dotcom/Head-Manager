@@ -2979,9 +2979,10 @@ function teamStats(st,ln){var r=[],i=0;ln.forEach(function(n){var t=0;st.slice(i
  function chips(d){[].slice.call(document.querySelectorAll('#home .chip')).slice(2).forEach(function(c){d.appendChild(c.cloneNode(true))})}
  function title(d,t){var e=document.createElement('div');e.className='abs';e.style.cssText='left:0;top:111px;width:2000px;height:64px;line-height:64px;text-align:center;font-size:37px;font-weight:700;pointer-events:none';e.textContent=t;d.appendChild(e)}
  function back(d,to){d.children[4].setAttribute('onclick',"show('"+to+"')")}
- function table(d,top,tx,h2,rows,bottom){
+ function table(d,top,tx,h2,rows,bottom,opts){
   var w=document.createElement('div');w.className='abs tbw';w.style.cssText='left:300px;top:'+top+'px;width:1400px;height:'+(924-top)+'px;overflow-y:auto;scrollbar-width:none';
-  var o='<div style="position:relative;height:44px;background:#4a4a88;clip-path:polygon(38px 0,100% 0,100% 100%,0 100%);font-size:29px;font-weight:700;line-height:44px"><span style="position:absolute;left:70px">S</span><span style="position:absolute;left:127px">COMPETICIÓN</span><span style="position:absolute;left:'+(960)+'px">EQUIPO</span></div>';
+  var info=(opts&&opts.info)?'<div class="go" id="simInfo" style="position:absolute;right:11px;top:3px;width:38px;height:38px;border-radius:50%;background:#fff;color:#1a1a5e;font-size:27px;font-weight:800;line-height:38px;text-align:center;box-shadow:0 2px 0 rgba(0,0,0,.25)">i</div>':'';
+  var o='<div style="position:relative;height:44px;background:#4a4a88;clip-path:polygon(38px 0,100% 0,100% 100%,0 100%);font-size:29px;font-weight:700;line-height:44px"><span style="position:absolute;left:70px">S</span><span style="position:absolute;left:127px">COMPETICIÓN</span><span style="position:absolute;left:'+(960)+'px">EQUIPO</span>'+info+'</div>';
   rows.forEach(function(r){var y=r[0],c=r[1],ha=r[2],sc=r[3],t=r[4];
    o+='<div style="position:relative;height:50.6px;margin-top:0;background:#c9c9d5;border-bottom:4px solid #8f8fb0;clip-path:polygon(38px 0,100% 0,100% 100%,0 100%);color:#1c1c40;font-size:29px;font-weight:700;line-height:46px">'
    +'<span style="position:absolute;left:39px;width:78px;text-align:center">'+y+'</span><span style="position:absolute;left:119px;top:-1px;width:50px;height:50px">'+ICO[c[0]]+'</span><span style="position:absolute;left:190px">'+c[1]+'</span>'
@@ -2989,6 +2990,7 @@ function teamStats(st,ln){var r=[],i=0;ln.forEach(function(n){var t=0;st.slice(i
    +(sc?'<span style="position:absolute;left:820px;font-weight:400;letter-spacing:1px">'+sc+'</span>':'')
    +(t?'<span style="position:absolute;left:'+(960-2)+'px;top:3px;width:40px;height:40px">'+(window.CR?CR([t,T[t]||['#999','#222']],40):crest.apply(0,T[t]||['#999']))+'</span><span style="position:absolute;left:'+(960+64)+'px">'+t+'</span>':top==204&&!r[5]&&c[0]!='am'?'<span style="position:absolute;left:'+(960+64)+'px;font-weight:400;color:#6a6a8a">Por sortear</span>':'')+'</div>'});
   w.innerHTML=o;d.appendChild(w)}
+ window.CALTABLE=table;
  var A=['am','Amistoso'],L=['li','Liga Portugal'];
  /* tarjeta de inicio: las 5 proximas filas del calendario (semana, competicion, L/V, equipo) */
  window.PINTACAL=function(){var el=document.querySelector('#home [onclick="show(\'cal\')"] .t'),all=window.CALROWS;if(!el||!all)return;
@@ -3004,47 +3006,18 @@ function teamStats(st,ln){var r=[],i=0;ln.forEach(function(n){var t=0;st.slice(i
  var c=hdr();c.id='cal';title(c,'Año 28 - Semana 13');chips(c);back(c,'home');
  if(c.children[4])c.children[4].style.display='none';
  var calBack=document.createElement('div');calBack.className='abs go';calBack.id='calBack';
- calBack.style.cssText='left:1511px;top:22px;width:67px;height:67px;border-radius:6px;display:flex;align-items:center;justify-content:center;background:linear-gradient(90deg,#14307a,#0a1a4a);box-shadow:0 3px 0 rgba(0,0,0,.25)';
+ calBack.style.cssText='left:1571px;top:22px;width:67px;height:67px;border-radius:6px;display:flex;align-items:center;justify-content:center;background:linear-gradient(90deg,#14307a,#0a1a4a);box-shadow:0 3px 0 rgba(0,0,0,.25)';
  calBack.innerHTML='<i style="border-right:20px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:-6px"></i>';
  calBack.onclick=function(){show('home')};c.appendChild(calBack);
  var calSimBtn=document.createElement('div');calSimBtn.className='abs go';calSimBtn.id='calSimBtn';
- calSimBtn.style.cssText='left:1597px;top:22px;width:292px;height:67px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:25px;font-weight:800;white-space:nowrap;background:linear-gradient(90deg,#14307a,#0a1a4a);box-shadow:0 3px 0 rgba(0,0,0,.25)';
- calSimBtn.textContent='SIMULAR TEMPORADA';
+ calSimBtn.style.cssText='left:1657px;top:22px;width:232px;height:67px;border-radius:6px;display:flex;align-items:center;justify-content:center;gap:22px;font-size:32px;font-weight:700;white-space:nowrap;background:linear-gradient(90deg,#14307a,#0a1a4a);box-shadow:0 3px 0 rgba(0,0,0,.25)';
+ calSimBtn.innerHTML='SIMULAR <span class="ff" style="display:flex"><i style="border-left:20px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent"></i><i style="border-left:20px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent"></i></span>';
  calSimBtn.onclick=function(){window.CALSIMOPEN&&window.CALSIMOPEN()};c.appendChild(calSimBtn);
  var tb=document.createElement('div');tb.className='abs go';tb.setAttribute('onclick',"show('hist')");tb.style.cssText='left:137px;top:111px;width:132px;height:44px;background:#0a7a26;border-radius:0 0 6px 6px;text-align:center;line-height:44px;font-size:19px;font-weight:700';tb.textContent='HISTORIAL';c.appendChild(tb);
  var E=['eu','Europa League - Fase de Liga'],C=['co','Copa Nacional - Tercera Ronda'],C2=['co','Copa Nacional - Octavos de Final'];
  table(c,204,1043,1082,[[13,L,'L','','Sporting Braga'],[14,E,'','',''],[14,L,'V','','Santa Clara'],[15,L,'V','','Varzim'],[16,C,'','',''],[16,L,'L','','Feirense'],[17,L,'V','','FC Porto'],[18,L,'L','','Marítimo'],[19,L,'V','','Alverca'],[20,L,'L','','Rio Ave'],[21,L,'V','','Torreense'],[22,C2,'','',''],[22,L,'L','','Benfica']]);
- /* modal de simulación del calendario */
- var sm=document.createElement('div');sm.id='calSim';sm.className='abs';sm.style.cssText='left:0;top:0;width:2000px;height:924px;background:rgba(2,5,20,.62);z-index:80;display:none';
- var SI={
-  week:'<svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#20308f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="24" height="20" rx="3"/><path d="M4 13h24M10 5v5M22 5v5"/><path d="M13 18l7 4-7 4z" fill="#20308f" stroke="none"/></svg>',
-  month:'<svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#20308f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="24" height="20" rx="3"/><path d="M4 13h24M10 5v5M22 5v5"/><circle cx="23.5" cy="23" r="6.2" fill="#fff"/><path d="M23.5 19.5V23l2.8 1.7"/></svg>',
-  season:'<svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#20308f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4h10v7c0 4-2 7-5 8-3-1-5-4-5-8z"/><path d="M11 7H6c0 4 2 6 5 6M21 7h5c0 4-2 6-5 6M16 19v6M11 28h10M13 25h6"/></svg>',
-  day:'<svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#20308f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="24" height="20" rx="3"/><path d="M4 13h24M10 5v5M22 5v5"/><circle cx="16" cy="21" r="3" fill="#20308f" stroke="none"/></svg>'
- };
- function simOpt(k,top,ico,txt){return '<div class="abs go" data-sim="'+k+'" style="left:60px;top:'+top+'px;width:560px;height:64px;border-radius:12px;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.13);display:flex;align-items:center;justify-content:center;gap:16px;color:#20308f;font-size:27px;font-weight:800;letter-spacing:.2px;cursor:pointer">'+ico+'<span>'+txt+'</span></div>'}
- sm.innerHTML='<div class="abs" style="left:670px;top:158px;width:660px;height:600px;border-radius:20px;background:linear-gradient(135deg,#fff,#dad9e8);box-shadow:0 20px 80px rgba(0,0,0,.5);color:#111">'
-  +'<div class="go" id="simX" style="position:absolute;right:18px;top:14px;width:46px;height:46px;display:flex;align-items:center;justify-content:center"><svg width="28" height="28" viewBox="0 0 28 28" stroke="#2a3aa0" stroke-width="5" stroke-linecap="round"><path d="M5 5l18 18M23 5L5 23"/></svg></div>'
-  +'<div style="position:absolute;left:0;top:40px;width:100%;text-align:center;font-size:38px;font-weight:800;color:#1a1a5e;letter-spacing:1px">SIMULAR</div>'
-  +'<div style="position:absolute;left:55px;width:550px;top:96px;text-align:center;font-size:22px;line-height:30px;color:#333">Elige hasta dónde quieres avanzar. Los partidos, goles y competiciones se calcularán automáticamente.</div>'
-  +simOpt('week',176,SI.week,'SIMULAR SEMANA')+simOpt('month',252,SI.month,'SIMULAR MES')+simOpt('season',328,SI.season,'SIMULAR TEMPORADA')+simOpt('day',404,SI.day,'SIMULAR DÍA CONCRETO')
-  +'<div style="position:absolute;left:0;top:514px;width:100%;text-align:center;font-size:19px;color:#555">Puedes detener la simulación en cualquier momento.</div></div>';
- c.appendChild(sm);
- function closeSim(){sm.style.display='none'}
- function openSim(){sm.style.display='block'}
- window.CALSIMOPEN=openSim;
- function simPick(kind){
-  closeSim();var cw=window.CWEEK||1;
-  if(kind==='day'){window.SIMPICKBACK='cal';window.SIMRETURN='cal';show('simsel');return}
-  var target=cw,season=false,title='Semana '+cw;
-  if(kind==='month'){target=Math.min(38,cw+3);title='Mes · semana '+target}
-  if(kind==='season'){target=38;season=true;title='Temporada'}
-  window.SIMRETURN='cal';
-  if(window.SIMSTART)window.SIMSTART(target,season,title);else show('simsel');
- }
- sm.querySelector('#simX').onclick=closeSim;
- sm.onclick=function(e){if(e.target===sm)closeSim()};
- [].forEach.call(sm.querySelectorAll('[data-sim]'),function(b){b.onclick=function(){simPick(b.dataset.sim)}});
+ /* el botón SIMULAR abre directamente la selección de día, con el diseño del calendario */
+ window.CALSIMOPEN=function(){window.SIMPICKBACK='cal';window.SIMRETURN='cal';show('simsel')};
  window.CALNEW=function(rows){window.CALBASE=rows;if(window.LGN)L[1]=LGN();PVD[1].concat(window.COPAS?COPAS.equipos():[]).forEach(function(x){T[x[0]]=x[1]});
   [c,h].forEach(function(d){d.querySelectorAll('.tbw').forEach(function(w){w.remove()})});
   [].slice.call(c.children).forEach(function(e){if(/^Año/.test(e.textContent)&&e.children.length==0)e.textContent='Año '+(window.TEMP?TEMP.y:1)+' - Semana '+(window.CWEEK||1)});
@@ -4524,22 +4497,25 @@ Object.keys(FACE_DEF).forEach(function(n){if(!FM[n])FM[n]=FACE_DEF[n]});
   function at(w){var k=window.CWEEK;window.CWEEK=w;var D=window.MATCHES();window.CWEEK=k;return D}
   function info(w,D){D=D||at(w);if(!D)return null;var me=CTEAM[0],m=D.M.filter(function(p){return p[0][0]==me||p[1][0]==me})[0],home=m[0][0]==me;
    return {w:w,o:home?m[1]:m[0],ha:home?'L':'V',lg:D.cup?CUPLOGO(D.cup):LOGO,c:D.cup?D.n+' · '+D.r:D.am?'Amistoso · Partido '+w:LGN()+' · J'+D.j}}
-  function top(btn){var c=CTEAM[1][0],tx=lum(c)>150?'#111':'#fff';
-   return '<div class="abs" style="left:0;top:0;width:2000px;height:111px;background:'+c+'"></div><div class="abs" style="left:190px;top:6px;width:100px;height:100px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center">'+CR(CTEAM,86)+'</div><div class="abs" style="left:328px;top:28px;font-size:48px;font-weight:700;line-height:56px;color:'+tx+'">'+CTEAM[0]+'</div>'+btn}
-  function strip(t){return '<div class="abs" style="left:0;top:111px;width:2000px;height:63px;background:#070a16;text-align:center;font-size:34px;font-weight:700;line-height:63px;white-space:nowrap">'+t+'</div>'}
+  function top(btn){var d=document.createElement('div'),G=document.getElementById('gestion');for(var i=0;i<4;i++)d.appendChild(G.children[i].cloneNode(true));d.insertAdjacentHTML('beforeend',btn||'');return d.innerHTML}
+  function strip(t){return '<div class="abs" style="left:0;top:111px;width:2000px;height:64px;background:#0b0d22;text-align:center;font-size:37px;font-weight:700;line-height:64px;white-space:nowrap">'+t+'</div>'}
   function btn(id,txt,bg){return '<div class="abs go" id="'+id+'" style="left:1597px;top:22px;width:292px;height:67px;'+(bg?BTN.replace(/background:.*$/,'background:'+bg):BTN)+'">'+txt+'</div>'}
   var SLANT='clip-path:polygon(38px 0,100% 0,100% 100%,0 100%);';
   var ROW='position:relative;height:56px;border-bottom:4px solid #8f8fb0;background:#c9c9d5;'+SLANT+'display:flex;align-items:center;padding-left:30px;font-size:29px;font-weight:700;color:#1c1c40;box-sizing:border-box';
   function head(h_,body,fs){return '<div style="display:flex;align-items:center;height:'+h_+'px;padding-left:30px;background:#4a4a88;'+SLANT+'font-size:'+fs+'px;font-weight:700;color:#fff;box-sizing:border-box">'+body+'</div>'}
   function row(t,w,crest,c,ha,n,x){return '<div class="go" data-w="'+t+'" style="'+ROW+(x||'')+'"><span style="width:160px;text-align:center">'+w+'</span><span style="width:46px;height:46px;border-radius:50%;background:#fff;overflow:hidden;display:flex;align-items:center;justify-content:center">'+crest+'</span><span style="margin-left:18px;width:760px;white-space:nowrap">'+c+'</span><span style="width:60px;font-weight:400">'+ha+'</span>'+n+'</div>'}
-  ENTER.simsel=function(){atHub();var o='',last=38;
-   for(var w=window.CWEEK;w<=last;w++){var D=at(w);if(D)D.all.forEach(function(F){var i=info(w,F);o+=row(w,'S'+w,'<img src="'+i.lg+'" width="40" height="40" style="object-fit:contain" alt="">',i.c,i.ha,'<span style="width:46px;height:46px;margin-right:18px">'+CR(i.o,46)+'</span>'+i.o[0])})}
-   SS_.innerHTML=top('<div class="abs go" id="smBack" style="left:1673px;top:22px;width:216px;height:67px;background:#14307a;border-radius:6px;display:flex;align-items:center;justify-content:center;gap:22px;font-size:32px;font-weight:700;box-shadow:0 3px 0 rgba(0,0,0,.25)">ATRÁS <i style="border-right:20px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent"></i></div>')+strip('Elige el día a simular')
-    +'<div class="abs" style="left:0;top:188px;width:2000px;text-align:center;font-size:24px;color:#c9cdf0;pointer-events:none">Toca el partido del día hasta el que quieras simular. Se juega igual que si lo jugaras.</div>'
-    +'<div class="abs" style="left:260px;top:236px;width:1480px;height:668px;overflow-y:auto;scrollbar-width:none">'
-    +(o?row(last,'★','🏆','Simular hasta el final de la temporada','','Toda la temporada',';background:#fff;border-bottom-color:#f7c400')+o:'<div style="padding:80px;text-align:center;font-size:32px">La temporada ya ha terminado</div>')+'</div>';
+  ENTER.simsel=function(){atHub();var rows=window.CALROWS||[],last=38;
+   SS_.innerHTML=top('<div class="abs go" id="smBack" style="left:1822px;top:22px;width:67px;height:67px;border-radius:6px;display:flex;align-items:center;justify-content:center;background:linear-gradient(90deg,#14307a,#0a1a4a);box-shadow:0 3px 0 rgba(0,0,0,.25)"><i style="border-right:20px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:-6px"></i></div>')+strip('Elige el día a simular');
+   window.CALTABLE(SS_,204,1043,1082,rows,null,{info:true});
+   var w=SS_.querySelector('.tbw');
+   if(w){
+    if(!rows.length)w.insertAdjacentHTML('beforeend','<div style="position:relative;height:50.6px;background:#c9c9d5;border-bottom:4px solid #8f8fb0;clip-path:polygon(38px 0,100% 0,100% 100%,0 100%);color:#1c1c40;font-size:29px;font-weight:700;line-height:46px"><span style="position:absolute;left:190px">La temporada ya ha terminado</span></div>');
+    else [].forEach.call(w.children,function(e,k){if(k){e.classList.add('go');e.onclick=function(){start(+rows[k-1][0],false)}}});
+    if(rows.length){var sp=document.createElement('div');sp.id='simSeason';sp.className='go';sp.style.cssText='position:relative;height:50.6px;margin-top:0;background:#fff;border-bottom:4px solid #f7c400;clip-path:polygon(38px 0,100% 0,100% 100%,0 100%);color:#1c1c40;font-size:29px;font-weight:700;line-height:46px';sp.innerHTML='<span style="position:absolute;left:39px;width:78px;text-align:center">★</span><span style="position:absolute;left:119px;top:2px;width:44px;height:44px;border-radius:50%;background:#f7c400;display:flex;align-items:center;justify-content:center"><svg width="28" height="28" viewBox="0 0 28 28"><path d="M14 3l3.2 6.8 7.4 1-5.4 5.2 1.3 7.4L14 20l-6.5 3.4 1.3-7.4L3.4 10.8l7.4-1z" fill="#fff"/></svg></span><span style="position:absolute;left:190px">Simular hasta el final de la temporada</span><span style="position:absolute;right:24px;font-size:22px;font-weight:400;color:#555">Toda la temporada</span>';sp.onclick=function(){start(last,true,'Temporada')};w.appendChild(sp)}
+   }
    SS_.querySelector('#smBack').onclick=function(){var b=window.SIMPICKBACK||'home';window.SIMPICKBACK='home';show(b)};
-   [].forEach.call(SS_.querySelectorAll('[data-w]'),function(e,k){e.onclick=function(){start(+e.dataset.w,e.dataset.w==last&&k==0)}})};
+   var si=SS_.querySelector('#simInfo');if(si)si.onclick=function(){var M=window.MB||'position:absolute;border-radius:16px;background:linear-gradient(135deg,#fff,#d2d2d8);text-align:center;color:#111;';window.salModal('<div class="abs" style="'+M+'left:620px;top:240px;width:760px;height:400px"><div style="position:absolute;left:0;width:760px;top:58px;font-size:38px;font-weight:700;color:#1a1a5e">ELIGE EL DÍA A SIMULAR</div><div style="position:absolute;left:60px;width:640px;top:128px;font-size:31px;line-height:42px">Toca el partido del día hasta el que quieras simular. Se juega igual que si lo jugaras.</div><div class="go" id="simHelpOk" style="position:absolute;left:280px;top:306px;width:200px;height:60px;border-radius:6px;background:linear-gradient(135deg,#14307a,#3a2a85);color:#fff;font-size:27px;font-weight:700;display:flex;align-items:center;justify-content:center">ENTENDIDO</div></div>',function(o){o.querySelector('#simHelpOk').onclick=function(){o.remove()}})};
+  };
   var sel='',stopped=false;
   function atHub(){try{localStorage.setItem('cm_screen','home')}catch(e){}}
   var LOGOS={li:'liga-portugal',co:'taca_portugal',tl:'taca_da_liga',su:'taca_portugal',cl:'champions',eu:'europa-league',cf:'conf-league',se:'supercopa_europa'};
@@ -4583,8 +4559,6 @@ Object.keys(FACE_DEF).forEach(function(n){if(!FM[n])FM[n]=FACE_DEF[n]});
   SR.addEventListener('pointerdown',function(e){var c=e.target.closest('[data-c]');if(c){sel=c.dataset.c=='li'||c.dataset.c==sel?'':c.dataset.c;draw();return}if(e.target.closest('#smStop'))stop(true)});
   SR.addEventListener('click',function(e){if(e.target.closest('#smGo'))go()});
   ENTER.simrun=function(){atHub();draw()};
-  var g=document.getElementById('go');g.insertAdjacentHTML('beforebegin','<div id="simb" class="abs go" style="left:1340px;top:22px;width:232px;height:67px;'+BTN+'">SIMULAR <span class="ff" style="display:flex"><i style="border-left:20px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent"></i><i style="border-left:20px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent"></i></span></div>');
-  document.getElementById('simb').onclick=function(){if(window.CTEAM&&window.SQUADS&&SQUADS[CTEAM[0]]){if(window.CALSIMOPEN){show('cal');window.CALSIMOPEN()}else show('simsel')}};
  })();
  /* ---- Gestión: lesiones, sanciones, alineación y táctica ---- */
  window.INJ=window.INJ||{};window.YC=window.YC||{};window.PMSG=window.PMSG||[];
