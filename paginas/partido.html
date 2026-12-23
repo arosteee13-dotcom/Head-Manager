@@ -3228,6 +3228,13 @@ if(!FOTO&&!COPA)requestAnimationFrame(bucle);
    finishAt(3.8,'vaselina','GOL');
    Math.random=function(){return .99};
   }},
+  lejano:{label:'Golazo desde lejos',min:70,setup:function(){
+   shape(0,SH0);shape(1,SH1);plan(0,2,2,2);plan(1,1,1,1);TOCADO=true;
+   const att=P(0,9);pose(att,.72,.42,90);att.bu=.8;att.bv=.45;give(att);
+   schedule(.6,function(){setGol(att,-1);chutar(att,true,70)});
+   finishAt(3.8,'lejano','GOLAZO');
+   Math.random=function(){return .99};
+  }},
   falta:{label:'Falta directa a gol',min:78,setup:function(){
    shape(0,SH0);shape(1,SH1);plan(0,1,1,1);plan(1,1,1,1);TOCADO=true;
    schedule(.35,function(){faltaGol({s:0,p:XI[0][7].idx,m:1,how:'fk'});if(parada)parada.dur=1.6});

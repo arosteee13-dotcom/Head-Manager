@@ -472,13 +472,35 @@ const osc=(h,k)=>'#'+[1,3,5].map(i=>Math.round(parseInt(h.substr(i,2),16)*k).toS
 function tocado(tipo,c){const l=osc(c,.55);
  if(tipo==='gorra')return `<g stroke="${l}" stroke-width="11" stroke-linejoin="round"><path d="M88 268C80 90 210-10 376-10S672 90 664 268Q376 205 88 268Z" fill="${c}"/><path fill="none" d="M376-8V222M376-8Q235 50 225 235M376-8Q517 50 527 235" stroke-width="7"/><ellipse cx="376" cy="-10" rx="26" ry="14" fill="${c}"/><path d="M104 262Q376 178 648 262Q690 292 640 312Q376 232 112 312Q62 292 104 262Z" fill="${osc(c,.8)}"/></g>`;
  return `<g stroke="${l}" stroke-width="11" stroke-linejoin="round">${tipo==='pompon'?`<circle cx="376" cy="-42" r="62" fill="${osc(c,.85)}"/>`:''}<path d="M92 250C76 80 210-20 376-20S676 80 660 250Z" fill="${c}"/><path d="M76 190Q376 130 676 190L668 292Q376 232 84 292Z" fill="${osc(c,.82)}"/><path fill="none" stroke-width="7" d="M150 186V262M225 172V248M300 163V240M376 160V237M452 163V240M527 172V248M602 186V262"/></g>`;}
+/* pelo chafado por el gorro: sale en diagonal desde el borde y recupera su forma; el filtro perfila el corte */
+function chafado(h,c,libre){const id='bh'+c.slice(1),cara=libre?'M128 250V560C160 640 240 700 376 700C512 700 592 640 624 560V250Z':'';
+ return `<filter id="${id}" x="-60%" y="-60%" width="220%" height="220%"><feMorphology in="SourceAlpha" operator="dilate" radius="6"/><feComposite in2="SourceAlpha" operator="out" result="b"/><feFlood flood-color="${osc(c,.55)}"/><feComposite in2="b" operator="in"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter><clipPath id="bajo"><path clip-rule="evenodd" d="M92 250H660${libre?'Q712 232 716 285Q772 280 766 342Q826 340 815 405Q878 405 862 468Q918 478 900 520V1200H-150V520Q-166 478 -110 468Q-126 405 -63 405Q-74 340 -14 342Q-20 280 36 285Q40 232 92 250':'L712 268L900 480V1200H-150V480L40 268'}Z ${cara}"/></clipPath><g filter="url(#${id})"><g clip-path="url(#bajo)">${h}</g></g>`;}
+/* media melena y flequillos abiertos: chafados arriba, los mechones escapan en diagonal */
+const MECHONES=['cortinas','librito','haciaAtras','tupeLado','ondulado','mota'];
+function mechones(c){const m=`<path d="M122 252C82 262 52 296 18 372C44 360 62 358 76 362C66 382 62 398 62 420C92 392 112 366 130 330L156 256Z" fill="${c}" stroke="${osc(c,.55)}" stroke-width="10" stroke-linejoin="round"/><path d="M118 278Q82 310 60 346" fill="none" stroke="${osc(c,.72)}" stroke-width="7" stroke-linecap="round"/>`;
+ return m+`<g transform="translate(752,0) scale(-1,1)">${m}</g>`;}
+/* peinados largos con gorra o gorro: dibujo propio, sale de debajo en diagonal y cae por fuera de la cara */
+function trenzaG(P,w,c){const linea=tono(c,.45),luz=tono(c,1.22),B=t=>[0,1].map(i=>(1-t)**3*P[0][i]+3*(1-t)**2*t*P[1][i]+3*(1-t)*t*t*P[2][i]+t**3*P[3][i]);
+ let L=0,a=B(0);for(let k=1;k<=40;k++){const b=B(k/40);L+=Math.hypot(b[0]-a[0],b[1]-a[1]);a=b}
+ const n=Math.round(L/(w*.48));let s=`<path d="M${P[0]} C${P[1]} ${P[2]} ${P[3]}" fill="none" stroke="${linea}" stroke-width="${w*.8}" stroke-linecap="round"/>`,g=0,x=0,y=0;
+ for(let i=0;i<=n;i++){const t=i/n,[px,py]=B(t),[qx,qy]=B(Math.min(1,t+.01)),[ox,oy]=B(Math.max(0,t-.01)),k=1-.3*t,l=i%2?1:-1;g=Math.atan2(qy-oy,qx-ox)*180/Math.PI;x=px;y=py;
+  s+=`<g transform="translate(${px.toFixed(1)},${py.toFixed(1)}) rotate(${g.toFixed(0)}) translate(0,${(l*w*.17*k).toFixed(1)}) rotate(${-l*34})"><ellipse rx="${(w*.48*k).toFixed(1)}" ry="${(w*.3*k).toFixed(1)}" fill="${c}" stroke="${linea}" stroke-width="4.5"/><path d="M${-w*.22*k},${-w*.08*k} L${w*.2*k},${-w*.08*k}" stroke="${luz}" stroke-width="4" stroke-linecap="round"/></g>`}
+ return s+`<path d="M0,-12 L34,0 L0,12 Z" transform="translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${g.toFixed(0)})" fill="${c}" stroke="${linea}" stroke-width="5" stroke-linejoin="round"/>`;}
+const BAJO_GORRO={
+ rastasLargas:c=>[['M150 255C40 290 -20 370 -34 500',.72],['M135 250C50 300 5 420 0 575',.82],['M165 262C90 310 50 450 48 640',1],['M168 268C125 330 100 470 104 690',1.08]]
+  .map(([d,k])=>`<g fill="none" stroke-linecap="round"><path d="${d}" stroke="${tono(c,.45)}" stroke-width="50"/><path d="${d}" stroke="${tono(c,k)}" stroke-width="38"/><path d="${d}" stroke="${tono(c,1.25)}" stroke-width="7" stroke-dasharray="34 46" opacity=".55" transform="translate(-6,-3)"/></g>`).join(''),
+ trenzasLargas:c=>trenzaG([[140,250],[30,300],[-10,400],[-26,560]],40,tono(c,.85))+trenzaG([[155,258],[70,320],[45,450],[36,650]],44,c)+trenzaG([[170,268],[120,330],[104,500],[108,710]],42,c),
+ onduladoMedio:c=>`<path d="M140 250C100 262 70 285 60 325C46 355 20 362 8 394C30 386 44 390 50 402C34 432 24 462 2 484C24 496 46 492 60 482C52 516 40 544 12 560C40 576 68 574 90 558C90 582 100 600 122 612C132 572 112 535 122 502C136 466 104 436 112 394C118 354 144 322 158 258Z" fill="${c}" stroke="${tono(c,.48)}" stroke-width="9" stroke-linejoin="round"/><path d="M122 282C92 296 74 320 68 352C62 376 48 388 38 392M106 340C86 370 92 400 76 428C64 448 50 466 36 474M104 434C112 462 88 486 90 514C90 534 72 550 52 556M108 505C102 530 118 556 108 582" fill="none" stroke="${tono(c,.6)}" stroke-width="8" stroke-linecap="round"/>`
+};
+function caidos(pe,c){const h=BAJO_GORRO[pe](c),m=`<mask id="orejasG" maskUnits="userSpaceOnUse" x="-200" y="-100" width="1160" height="1200"><rect x="-200" y="-100" width="1160" height="1200" fill="#fff"/><path d="${HUECO}" fill="#000"/><path d="${HUECO}" fill="#000" transform="translate(752,0) scale(-1,1)"/></mask>`;
+ return m+`<g mask="url(#orejasG)">${h}<g transform="translate(752,0) scale(-1,1)">${h}</g></g>`;}
 window.CARAS_LAYERS=function(f){
  const cam=String(f.pelo).replace(/_(\w)/g,(m,c)=>c.toUpperCase()), pe=PEINADO_ID[f.pelo]||cam, ba=BARBA_ID[f.barba]||f.barba;
  const L=capasCabeza(PIELES[PIEL_ID[f.piel]??1]);
  return {
   cabeza:L.cuello+L.orejas+L.base+L.cejas+L.ojos+L.nariz+L.boca,
   barba:barba(ba in BARBAS?ba:'sin',f.colorBarba),
-  pelo:(f.tocado?'<clipPath id="bajo"><rect x="-200" y="278" width="1200" height="900"/></clipPath><g clip-path="url(#bajo)">'+pelo(PEINADOS[pe]?pe:'crew',f.color)+'</g>':pelo(PEINADOS[pe]?pe:'crew',f.color))+(f.gafas?(f.gafas==='sol'?GAFASSOL:GAFAS):'')+(f.tocado?tocado(f.tocado,f.tocadoColor||'#1b2a56'):'')
+  pelo:(f.tocado?BAJO_GORRO[pe]?caidos(pe,f.color):chafado(pelo(PEINADOS[pe]?pe:'crew',f.color),f.color,pe==='afroGrande')+(MECHONES.includes(pe)?mechones(f.color):''):pelo(PEINADOS[pe]?pe:'crew',f.color))+(f.gafas?(f.gafas==='sol'?GAFASSOL:GAFAS):'')+(f.tocado?tocado(f.tocado,f.tocadoColor||'#1b2a56'):'')
  };
 };
 })();

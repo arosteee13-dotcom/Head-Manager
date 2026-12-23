@@ -99,8 +99,12 @@ body{display:flex;overflow:hidden}
   });
   return {once:once,lanz:{pen:nombres[9],fk:nombres[7],ck:nombres[8],takers:[nombres[0],nombres[10],nombres[9]]},tactica:'4-4-2',plan:null,nombre:name,c1:c1,c2:c2,escudo:'',equipaciones:null};
  }
+ /* repetición del gol del Puskás: ?gol=tipo&n=goleador&t=club&r=rival */
+ const QS=new URLSearchParams(location.search),GOL={falta:['falta',7],vaselina:['vaselina',9],cabeza:['cornerGol',9],jugada:['mano',9],lejano:['lejano',9]}[QS.get('gol')];
+ if(GOL){if(QS.get('n'))N0[GOL[1]]=QS.get('n');document.getElementById('panel').hidden=true}
  function config(){
-  return {local:team('Puerto Azul',N0,AT0,'#2f4a8a','#bc3150',0),visitante:team('Real Sierra',N1,AT1,'#f4f5f8','#c8303a',4),estadio:'Laboratorio de escenas',arbitro:'Escenas',tanda:false,gestion:false,mio:0,recinto:'',fin:999,et:0,rojas:[],goles:[],clima:{t:clima.t,h:clima.h,g:grados(clima.t),v:tipo(clima.t),s:null}};
+  const c=(QS.get('c')||'#2f4a8a,#bc3150').split(','),cr=(QS.get('cr')||'#f4f5f8,#c8303a').split(',');
+  return {local:team(QS.get('t')||'Puerto Azul',N0,AT0,c[0],c[1]||c[0],0),visitante:team(QS.get('r')||'Real Sierra',N1,AT1,cr[0],cr[1]||cr[0],4),estadio:'Laboratorio de escenas',arbitro:'Escenas',tanda:false,gestion:false,mio:0,recinto:'',fin:999,et:0,rojas:[],goles:[],clima:{t:clima.t,h:clima.h,g:grados(clima.t),v:tipo(clima.t),s:null}};
  }
  const panel=document.getElementById('panel'),stage=document.getElementById('stage'),showPanel=document.getElementById('show-panel');
  const status=document.getElementById('status'),repeat=document.getElementById('repeat');
@@ -115,7 +119,7 @@ body{display:flex;overflow:hidden}
   document.getElementById('tiempos').innerHTML=TIEMPOS.map(t=>chip('t',t,CLIMAICO(tipo(t),24)+'<span>'+CLIMANOMBRE[tipo(t)]+'</span><b>'+grados(t)+'°</b>')).join('');
   document.getElementById('parte').textContent=CLIMANOMBRE[tipo(clima.t)]+', '+grados(clima.t)+' °C';
  }
- function cargar(){configured=false;if(autoTimer){clearTimeout(autoTimer);autoTimer=null}iframe.src='partido.html?v=11&r='+(++carga)+'#juego'}
+ function cargar(){configured=false;if(autoTimer){clearTimeout(autoTimer);autoTimer=null}iframe.src='partido.html?v=15&r='+(++carga)+'#juego'}
  document.getElementById('panel').addEventListener('click',function(e){
   const b=e.target.closest('[data-k]');if(!b||clima[b.dataset.k]===b.dataset.v)return;
   clima[b.dataset.k]=b.dataset.v;pintarClima();setStatus('Cambiando el campo…');cargar();
@@ -131,7 +135,7 @@ body{display:flex;overflow:hidden}
  }
  scenes.forEach(function(b){b.addEventListener('click',function(){sendScene(b.dataset.scene)})});
  repeat.addEventListener('click',function(){if(current)sendScene(current)});
- document.getElementById('hide-panel').addEventListener('click',function(){panel.hidden=true;showPanel.hidden=false});
+ document.getElementById('hide-panel').addEventListener('click',function(){panel.hidden=true;showPanel.hidden=!!GOL});
  showPanel.addEventListener('click',function(){panel.hidden=false;showPanel.hidden=true});
  iframe=document.createElement('iframe');
  iframe.title='Modo partido';
@@ -144,7 +148,7 @@ body{display:flex;overflow:hidden}
    iframe.contentWindow.postMessage({config:config()},'*');
    enableButtons();
    setStatus('Preparando la primera escena…');
-   autoTimer=setTimeout(function(){sendScene(current||'salida')},260);
+   autoTimer=setTimeout(function(){sendScene(current||(GOL?GOL[0]:'salida'))},260);
   }else if(d.partido==='escena'){
    current=d.nombre||current;markActive(current);
    setStatus('Reproduciendo: <b>'+(d.label||current)+'</b>');
