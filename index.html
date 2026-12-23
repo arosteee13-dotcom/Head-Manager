@@ -4319,6 +4319,7 @@ Object.keys(FACE_DEF).forEach(function(n){if(!FM[n])FM[n]=FACE_DEF[n]});
   +'<div class="abs" id="mhn" style="right:1162px;top:34px;font-size:48px;font-weight:700;line-height:66px;color:'+(lum(ca)>150?'#111':'#fff')+';white-space:nowrap">'+a[0]+'</div>'
   +'<div class="abs" style="left:1150px;top:34px;font-size:48px;font-weight:700;line-height:66px;color:'+(lum(cb)>150?'#111':'#ffd23a')+';white-space:nowrap">'+b[0]+'</div>'
   +'<div class="abs" id="msa" style="left:880px;top:34px;width:80px;text-align:center;font-size:48px;font-weight:700;line-height:66px">'+sa+'</div><div class="abs" id="mmin" style="left:960px;top:34px;width:76px;text-align:center;font-size:46px;font-weight:700;line-height:66px;color:#ffe600">'+(mid==null?'':mid)+'</div><div class="abs" id="msb" style="left:1036px;top:34px;width:80px;text-align:center;font-size:48px;font-weight:700;line-height:66px">'+sb+'</div>'
+  +(m.f&&m.f.et?'<div class="abs" id="met" style="left:873px;top:4px;width:242px;height:28px;text-align:center;font-size:20px;font-weight:800;line-height:28px;color:#ffe600;letter-spacing:1px;display:'+((mid===''||mid>=91)?'block':'none')+'">PRÓRROGA</div>':'')
   +'<div class="abs" id="mredL" style="left:870px;top:103px;width:100px;height:28px;display:flex;align-items:center;justify-content:center;gap:4px">'+redCardsHTML(rcL)+'</div><div class="abs" id="mredR" style="left:1026px;top:103px;width:100px;height:28px;display:flex;align-items:center;justify-content:center;gap:4px">'+redCardsHTML(rcR)+'</div>'}
  function band(l,r){return '<div class="abs" style="left:0;top:139px;width:2000px;height:56px;background:#6b6024"></div><div class="abs" id="mbl" style="left:82px;top:139px;font-size:31px;line-height:56px;white-space:nowrap">'+l+'</div><div class="abs" style="right:77px;top:139px;font-size:31px;line-height:56px">'+r+'</div>'}
  var REF=['Donato Curcio','Marco Ferreira','Luís Andrade','Nuno Salgado','Paulo Barros'];
@@ -4361,7 +4362,7 @@ Object.keys(FACE_DEF).forEach(function(n){if(!FM[n])FM[n]=FACE_DEF[n]});
        if(!window.SQUADOF(yo).sq[10])return;var o=once(yo,f.S&&f.S[s]);window.show=real;tapa.remove();show(prev);F.style.display='';
        F.contentWindow.postMessage({tactica:{once:o,f:SQUADOF(yo).f,plan:PLANUI(),lanz:LANZADORES(yo[0],SQUADOF(yo).sq)}},'*')}}
    window.ENPARTIDO=1;
-   addEventListener('message',oir);F.src='paginas/partido.html?v=4#juego';F.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;background:#000;z-index:99999';document.body.appendChild(F)}
+   addEventListener('message',oir);F.src='paginas/partido.html?v=5#juego';F.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;background:#000;z-index:99999';document.body.appendChild(F)}
   function hex(c){return /^#[0-9a-f]{6}$/i.test(c)?c:/^#[0-9a-f]{3}$/i.test(c)?'#'+c[1]+c[1]+c[2]+c[2]+c[3]+c[3]:'#8a8f99'}
   function recinto(m){return (window.STAD&&STAD[m.h[0]]||[])[0]||''}
   // fondo de la simulacion: el estadio de partido.html sin jugadores
@@ -4370,13 +4371,13 @@ Object.keys(FACE_DEF).forEach(function(n){if(!FM[n])FM[n]=FACE_DEF[n]});
    function oir(e){if(e.source!==F.contentWindow||!e.data)return;
     if(e.data.partido=='listo')F.contentWindow.postMessage({config:{local:eq(m.h),visitante:eq(m.a),estadio:'',recinto:recinto(m)}},'*');
     if(e.data.partido=='foto'){removeEventListener('message',oir);F.remove();MS.style.background='linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.25)),url('+e.data.url+') center/cover'}}
-   addEventListener('message',oir);F.src='paginas/partido.html?v=4#foto';F.style.display='none';document.body.appendChild(F)}
+   addEventListener('message',oir);F.src='paginas/partido.html?v=5#foto';F.style.display='none';document.body.appendChild(F)}
   function startMatch(){var m=LR.res[0],f=m.f,tm=0,done=0,ref=m.ref||(m.ref=REF[R(REF.length)]),evs=f.ev.filter(function(e){return !e.hid}),ix=0,sa=0,sb=0,tmr;PH='live';
   estadio(m);MS.innerHTML=head(m.h,m.a,0,0,0)+band(ref,lab())+'<div class="abs" id="mlL" style="left:0;top:210px;width:988px;height:205px;background:rgba(80,72,20,.55);overflow-y:auto;scrollbar-width:none;font-size:34px;line-height:41px;padding:12px 28px 0 0;box-sizing:border-box"></div><div class="abs" id="mlR" style="left:1000px;top:210px;width:1000px;height:205px;background:rgba(80,72,20,.55);overflow-y:auto;scrollbar-width:none;font-size:34px;line-height:41px;padding:12px 0 0 28px;box-sizing:border-box"></div><div class="abs" id="mtx" style="left:0;width:2000px;top:560px;text-align:center;font-size:54px;font-weight:700;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.5)"></div>';
   show('match');
   function fin(){clearInterval(tmr);PH='final';final()}
   clearInterval(window.SIMT);
-  function tick(){if(!MS.querySelector('#mlL'))return clearInterval(tmr);tm++;var mEl=MS.querySelector('#mmin'),mTxt=(!f.et&&tm>90)?"90'+"+(tm-90):String(tm);mEl.textContent=mTxt;mEl.style.fontSize=mTxt.length>2?'30px':'46px';while(ix<evs.length&&evs[ix].m<=tm){var e=evs[ix++],tx=MS.querySelector('#mtx');MS.querySelector(e.s?'#mlR':'#mlL').insertAdjacentHTML('beforeend',evLine(e,f,e.s));if(e.t=='g'){if(e.s)sb++;else sa++;MS.querySelector('#msa').textContent=sa;MS.querySelector('#msb').textContent=sb;}if(e.t=='r'){var rc=redsAt(f,tm);var lEl=MS.querySelector('#mredL'),rEl=MS.querySelector('#mredR');if(lEl)lEl.innerHTML=redCardsHTML(rc[0]);if(rEl)rEl.innerHTML=redCardsHTML(rc[1]);}}
+  function tick(){if(!MS.querySelector('#mlL'))return clearInterval(tmr);tm++;var mEl=MS.querySelector('#mmin'),mTxt=(!f.et&&tm>90)?"90'+"+(tm-90):String(tm);mEl.textContent=mTxt;mEl.style.fontSize=mTxt.length>2?'30px':'46px';var met=MS.querySelector('#met');if(met)met.style.display=(f.et&&tm>=91)?'block':'none';while(ix<evs.length&&evs[ix].m<=tm){var e=evs[ix++],tx=MS.querySelector('#mtx');MS.querySelector(e.s?'#mlR':'#mlL').insertAdjacentHTML('beforeend',evLine(e,f,e.s));if(e.t=='g'){if(e.s)sb++;else sa++;MS.querySelector('#msa').textContent=sa;MS.querySelector('#msb').textContent=sb;}if(e.t=='r'){var rc=redsAt(f,tm);var lEl=MS.querySelector('#mredL'),rEl=MS.querySelector('#mredR');if(lEl)lEl.innerHTML=redCardsHTML(rc[0]);if(rEl)rEl.innerHTML=redCardsHTML(rc[1]);}}
    if(tm>=(f.end||90))fin()}
   tmr=window.SIMT=setInterval(tick,60);MS.onclick=function(){if(PH=='live'){while(tm<(f.end||90))tick()}else if(PH=='final')notes();else if(PH=='notes')res()}}
  function redsAt(f,min){var c=[0,0];(f.ev||[]).forEach(function(e){if(e.t=='r'&&e.m<=min)c[e.s]++});return c}
@@ -5534,7 +5535,7 @@ if(window.CTEAM&&window.RECARGATEMP)RECARGATEMP();
   var h=TEMP.hon||(TEMP.hon={}),z=h[c.champ]||(h[c.champ]={});window.GANA&&GANA(c.champ,TK[k]);z[TK[k]]=(z[TK[k]]||0)+1;palmares()}
  /* cruce entre equipos de la máquina */
  function simular(k,t){var a=team(t[0]),b=team(t[1]),d=((a[2]+a[3]+a[4])-(b[2]+b[3]+b[4]))/66,x=Math.max(.25,1.45+d),y=Math.max(.2,1.25-d),sh=pois(x),sa=pois(y),et=0,p=[0,0];
-  if(sh==sa&&k!='tl'){et=1;sh+=pois(x/3);sa+=pois(y/3)}
+  if(sh==sa&&k!='tl'&&k!='su'){et=1;sh+=pois(x/3);sa+=pois(y/3)}
   if(sh==sa)p=penaltis();
   t[2]=[sh,sa,p[0],p[1],et]}
  function mio(){return window.CTEAM&&CTEAM[0]}
@@ -5545,8 +5546,15 @@ if(window.CTEAM&&window.RECARGATEMP)RECARGATEMP();
   var t=TABLAS();return T.po={y:T.y,t:t,a:SGASCENSO(t[1]).playoff,b:t[0][t[0].length-3],r:[]}}
  /* vuelta: empate global -> prórroga y penaltis (sin goles fuera) */
  function desempatePO(sc,f,extra){var i=TEMP.po.r[0];if(!i)return null;var emp=function(){return sc[0]+i[1]==sc[1]+i[0]};
-  if(!emp())return null;if(f){f.end=120;f.et=1}extra();return emp()?penaltis():null}
+  if(!emp())return null;if(f){f.end=120;f.et=1;window.EXTSUB&&window.EXTSUB(f)}extra();return emp()?penaltis():null}
  function ascPO(p){var x=p.r[0],y=p.r[1],a=x[0]+y[1],b=x[1]+y[0];return a>b||(a==b&&y[3]>y[2])}
+ /* prórroga: un cambio adicional si queda banquillo sin usar */
+ window.EXTSUB=function(f){if(!f||!f.S)return;
+  for(var s=0;s<2;s++){var usados=Object.keys(f.outAt[s]).length;if(usados>=5)continue;
+   var oi=-1;for(var k=1;k<=10;k++)if(!f.outAt[s][k]&&!f.ev.some(function(e){return e.t=='r'&&e.s==s&&e.p==k})){oi=k;break}
+   var bi=-1;for(var j=11;j<16;j++)if(!f.inAt[s][j]&&f.rt[s][j]==null){bi=j;break}
+   if(oi<0||bi<0)continue;var mm=95+Math.floor(Math.random()*20);f.outAt[s][oi]=mm;f.inAt[s][bi]=mm;
+   f.rt[s][bi]=Math.max(5,Math.min(9.5,Math.round((6+Math.random()*1.2)*2)/2))}}
  window.COPAS={
   vuelta:function(){var p=window.TEMP&&TEMP.po,me=mio();return !!(p&&p.y==TEMP.y&&(me==p.a||me==p.b)&&p.r.length)},
   equipos:function(){return SG},
@@ -5556,9 +5564,9 @@ if(window.CTEAM&&window.RECARGATEMP)RECARGATEMP();
     D={am:0,cup:k,n:NOM[k],r:r.n,w:w,M:[m].concat(r.t.filter(function(t){return t!==m&&!t[2]})).map(function(t){return [team(t[0]),team(t[1])]})}});
    if(!D&&w>=37){var p=po(),i=w-37;if(p&&i<2&&p.r.length==i&&(me==p.a||me==p.b))D={am:0,cup:'po',n:'Play-off de ascenso',r:i?'Vuelta':'Ida',w:w,M:[[team(i?p.b:p.a),team(i?p.a:p.b)]]}}
    return D},
-  /* desempate de un partido jugado: prórroga (salvo Taça da Liga) y penaltis */
+  /* desempate de un partido jugado: prórroga (salvo Supertaça y Taça da Liga) y penaltis */
   desempate:function(k,m,sc,f,extra){if(k=='po')return desempatePO(sc,f,extra);if(sc[0]!=sc[1])return null;
-   if(k!='tl'){if(f){f.end=120;f.et=1}extra()}
+   if(k!='tl'&&k!='su'){if(f){f.end=120;f.et=1;window.EXTSUB&&window.EXTSUB(f)}extra()}
    return sc[0]==sc[1]?penaltis():null},
   registrar:function(D,res){if(D.cup=='po'){var x=res[0];TEMP.po.r.push([x.sh,x.sa,x.pen?x.pen[0]:0,x.pen?x.pen[1]:0]);return}var S=estado(),c=S.c[D.cup],r=ultima(c);
    res.forEach(function(x){var t=r.t.filter(function(t){return t[0]==x.h[0]})[0];if(t)t[2]=[x.sh,x.sa,x.pen?x.pen[0]:0,x.pen?x.pen[1]:0,x.et||0]});avanzar(D.cup,c)},
@@ -5696,7 +5704,7 @@ function motor(K){
  C.desempate=function(k,m,sc,f,extra){if(k!=K)return o.d.apply(C,arguments);var D=window.WEEKDATA,st=D&&STEPS[D.step];if(!st||st.ph=='lg')return null;
   var g=juegos(st).filter(function(g){return g.h==m[0][0]})[0];if(!g||(st.ph!='f'&&!st.i))return null;
   var empate=function(){return st.ph=='f'?sc[0]==sc[1]:sc[0]+g.t.l[0][1]==sc[1]+g.t.l[0][0]};
-  if(!empate())return null;if(f){f.end=120;f.et=1}extra();return empate()?penaltis():null};
+  if(!empate())return null;if(f){f.end=120;f.et=1;window.EXTSUB&&window.EXTSUB(f)}extra();return empate()?penaltis():null};
  C.registrar=function(D,res){if(D.cup!=K)return o.r.apply(C,arguments);var st=STEPS[D.step],J=juegos(st);
   /* goles y asistencias de esta ronda, apartados por PLAYWEEK */
   [['g',D.goles],['a',D.asist]].forEach(function(q){for(var id in q[1])suma(q[0],id,q[1][id])});
@@ -6235,7 +6243,7 @@ window.fichajeDatos=function(club,p){
  C.pendiente=function(w){var D=o.p.call(C,w),x=pendiente();if(D||!x||x.w!=w)return D;aplicar();
   var v=!!x.ida;return {am:0,cup:'pv'+x.comp,n:NOM[x.comp],r:x.nom+(v?' (vuelta)':' (ida)'),w:w,M:[[equipo(v?x.b:x.a),equipo(v?x.a:x.b)]]}};
  C.desempate=function(k,m,sc,f,extra){if(!/^pv/.test(k))return o.d.apply(C,arguments);var x=pendiente();if(!x||!x.ida)return null;
-  var empate=function(){return sc[0]+x.ida[1]==sc[1]+x.ida[0]};if(!empate())return null;if(f){f.end=120;f.et=1}extra();
+  var empate=function(){return sc[0]+x.ida[1]==sc[1]+x.ida[0]};if(!empate())return null;if(f){f.end=120;f.et=1;window.EXTSUB&&window.EXTSUB(f)}extra();
   return empate()?(Math.random()<.5?[5,4]:[4,5]):null};
  function cerrar(x,r){var E=datos();E.mias[x.key]=r;EUROGEN(E);if(!TEMP.euro.pend)EUROMSG()}
  C.registrar=function(D,res){if(!/^pv/.test(D.cup))return o.r.apply(C,arguments);var x=pendiente(),m=res[0];
