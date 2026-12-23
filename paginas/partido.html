@@ -1381,6 +1381,19 @@ function mover_celebracion(dt){
 let celebrado=null;
 const FORMA=[[.03,.5],[.2,.16],[.18,.39],[.18,.61],[.2,.84],[.45,.14],[.4,.4],[.4,.62],[.45,.86],[.64,.37],[.64,.64]];
 let J=[], balon_={u:.5,v:.5,z:0}, dueno=null, vuelo=null, marcador=[0,0], minuto=0, pausa=0, cartel='', reloj=0;
+let PART_STATS=[{},{}], PASE=null;
+function _track(){return EXT&&!FOTO&&!!GOLES}
+function _ps(j){if(!_track()||!j||j.i==null)return null;var f=XI&&XI[j.t]&&XI[j.t][j.i];if(!f||f.idx==null)return null;var k=f.idx;return PART_STATS[j.t][k]||(PART_STATS[j.t][k]={idx:k,sh:0,sot:0,pass:0,passOk:0,loss:0,tack:0,save:0})}
+function _inc(j,k,n){var z=_ps(j);if(z)z[k]=(z[k]||0)+(n||1)}
+function _passStart(j){_inc(j,'pass',1);PASE={j:j,t:j.t,until:reloj+8}}
+function _passEnd(t){if(!PASE)return;if(t===PASE.t)_inc(PASE.j,'passOk',1);else _inc(PASE.j,'loss',1);PASE=null}
+function _passCancel(){PASE=null}
+function _shot(j){_inc(j,'sh',1)}
+function _onTarget(j){_inc(j,'sot',1)}
+function _save(j){_inc(j,'save',1)}
+function _tack(j){_inc(j,'tack',1)}
+function _loss(j){_inc(j,'loss',1)}
+function _finStats(){var o=[[],[]];for(var t=0;t<2;t++)for(var k in PART_STATS[t]){var z=PART_STATS[t][k];o[t].push({idx:z.idx,sh:z.sh,sot:z.sot,pass:z.pass,passOk:z.passOk,loss:z.loss,tack:z.tack,save:z.save})}return o}
 const az=(a,b)=>a+Math.random()*(b-a);
 // ---------- tactica: m mentalidad, p presion, e estilo (0, 1, 2) ----------
 const PLAN=[{m:1,p:1,e:1},{m:1,p:1,e:1}], FORM=['',''], LANZ=[{},{}];
@@ -1406,7 +1419,7 @@ function forma(t){if(!XI)return FORMA;const x=XI[t], n=Math.max(...x.map(f=>f.fi
  return x.map((f,i)=>{if(!f.fila)return FORMA[0];const l=x.filter(o=>o.fila===f.fila),k=l.indexOf(f),r=rol(t,i),banda=r==='carril'?.08:r==='extremo'?.12:0;
   return [.19+.45*(f.fila-1)/(n-1),banda?(k?1-banda:banda):.5+(k-(l.length-1)/2)*.23]})}
 function crear(){J=[];for(let t=0;t<2;t++)forma(t).forEach(([u,v],i)=>{const casa=t?1-u:u;if(EXT&&t)v=1-v;J.push({t,i,asp:EXT?i:i===0?5:(i-1)%5,u:casa,v,bu:casa,bv:v,giro:t?270:90,fase:Math.random(),corre:false,acc:null,freno:0,rol:rol(t,i)})});for(const j of J){j.ido=fuera(j);j.u0b=j.bu;j.v0b=j.bv}for(const t of [0,1])recolocar(t)}
-function saque(t){tirando=false;jugada=null;parada=null;ultimo=t;crear();celebrado=null;balon_={u:.5,v:.5,z:0};vuelo=null;suelto=null;
+function saque(t){_passCancel();tirando=false;jugada=null;parada=null;ultimo=t;crear();celebrado=null;balon_={u:.5,v:.5,z:0};vuelo=null;suelto=null;
  const act=J.filter(o=>o.t===t&&o.i>0&&!fuera(o));
  const j=act.find(o=>o.i===9)||act.sort((a,b)=>Math.hypot(a.u-.5,a.v-.5)-Math.hypot(b.u-.5,b.v-.5))[0]||J[(t?11:0)+9];
  const r=act.filter(o=>o!==j&&(o.i===6||o.i===5||o.i===7)).sort((a,b)=>Math.abs(a.v-.5)-Math.abs(b.v-.5))[0]||act.find(o=>o!==j);
@@ -1422,6 +1435,7 @@ const fuera=j=>FUERA.size>0&&FUERA.has(j.t+':'+XI[j.t][j.i].idx);
 let suelto=null;const acota=(x,a,b)=>Math.max(a,Math.min(b,x));
 function lanzar(desde,a,dur,alto,fin,z1,z0){suelto=null;vuelo={u0:desde.u,v0:desde.v,u1:a.u,v1:a.v,t:0,dur,alto,fin,z1:z1||0,z0:z0||0};dueno=null}
 function pasar(j){
+ _passStart(j);
  const d=j.t?-1:1, pas=atr(j,'pas'), alcance=j.i===0?.4+pas/200:.7;
  const e=situacion(j.t).e, robo=e===2&&reloj-j.robo<2.5; // Directo: recien robado, balon a los de arriba
  let op=J.filter(o=>o.t===j.t&&o!==j&&o.i>0&&!fuera(o)&&dist(o,j)>.1&&dist(o,j)<(j.i===0?alcance:robo?.95:[.48,.7,.8][e]));
@@ -1451,18 +1465,20 @@ function rodar(dt){const s=suelto,f=Math.exp(-2.5*dt);s.t+=dt;
   lanzar({u:balon_.u,v:balon_.v},por,.4,20,()=>{accion(por,'blocar',.8);dueno=por;ultimo=por.t;por.freno=1});return}
  const c=J.filter(o=>!o.acc&&!fuera(o)&&(o!==s.no||s.t>.5)).sort((a,b)=>dist(a,balon_)-dist(b,balon_))[0];
  if(c&&(dist(c,balon_)<.035||s.t>4)){
+  if(PASE)_passEnd(c.t);
   // el que corta el pase cerca de la banda a veces solo llega a despejar
   if(!s.no&&c.t!==ultimo&&(balon_.v<.3||balon_.v>.7)&&Math.random()<.35){despejar(c);return}
   if(c.t!==ultimo)c.robo=reloj;
   suelto=null;dueno=c;ultimo=c.t;c.freno=az(.15,.5)}}
 // despeje por alto hacia la banda mas cercana
-function despejar(j,z0){ultimo=j.t;suelto=null;const l=balon_.v<.5?-1:1;
+function despejar(j,z0){_passCancel();ultimo=j.t;suelto=null;const l=balon_.v<.5?-1:1;
  lanzar({u:balon_.u,v:balon_.v},{u:acota(balon_.u+(j.t?-1:1)*az(.1,.28),.05,.95),v:balon_.v+l*az(.25,.55)},.9,100,()=>{suelto={du:0,dv:l*.2,t:0,para:null,no:j}},0,z0||0)}
 // rechace vivo: el balon queda suelto al borde del area y al segundo se decide la disputa
 function rechace(ata,d){const linea=d>0?1:0;
  lanzar({u:balon_.u,v:balon_.v},{u:linea-d*az(.07,.15),v:az(.32,.68)},.45,45,()=>{suelto={du:az(-.03,.03),dv:az(-.06,.06),t:0,para:null,reb:{ata}}})}
 const Q_CORNER=.7, P_FALTA=.8;
 function chutar(j,gol,alto,tipo,z0){
+ _shot(j);
  const d=j.t?-1:1, por=J[(1-j.t)*11], dis=atr(j,'dis'), def=atr(por,'def'), suerte=!EXT?Math.random():gol?0:az(.34,1);
  const linea=d>0?1:0, v=az(.45,.55), t=1.35-dis/200;j.giro=d>0?90:270;
  if(tipo==='cabeza')accion(j,'cabeza',.65);else if(j.i>0)accion(j,'chutar',.55);
@@ -1473,36 +1489,36 @@ function chutar(j,gol,alto,tipo,z0){
   por.giro=d>0?270:90;
   const salirCorner=de=>{const lin=linea,dd=d;lz(de,{u:lin+dd*.04,v:Math.random()<.5?az(.08,.2):az(.8,.92)},.4*t,45,()=>corner(j.t))};
   if(suerte>=.34)ANIMO[j.t]=.7;
-  if(suerte<.34){accion(por,'estirada',1.1);lz(j,{u:linea+d*.015,v},.55*t,alto||45,()=>{marcador[j.t]++;cartel='GOL';ANIMO[j.t]=5;
+  if(suerte<.34){_onTarget(j);accion(por,'estirada',1.1);lz(j,{u:linea+d*.015,v},.55*t,alto||45,()=>{marcador[j.t]++;cartel='GOL';ANIMO[j.t]=5;
    celebrado={t:j.t,j,u:linea-d*.11,v:j.v<.5?.2:.8};setT(5,()=>{cartel='';saque(1-j.t)})});return}
   // el tiro se marcha fuera de la porteria: se ve salir el balon y luego el saque del portero
   if(!gol&&puedeParar()&&Math.random()<.22){accion(por,'estirada',1.1);lz(j,{u:linea+d*.09,v:Math.random()<.5?az(.05,.22):az(.78,.95)},.55*t,55,()=>saquePorteria(1-j.t));return}
   // defensa o portero la mandan a corner
-  if(!gol&&puedeParar()&&Math.random()<Q_CORNER){accion(por,'punos',.9);salirCorner(j);return}
+  if(!gol&&puedeParar()&&Math.random()<Q_CORNER){_onTarget(j);_save(por);accion(por,'punos',.9);salirCorner(j);return}
   // un defensa pegado puede bloquearlo
   const tapa=J.find(r=>r.t!==j.t&&r.i>0&&!fuera(r)&&dist(r,j)<.075&&(r.u-j.u)*d>0);
   if(tapa&&Math.random()<.6){lz(j,tapa,.25*t,20,()=>{if(puedeParar()&&Math.random()<.6)salirCorner(tapa);else rechace(j.t,d)});return}
   // el portero atrapa segun su defensa contra el disparo; si no, puños o fuera
   const atrapa=acota(.5+(def-dis)/60,.12,.88);
-  if(Math.random()<atrapa){accion(por,'blocar',.9);lz(j,por,.55*t,30,()=>{dueno=por;ultimo=por.t;por.freno=1.1})}
-  else if(Math.random()<.75){accion(por,'punos',.9);lz(j,por,.5*t,70,()=>{ultimo=por.t;
+  if(Math.random()<atrapa){_onTarget(j);_save(por);accion(por,'blocar',.9);lz(j,por,.55*t,30,()=>{dueno=por;ultimo=por.t;por.freno=1.1})}
+  else if(Math.random()<.75){_onTarget(j);_save(por);accion(por,'punos',.9);lz(j,por,.5*t,70,()=>{ultimo=por.t;
    if(puedeParar()&&Math.random()<.55){salirCorner(por);return}
    rechace(j.t,d)})}
-  else{accion(por,'estirada',1.1);lz(j,{u:linea+d*.03,v:Math.random()<.5?az(.3,.4):az(.6,.7)},.6*t,50,()=>{pausa=.7;setT(.7,()=>{dueno=por;ultimo=por.t;por.freno=.8})})}
+  else{_onTarget(j);_save(por);accion(por,'estirada',1.1);lz(j,{u:linea+d*.03,v:Math.random()<.5?az(.3,.4):az(.6,.7)},.6*t,50,()=>{pausa=.7;setT(.7,()=>{dueno=por;ultimo=por.t;por.freno=.8})})}
  });
 }
 // ---------- saques de banda y corners: el reloj se para mientras cada uno va a su sitio ----------
 let parada=null, ultimo=0, enfriado=0;
 // sin repetirse en bucle (espera tras cada uno) ni estorbar a la jugada de un gol programado
 const puedeParar=()=>reloj>=enfriado&&!jugada&&!tirando&&!(EXT&&GOLES&&GOLES[0]&&minuto>=GOLES[0].m-5);
-function parar(dur,mov,fin,txt){dueno=null;vuelo=null;suelto=null;J.forEach(j=>{j.acc=null;j.corre=false});
+function parar(dur,mov,fin,txt){_passCancel();dueno=null;vuelo=null;suelto=null;J.forEach(j=>{j.acc=null;j.corre=false});
  parada={t:0,dur,txt,mov:mov.map(([j,u,v])=>({j,u0:j.u,v0:j.v,u,v})),fin:()=>{parada=null;enfriado=reloj+8;fin()}}}
 function mover_parada(dt){const p=parada;p.t+=dt;const k=Math.min(1,p.t/(p.dur*.8));
  for(const m of p.mov){const j=m.j;j.u=m.u0+(m.u-m.u0)*k;j.v=m.v0+(m.v-m.v0)*k;j.corre=k<1&&Math.hypot(m.u-m.u0,m.v-m.v0)>.02;
   if(j.corre){j.giro=mira(m.u-m.u0,m.v-m.v0);j.fase=(j.fase+dt*1.8)%1}else j.giro=mira(balon_.u-j.u,balon_.v-j.v)}
  if(p.t>=p.dur)p.fin()}
 const libres=t=>J.filter(o=>o.t===t&&o.i>0&&!fuera(o));
-function saqueBanda(v){
+function saqueBanda(v){_passCancel();
  const u=acota(balon_.u,.04,.96), t=1-ultimo;balon_={u,v,z:0};
  const s=libres(t).sort((a,b)=>dist(a,balon_)-dist(b,balon_))[0];
  parar(1.2,[[s,u,v]],()=>{
@@ -1513,13 +1529,13 @@ function saqueBanda(v){
   ultimo=t;balon_={u:s.u,v:s.v,z:62};s.giro=mira(meta.u-s.u,meta.v-s.v);accion(s,'banda',.55);
   setT(.22,()=>{lanzar(s,meta,.3+dist(s,o)*.9,35,()=>{suelto={du:0,dv:0,t:0,para:o}},0,62);vuelo.para=o});
  },'SAQUE DE BANDA')}
-function saquePorteria(t){
+function saquePorteria(t){_passCancel();
  const por=J[t*11],u=t?.92:.08;
  parar(1.2,[[por,u,.5]],()=>{
   balon_={u:por.u,v:por.v,z:0};dueno=por;ultimo=t;por.giro=t?270:90;por.freno=.7;
  },'SAQUE DE PORTERÍA');
 }
-function corner(t){
+function corner(t){_passCancel();
  const d=t?-1:1, u=d>0?1:0, v=balon_.v<.5?0:1;balon_={u,v,z:0};
  const saca=lanzador(t,'ck');
  const ata=libres(t).filter(o=>o!==saca).sort((a,b)=>(b.bu-a.bu)*d).slice(0,5);
@@ -1756,7 +1772,7 @@ function paso_(dt){
   // robo segun la entrada del defensor; junto a la banda a veces solo la saca fuera
   if(rival&&!rival.acc&&j.i>0&&!(j.burst>0)&&Math.random()<dt*1.6*acota((atr(rival,'ent')/70)**3,.15,1.8)*[.8,1,1.35][situacion(rival.t).p]){
    const barrida=Math.random()<.34;accion(rival,barrida?'barrida':'entrada',barrida?.5:.32);
-   if((balon_.v<.2||balon_.v>.8)&&Math.random()<.4)despejar(rival);else{dueno=rival;ultimo=rival.t;rival.robo=reloj;rival.freno=situacion(rival.t).e===2?az(.1,.25):az(.25,.6)}}
+   if((balon_.v<.2||balon_.v>.8)&&Math.random()<.4)despejar(rival);else{_tack(rival);_loss(j);dueno=rival;ultimo=rival.t;rival.robo=reloj;rival.freno=situacion(rival.t).e===2?az(.1,.25):az(.25,.6)}}
   else if(j.freno<=0){const falta=d>0?1-j.u:j.u;
    // antes de tirar sin angulo, el extremo o carrilero cuelga el centro al area
    if(j.i>0&&puedeCentrar(j)&&centrar(j))return;
@@ -2692,11 +2708,11 @@ function presentacion(dt){
  if(XI&&I.s>SALIDA)formaciones(ctx,I.s-SALIDA);
  ctx.textAlign='center';ctx.font='600 26px system-ui';ctx.fillStyle='#fffc';ctx.fillText('Toca para saltar',W/2,H-24);
 }
-function acabar(){listo=false;gastar(FIN-minuto);minuto=FIN; // al saltar el partido tambien se cansan
+function acabar(){var completed=minuto>=FIN-.5;listo=false;gastar(FIN-minuto);minuto=FIN; // al saltar el partido tambien se cansan
  // al saltar, la tanda que falte se resuelve igual, con los mismos atributos
  if(TANDA){if(!TS)TS=nuevaTanda();while(!decidida()){const t=TS.t;TS.hist[t].push(resolverPenalti(turnoDe(t),J[(1-t)*11]).gol);TS.t=1-t}}
  const en={};for(const f of Object.values(ENERGIA))if(f.t===MIO&&f.nombre)en[f.nombre]=Math.round(f.energia);
- parent.postMessage({partido:'fin',energia:en,pen:TANDA?[golesTanda(0),golesTanda(1)]:null},'*')}
+ parent.postMessage({partido:'fin',energia:en,pen:TANDA?[golesTanda(0),golesTanda(1)]:null,stats:_finStats(),minuto:minuto,complete:completed},'*')}
 // colores del club -> equipacion; el visitante cambia si se parece al local
 function vestir(t,e,otro){let [a,b]=[e.c1,e.c2];const rgb=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)),luz=c=>{const [r,g,z]=rgb(c);return r*.3+g*.6+z*.1};
  if(otro&&Math.hypot(...rgb(a).map((v,i)=>v-rgb(otro)[i]))<110){[a,b]=[b,a];if(Math.hypot(...rgb(a).map((v,i)=>v-rgb(otro)[i]))<110){a=luz(otro)>128?'#23252b':'#f4f5f8';b=e.c1}}
@@ -2711,6 +2727,7 @@ if(EXT){
  const s=document.createElement('button');s.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5l8 7-8 7zM13 5l8 7-8 7z" fill="currentColor"/></svg>';s.setAttribute('aria-label','Saltar partido');s.onclick=acabar;document.getElementById('menu').appendChild(s);
  velocidad(1);
  addEventListener('message',ev=>{const c=ev.data&&ev.data.config;if(!c||ev.source!==parent||GOLES)return;
+  PART_STATS=[{},{}];PASE=null;
   vestir(1,c.visitante,vestir(0,c.local));XI=[c.local.once,c.visitante.once];[c.local,c.visitante].forEach((e,k)=>{FORM[k]=e.tactica;LANZ[k]=e.lanz||{};if(e.plan)PLAN[k]=e.plan});MIO=c.mio||0;document.getElementById('t').hidden=!c.gestion;GOLES=c.goles;TANDA=!!c.tanda;ROJAS=c.rojas||[];ROJAS_TOTAL=ROJAS.slice();FIN=c.fin;ET=c.et||0;ESTADIO=c.estadio;ARBITRO=c.arbitro||'';RECINTO=c.local.nombre==='Casa Pía'?'Estádio Municipal de Rio Maior':c.recinto||'';if(FOTO)foto();else arrancar()});
  parent.postMessage({partido:'listo'},'*');
 }else arrancar();

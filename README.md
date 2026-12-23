@@ -44,6 +44,16 @@ Durante la simulación, la clasificación de la liga reutiliza la misma tabla y 
 
 La simulación se puede detener en cualquier momento y, al continuar, vuelve al calendario.
 
+## Notas de partido, microestadísticas y premios
+
+Cada partido calcula una nota individual de 4.0 a 10.0 partiendo de 6.5, usando goles, asistencias, tiros a puerta, pases completados, pérdidas, robos, paradas y tarjetas. En los partidos jugados en `paginas/partido.html` se instrumenta el motor real; en las simulaciones rápidas las estadísticas se derivan de los atributos, la posición, los minutos y el marcador.
+
+La temporada acumula las estadísticas y la media de cada jugador en `TEMP.sst`. Los amistosos muestran su nota en el resumen de ese partido, pero no suman en la ficha del jugador, en la media de competición ni en los premios. El resumen post-partido muestra solo la nota del encuentro; la media acumulada se usa para el Equipo del Torneo y los premios.
+
+El **Equipo del Torneo** se elige en formación 4-3-3 (1 POR, 4 DEF, 3 MED, 3 DEL) entre los jugadores que han disputado al menos el 50% de los partidos de su equipo. La vista usa el mismo campo táctico que Gestión del Equipo y fichas con cara, dorsal, nombre, posición, media, bandera y escudo. El jugador con la mejor media del once es el **MVP del Torneo**. Se guarda el histórico por temporada y los premios individuales en el historial del jugador.
+
+La pestaña `EQUIPO DEL TORNEO` está disponible en Primeira Liga, Liga Portugal 2, Taça de Portugal, Taça da Liga, Supertaça, Champions League, Europa League y Conference League.
+
 ## Estructura
 
 - `index.html`: juego completo.
