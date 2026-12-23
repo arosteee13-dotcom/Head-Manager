@@ -1,7 +1,7 @@
 {
   "name": "Head Manager",
   "short_name": "Head Manager",
-  "start_url": "./index.html",
+  "start_url": "../index.html",
   "display": "fullscreen",
   "background_color": "#0f1450",
   "theme_color": "#0f1450",
