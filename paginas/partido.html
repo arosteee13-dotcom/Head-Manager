@@ -2198,6 +2198,7 @@ function celebracion(){
     x.save();x.translate(p.x+Math.sin(p.g)*14,p.y);x.rotate(p.g);bloque(-9,-6,18,12*Math.abs(Math.cos(p.g*1.3))+2,p.c);x.restore()}
    x.fillStyle='#000a';x.fillRect(24,14,720,104);x.textAlign='center';x.fillStyle='#ffd84a';x.font='900 52px system-ui';x.fillText(c.titulo,384,66,690);
    x.fillStyle='#fff';x.font='700 32px system-ui';x.fillText(c.nombre+' campeón',384,104,690);
+   if(c.premio){x.fillStyle='#000a';x.fillRect(184,126,400,52);x.fillStyle='#ffd84a';x.font='800 32px system-ui';x.fillText(c.premio,384,163,380)}
    x.font='600 26px system-ui';x.fillStyle='#fffc';x.fillText('Toca para continuar',W/2,H-18);
    requestAnimationFrame(pinta)}
   requestAnimationFrame(pinta);

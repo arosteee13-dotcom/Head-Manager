@@ -43,6 +43,9 @@ body{display:flex;overflow:hidden}
  #stage{height:100vh}
  #panel{position:fixed;left:10px;top:10px;width:min(328px,calc(100vw - 20px));max-height:calc(100vh - 20px);border:1px solid rgba(255,255,255,.18);border-radius:16px;box-shadow:0 18px 60px rgba(0,0,0,.6)}
 }
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(68px,1fr));gap:6px}
+.chips .action{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px}
+.chips .action[aria-pressed="true"]{outline:2px solid #fff}
 </style>
 </head>
 <body>
@@ -63,6 +66,10 @@ body{display:flex;overflow:hidden}
  <button class="scene" type="button" data-scene="cornerGol" disabled><span class="n">8</span><span class="t">Córner: remate y gol</span><span class="go">›</span></button>
  <button class="scene" type="button" data-scene="cornerFuera" disabled><span class="n">9</span><span class="t">Córner: remate fuera</span><span class="go">›</span></button>
  <button class="scene" type="button" data-scene="cornerParada" disabled><span class="n">10</span><span class="t">Córner: remate y parada</span><span class="go">›</span></button>
+ <h2>Hora</h2>
+ <div class="chips" id="horas"></div>
+ <h2>El tiempo · <span id="parte"></span></h2>
+ <div class="chips" id="tiempos"></div>
  <div class="bottom">
   <button class="action" type="button" id="repeat" disabled>↻ Repetir</button>
   <button class="action" type="button" id="hide-panel">Ocultar panel</button>
@@ -73,6 +80,7 @@ body{display:flex;overflow:hidden}
 <button id="show-panel" type="button" hidden>☰ Escenas</button>
 <main id="stage" aria-label="Campo de fútbol"></main>
 
+<script src="../js/clima.js?v=5"></script>
 <script>
 (function(){
  const POS=['PO','LI','DFC','DFC','LD','MI','MC','MC','MD','DC','DC'];
@@ -92,12 +100,27 @@ body{display:flex;overflow:hidden}
   return {once:once,lanz:{pen:nombres[9],fk:nombres[7],ck:nombres[8],takers:[nombres[0],nombres[10],nombres[9]]},tactica:'4-4-2',plan:null,nombre:name,c1:c1,c2:c2,escudo:'',equipaciones:null};
  }
  function config(){
-  return {local:team('Puerto Azul',N0,AT0,'#2f4a8a','#bc3150',0),visitante:team('Real Sierra',N1,AT1,'#f4f5f8','#c8303a',4),estadio:'Laboratorio de escenas',arbitro:'Escenas',tanda:false,gestion:false,mio:0,recinto:'',fin:999,et:0,rojas:[],goles:[]};
+  return {local:team('Puerto Azul',N0,AT0,'#2f4a8a','#bc3150',0),visitante:team('Real Sierra',N1,AT1,'#f4f5f8','#c8303a',4),estadio:'Laboratorio de escenas',arbitro:'Escenas',tanda:false,gestion:false,mio:0,recinto:'',fin:999,et:0,rojas:[],goles:[],clima:{t:clima.t,h:clima.h,g:grados(clima.t),v:tipo(clima.t),s:null}};
  }
  const panel=document.getElementById('panel'),stage=document.getElementById('stage'),showPanel=document.getElementById('show-panel');
  const status=document.getElementById('status'),repeat=document.getElementById('repeat');
  const scenes=document.querySelectorAll('[data-scene]');
- let iframe=null,configured=false,current='',autoTimer=null;
+ let iframe=null,configured=false,current='',autoTimer=null,carga=0;
+ const clima={t:'sol',h:'dia'},HORAS=['dia','tar','noc'],TIEMPOS=['sol','nub','llu','nie'];
+ const grados=t=>Math.max(t==='llu'?2:-9,{sol:22,nub:15,llu:9,nie:0}[t]+(clima.h==='noc'?-3:clima.h==='dia'?2:0));
+ const tipo=t=>t==='sol'&&clima.h==='noc'?'des':t;
+ function pintarClima(){
+  const chip=(k,v,html)=>'<button class="action" type="button" data-k="'+k+'" data-v="'+v+'" aria-pressed="'+(clima[k]===v)+'">'+html+'</button>';
+  document.getElementById('horas').innerHTML=HORAS.map(h=>chip('h',h,CLIMAHORA[h])).join('');
+  document.getElementById('tiempos').innerHTML=TIEMPOS.map(t=>chip('t',t,CLIMAICO(tipo(t),24)+'<span>'+CLIMANOMBRE[tipo(t)]+'</span><b>'+grados(t)+'°</b>')).join('');
+  document.getElementById('parte').textContent=CLIMANOMBRE[tipo(clima.t)]+', '+grados(clima.t)+' °C';
+ }
+ function cargar(){configured=false;if(autoTimer){clearTimeout(autoTimer);autoTimer=null}iframe.src='partido.html?v=11&r='+(++carga)+'#juego'}
+ document.getElementById('panel').addEventListener('click',function(e){
+  const b=e.target.closest('[data-k]');if(!b||clima[b.dataset.k]===b.dataset.v)return;
+  clima[b.dataset.k]=b.dataset.v;pintarClima();setStatus('Cambiando el campo…');cargar();
+ });
+ pintarClima();
  function markActive(key){scenes.forEach(function(b){b.classList.toggle('on',b.dataset.scene===key);b.setAttribute('aria-current',b.dataset.scene===key?'true':'false')})}
  function setStatus(html){status.innerHTML=html}
  function enableButtons(){scenes.forEach(function(b){b.disabled=false});repeat.disabled=false}
@@ -121,7 +144,7 @@ body{display:flex;overflow:hidden}
    iframe.contentWindow.postMessage({config:config()},'*');
    enableButtons();
    setStatus('Preparando la primera escena…');
-   autoTimer=setTimeout(function(){if(!current)sendScene('salida')},260);
+   autoTimer=setTimeout(function(){sendScene(current||'salida')},260);
   }else if(d.partido==='escena'){
    current=d.nombre||current;markActive(current);
    setStatus('Reproduciendo: <b>'+(d.label||current)+'</b>');
@@ -130,7 +153,7 @@ body{display:flex;overflow:hidden}
   }
  });
  stage.appendChild(iframe);
- iframe.src='partido.html?v=11#juego';
+ cargar();
 })();
 </script>
 </body>
