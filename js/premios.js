@@ -2,7 +2,7 @@
    Se deciden al cerrar la temporada y se guardan en TEMP.ind. */
 (function(){
 var TROF=[['bal','Balón de Oro'],['bota','Bota de Oro'],['boy','Golden Boy'],['yas','Trofeo Yashin'],['dt','Mejor Entrenador'],['puskas','Premio Puskás']];
-var COMPS=[['li1','Liga Portugal'],['li2','Liga Portugal 2'],['ucl','Champions'],['uel','Europa League'],['uecl','Conference']];
+var COMPS=[['li1','Liga Portugal'],['li2','Liga Portugal 2'],['li3','Premier League'],['ucl','Champions'],['uel','Europa League'],['uecl','Conference']];
 var TIPO={falta:'Falta directa',lejano:'Disparo lejano',vaselina:'Vaselina',cabeza:'Cabezazo',jugada:'Jugada colectiva'};
 function ico(k,w){return TROFEOS.svg(k,w)}
 
@@ -52,15 +52,15 @@ function candidatos(){
  var J=extranjeros(suma);
  function fila(team,name){var k=team+'|'+name;if(J[k])return J[k];var p=ficha(team,name);if(!p)return null;
   return J[k]={team:team,p:p,pais:'PT',x:1.5,lg:0,g:0,a:0,pj:0,r:0}}
- var portugues={};[1,2].forEach(function(d){((window.PVD||{})[d]||[]).forEach(function(t){portugues[t[0]]=d})});
- var mia=window.CTEAM&&CTEAM.seg?'li2':'li1',goles=window.GOLES||{};
+ var portugues={};[1,2,3].forEach(function(d){((window.PVD||{})[d]||[]).forEach(function(t){portugues[t[0]]=d})});
+ var mia=window.LIGAKEY?LIGAKEY():'li1',goles=window.GOLES||{};
  Object.keys(IC).forEach(function(comp){
-  var liga=comp==='li1'||comp==='li2';
+  var liga=comp==='li1'||comp==='li2'||comp==='li3';
   IC[comp].forEach(function(z){
    var r=fila(z[0],z[1]);if(!r)return;
    var pj=z[2],g=z[3],a=z[4],n=z[5];
    if(n){r.r=(r.r*r.pj+n*pj)/(r.pj+pj)}r.pj+=pj;r.g+=g;r.a+=a;
-   if(liga&&portugues[z[0]]){r.lg+=g;r.x=comp==='li1'?1.5:1}
+   if(liga&&portugues[z[0]]){r.lg+=g;r.x=comp==='li3'?2:comp==='li1'?1.5:1}
   });
  });
  /* en tu liga, los goles son los de la pantalla de Goleadores */
