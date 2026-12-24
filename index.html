@@ -2619,6 +2619,357 @@ var LENSQ=[
 LENSQ=benchSel(sortSquad(LENSQ),PBN,1);
 LENSQ.forEach(function(p){p[7]=STR(+p[8])});
 SQUADS['RC Lens']=Object.assign({},SQUADS.Benfica,{sq:LENSQ});
+/* plantilla de Sparta Praha (4-3-3), datos del usuario */
+var SPASQ=[
+["1","HU",0,"K. Hegyi","PO","#fec2a5",["61","58","","","25","59"],0,60,"",0,23,70,{"pelo":"tupe","barba":"ninguna","piel":"melocoton_claro","peloColor":"negro","barbaColor":"negro"}],
+["2","SK",0,"Jakub Surovčík","PO","#fec2a5",["69","66","","","32","67"],0,69,"",0,24,76,{"pelo":"tupe","barba":"perilla","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["3","NO",0,"Tobias Guddal","DF","#fec2a5",["69","36","51","68","77",""],0,70,"",0,23,79,{"pelo":"tupe","barba":"ninguna","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["4","EC",0,"John Mercado","EI","#7d4e37",["87","69","66","37","71",""],0,73,"MI",0,24,79,{"pelo":"afrofade","barba":"ninguna","piel":"oscuro","peloColor":"negro","barbaColor":"negro"}],
+["5","NG",0,"E. Uchenna","DF","#7d4e37",["68","44","56","70","75",""],0,71,"",0,22,77,{"pelo":"rastas","barba":"perilla","piel":"oscuro","peloColor":"negro","barbaColor":"negro"}],
+["6","CZ",0,"Adam Ševínský","DF","#fec2a5",["73","43","58","73","71",""],0,71,"",0,22,78,{"pelo":"tupe","barba":"ninguna","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["7","CZ",0,"Jakub Martinec","DF","#fec2a5",["54","23","43","69","72",""],0,68,"",0,28,70,{"pelo":"hacia_atras","barba":"barba","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["8","CZ",0,"Matyáš Vojta","DC","#fec2a5",["65","65","55","28","71",""],0,66,"",0,22,76,{"pelo":"tupe","barba":"ninguna","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["9","CZ",0,"Hugo Sochůrek","MC","#fec2a5",["75","57","63","61","59",""],0,66,"MCD",0,18,81,{"pelo":"crew","barba":"ninguna","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["10","CZ",0,"Ondrej Penxa","EI","#fec2a5",["62","58","52","23","56",""],0,56,"MI",0,19,66,{"pelo":"tupe","barba":"ninguna","piel":"melocoton_claro","peloColor":"rubio_oscuro_sucio","barbaColor":"rubio_oscuro_sucio"}],
+["11","GM",0,"E. Singhateh","EI","#7d4e37",["78","59","56","24","53",""],0,62,"MI",0,22,68,{"pelo":"rapado","barba":"ninguna","piel":"oscuro","peloColor":"negro","barbaColor":"negro"}],
+["12","HU",0,"V. Vitályos","LI","#fec2a5",["72","30","51","56","64",""],0,63,"",0,18,71,{"pelo":"ondulado_medio","barba":"ninguna","piel":"melocoton_claro","peloColor":"rubio_oscuro_sucio","barbaColor":"rubio_oscuro_sucio"}],
+["13","CZ",0,"Jaroslav Zelený","DF","#fee1cd",["71","62","71","72","74",""],0,73,"LI",0,33,74,{"pelo":"tupe","barba":"ninguna","piel":"muy_claro","peloColor":"rubio_oscuro_sucio","barbaColor":"rubio_oscuro_sucio"}],
+["14","CZ",0,"Pavel Kadeřábek","LD","#fec2a5",["63","47","71","71","75",""],0,74,"MD",0,34,80,{"pelo":"crew","barba":"perilla","piel":"melocoton_claro","peloColor":"rubio_oscuro_sucio","barbaColor":"rubio_oscuro_sucio"}],
+["15","BE",0,"Elias Cobbaut","DF","#fec2a5",["62","40","65","68","73",""],0,69,"LI",0,28,73,{"pelo":"tupe","barba":"barba","piel":"melocoton_claro","peloColor":"negro","barbaColor":"negro"}],
+["16","CZ",0,"Roman Macek","MC","#fec2a5",["60","55","67","60","63",""],0,67,"MD",0,29,68,{"pelo":"flequillo","barba":"ninguna","piel":"melocoton_claro","peloColor":"rubio_oscuro_sucio","barbaColor":"rubio_oscuro_sucio"}],
+["17","DK",0,"M. Andersen","MC","#fec2a5",["72","60","68","61","76",""],0,69,"MCD",0,27,72,{"pelo":"ondulado_medio","barba":"ninguna","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["18","SCO",0,"Andy Irving","MC","#fec2a5",["57","67","73","65","73",""],0,72,"MCO",0,26,74,{"pelo":"tupe","barba":"barba","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["19","NL",0,"Ki-Jana Hoever","LD","#e3a078",["72","55","67","67","70",""],0,71,"MD",0,24,75,{"pelo":"tupe","barba":"perilla","piel":"medio_calido","peloColor":"negro","barbaColor":"negro"}],
+["20","FR",0,"Loïc Mbe Soh","DF","#7d4e37",["56","29","48","66","76",""],0,68,"",0,25,75,{"pelo":"afro_corto","barba":"perilla","piel":"oscuro","peloColor":"negro","barbaColor":"negro"}],
+["21","GQ",0,"Santiago Eneme","MCO","#7d4e37",["71","57","65","58","64",""],0,67,"MC",0,25,72,{"pelo":"rastas","barba":"perilla","piel":"oscuro","peloColor":"negro","barbaColor":"negro"}],
+["22","CZ",0,"Adam Karabec","MD","#fec2a5",["70","70","75","38","64",""],0,75,"ED",0,22,81,{"pelo":"texturizado_corto","barba":"perilla","piel":"melocoton_claro","peloColor":"rubio_oscuro_sucio","barbaColor":"rubio_oscuro_sucio"}],
+["23","PE",0,"Joao Grimaldo","ED","#e3a078",["75","67","64","36","59",""],0,69,"EI",0,23,78,{"pelo":"tupe","barba":"ninguna","piel":"medio_calido","peloColor":"negro","barbaColor":"negro"}],
+["24","NO",0,"Jonatan Braut Brunes","DC","#fee1cd",["78","74","57","37","78",""],0,75,"",0,25,78,{"pelo":"tupe","barba":"perilla","piel":"muy_claro","peloColor":"rubio_platino","barbaColor":"rubio_platino"}],
+["25","NO",0,"S. Mannsverk","MCD","#fee1cd",["60","58","66","64","74",""],0,69,"MC",0,24,77,{"pelo":"tupe","barba":"ninguna","piel":"muy_claro","peloColor":"rubio_oscuro_sucio","barbaColor":"rubio_oscuro_sucio"}],
+["26","CZ",0,"Matěj Ryneš","MI","#fec2a5",["77","69","72","67","76",""],0,73,"LI",0,25,76,{"pelo":"tupe","barba":"perilla","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["27","CZ",0,"M. Suchomel","LD","#fec2a5",["72","52","61","65","76",""],0,68,"MD",0,23,74,{"pelo":"tupe","barba":"perilla","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["28","CZ",0,"Matěj Jurásek","MD","#fec2a5",["77","67","65","53","63",""],0,69,"ED",0,22,75,{"pelo":"tupe","barba":"ninguna","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["29","CZ",0,"Patrik Vydra","MCD","#fec2a5",["69","68","70","71","80",""],0,74,"DF",0,23,80,{"pelo":"crew","barba":"perilla","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["30","CR",0,"J. Alcócer","MI","#bc825e",["72","62","62","24","61",""],0,69,"MCO",0,21,81,{"pelo":"afro_corto","barba":"ninguna","piel":"moreno","peloColor":"negro","barbaColor":"negro"}]];
+SPASQ=benchSel(sortSquad(SPASQ,['PO','LI','DF','DF','LD','MCD','MC','MCO','EI','ED','DC']),PBN,1);
+SPASQ.forEach(function(p){p[7]=STR(+p[8])});
+SQUADS['Sparta Praha']=Object.assign({},SQUADS['FC Porto'],{sq:SPASQ});
+/* plantillas de Celtic y Olympiacos (4-2-3-1), datos del usuario */
+var CTCSQ=[
+["1","EN",0,"Sam Johnstone","PO","#fec2a5",["73","71","","","41","73"],0,73,"",0,33,78,{"pelo":"crew","barba":"perilla","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["2","SCO",0,"Ross Doohan","PO","#fec2a5",["61","58","","","61","60"],0,61,"",0,28,64,{"pelo":"tupe","barba":"perilla","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["3","FI",0,"Viljami Sinisalo","PO","#fee1cd",["71","69","","","27","69"],0,71,"",0,24,77,{"pelo":"crew","barba":"ninguna","piel":"muy_claro","peloColor":"rubio_oscuro_sucio","barbaColor":"rubio_oscuro_sucio"}],
+["4","SCO",0,"Colby Donovan","LD","#fec2a5",["73","48","61","64","69",""],0,68,"MD",0,19,83,{"pelo":"tupe","barba":"ninguna","piel":"melocoton_claro","peloColor":"negro","barbaColor":"negro"}],
+["5","EN",0,"Shumaira Mheuka","DC","#7d4e37",["73","65","51","31","63",""],0,66,"",0,18,84,{"pelo":"rastas","barba":"ninguna","piel":"oscuro","peloColor":"negro","barbaColor":"negro"}],
+["6","EN",0,"Callum Osmand","EI","#fec2a5",["76","68","60","23","57",""],0,68,"DC",0,20,83,{"pelo":"tupe","barba":"ninguna","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["7","NL",0,"J. van den Berg","MC","#fec2a5",["67","60","65","60","70",""],0,65,"MCO",0,19,81,{"pelo":"ondulado_medio","barba":"ninguna","piel":"melocoton_claro","peloColor":"rubio_oscuro_sucio","barbaColor":"rubio_oscuro_sucio"}],
+["8","CO",0,"Camilo Durán","EI","#e3a078",["80","74","66","38","68",""],0,73,"ED",0,24,80,{"pelo":"tupe","barba":"perilla","piel":"medio_calido","peloColor":"castano_oscuro","barbaColor":"castano_oscuro"}],
+["9","EN",0,"Landon Emenalo","LI","#7d4e37",["73","41","56","62","59",""],0,64,"DF",0,18,79,{"pelo":"afro_corto","barba":"ninguna","piel":"oscuro","peloColor":"negro","barbaColor":"negro"}],
+["10","EN",0,"Alex Oxlade-Chamberlain","MC","#bc825e",["71","73","73","67","69",""],0,73,"MCD",0,32,81,{"pelo":"afro_corto","barba":"barba","piel":"moreno","peloColor":"negro","barbaColor":"negro"}],
+["11","SCO",0,"James Forrest","ED","#fec2a5",["74","69","69","49","52",""],0,72,"MD",0,34,77,{"pelo":"tupe","barba":"barba","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["12","SCO",0,"Callum McGregor","MCD","#fee1cd",["74","74","74","71","77",""],0,77,"MC",0,33,79,{"pelo":"tupe","barba":"ninguna","piel":"muy_claro","peloColor":"rubio_oscuro_sucio","barbaColor":"rubio_oscuro_sucio"}],
+["13","SCO",0,"Kieran Tierney","LI","#fec2a5",["76","61","75","75","72",""],0,77,"DF",0,29,81,{"pelo":"tupe","barba":"ninguna","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["14","US",0,"Cameron Carter-Vickers","DF","#bc825e",["77","33","59","77","84",""],0,78,"",0,28,80,{"pelo":"rapado","barba":"barba","piel":"moreno","peloColor":"negro","barbaColor":"negro"}],
+["15","SCO",0,"Anthony Ralston","LD","#fec2a5",["76","59","68","64","78",""],0,70,"DF",0,27,71,{"pelo":"hacia_atras","barba":"barba","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["16","PT",0,"Jota","EI","#e3a078",["83","72","72","37","57",""],0,76,"ED",0,27,78,{"pelo":"ondulado_medio","barba":"perilla","piel":"medio_calido","peloColor":"negro","barbaColor":"negro"}],
+["17","CH",0,"Jordan Lotomba","LD","#7d4e37",["71","48","65","72","69",""],0,73,"LI",0,27,76,{"pelo":"rapado","barba":"perilla","piel":"oscuro","peloColor":"negro","barbaColor":"negro"}],
+["18","US",0,"Auston Trusty","DF","#bc825e",["76","47","56","72","82",""],0,74,"",0,27,77,{"pelo":"rapado","barba":"perilla","piel":"moreno","peloColor":"negro","barbaColor":"negro"}],
+["19","DK",0,"Kasper Høgh","DC","#fec2a5",["82","71","57","33","83",""],0,73,"",0,25,79,{"pelo":"ondulado_medio","barba":"barba","piel":"melocoton_claro","peloColor":"rubio_oscuro_sucio","barbaColor":"rubio_oscuro_sucio"}],
+["20","SE",0,"Benjamin Nygren","MC","#fec2a5",["73","75","76","63","73",""],0,75,"MCO",0,24,80,{"pelo":"ondulado_medio","barba":"perilla","piel":"melocoton_claro","peloColor":"rubio_oscuro_sucio","barbaColor":"rubio_oscuro_sucio"}],
+["21","EG",0,"Haissem Hassan","ED","#bc825e",["91","61","64","26","57",""],0,73,"MD",0,24,79,{"pelo":"crew","barba":"perilla","piel":"moreno","peloColor":"rubio_platino","barbaColor":"rubio_platino"}],
+["22","IE",0,"Liam Scales","DF","#fee1cd",["66","56","66","74","83",""],0,75,"LI",0,27,77,{"pelo":"tupe","barba":"barba","piel":"muy_claro","peloColor":"rubio_oscuro_sucio","barbaColor":"rubio_oscuro_sucio"}],
+["23","CA",0,"Alistair Johnston","LD","#fee1cd",["82","59","73","73","80",""],0,78,"MD",0,27,79,{"pelo":"tupe","barba":"ninguna","piel":"muy_claro","peloColor":"rubio_oscuro_sucio","barbaColor":"rubio_oscuro_sucio"}],
+["24","TN",0,"Sebastian Tounekti","EI","#e3a078",["83","64","65","24","62",""],0,71,"MI",0,23,77,{"pelo":"texturizado_corto","barba":"perilla","piel":"medio_calido","peloColor":"negro","barbaColor":"negro"}],
+["25","DK",0,"O. Sørensen","MC","#fee1cd",["70","67","68","68","73",""],0,72,"MCO",0,24,76,{"pelo":"texturizado_corto","barba":"ninguna","piel":"muy_claro","peloColor":"rubio_platino","barbaColor":"rubio_platino"}],
+["26","KR",0,"Yang Hyun Jun","ED","#fec2a5",["82","70","69","40","69",""],0,73,"EI",0,24,79,{"pelo":"flequillo","barba":"ninguna","piel":"melocoton_claro","peloColor":"negro","barbaColor":"negro"}],
+["27","SCO",0,"Luke McCowan","MC","#fec2a5",["74","72","72","63","66",""],0,72,"MCO",0,28,73,{"pelo":"tupe","barba":"perilla","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["28","SCO",0,"Dane Murray","DF","#e3a078",["64","34","56","68","59",""],0,67,"",0,23,75,{"pelo":"tupe","barba":"ninguna","piel":"medio_calido","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["29","DE",0,"Mika Baur","MC","#fec2a5",["76","58","68","58","52",""],0,72,"EI",0,21,81,{"pelo":"ondulado_medio","barba":"perilla","piel":"melocoton_claro","peloColor":"castano_oscuro","barbaColor":"castano_oscuro"}]];
+CTCSQ=benchSel(sortSquad(CTCSQ,['PO','LI','DF','DF','LD','MCD','MCD','MI','MCO','MD','DC']),PBN,1);
+CTCSQ.forEach(function(p){p[7]=STR(+p[8])});
+// Jota (76) al extremo izquierdo en lugar de Tounekti
+(function(q){var f=function(n){return q.findIndex(function(p){return p[3]==n})},i=f('Sebastian Tounekti'),j=f('Jota'),a=q[i],b=q[j];a[4]=a[10]||'EI';b[10]=b[4];b[4]='MI';q[i]=b;q[j]=a})(CTCSQ);
+SQUADS['Celtic']=Object.assign({},SQUADS['Benfica'],{sq:CTCSQ});
+var OLYSQ=[
+["1","ME",0,"Balša Popović","PO","#fec2a5",["69","67","","","31","68"],0,68,"",0,26,72,{"pelo":"crew","barba":"perilla","piel":"melocoton_claro","peloColor":"castano_oscuro","barbaColor":"castano_oscuro"}],
+["2","GR",0,"D. Stournaras","PO","#e3a078",["65","64","","","38","65"],0,64,"",0,25,69,{"pelo":"tupe","barba":"perilla","piel":"medio_calido","peloColor":"negro","barbaColor":"negro"}],
+["3","DE",0,"Stefan Ortega","PO","#fec2a5",["75","77","","","45","80"],0,79,"",0,33,81,{"pelo":"tupe","barba":"perilla","piel":"melocoton_claro","peloColor":"negro","barbaColor":"negro"}],
+["4","GR",0,"T. Bakoulas","MCD","#fec2a5",["66","57","55","59","67",""],0,64,"MC",0,21,77,{"pelo":"hacia_atras","barba":"ninguna","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["5","AR",0,"L. Scipioni","MCD","#fec2a5",["63","55","59","65","72",""],0,68,"MC",0,21,77,{"pelo":"tupe_lado","barba":"ninguna","piel":"melocoton_claro","peloColor":"negro","barbaColor":"negro"}],
+["6","MX",0,"A. González","DC","#fec2a5",["72","72","52","33","58",""],0,74,"",0,23,82,{"pelo":"tupe","barba":"ninguna","piel":"melocoton_claro","peloColor":"negro","barbaColor":"negro"}],
+["7","GR",0,"Christos Filis","MCD","#fec2a5",["60","50","59","57","64",""],0,61,"MC",0,19,76,{"pelo":"tupe","barba":"perilla","piel":"melocoton_claro","peloColor":"castano_oscuro","barbaColor":"castano_oscuro"}],
+["8","CH",0,"Remo Freuler","MCD","#fec2a5",["48","72","77","78","71",""],0,81,"MC",0,34,82,{"pelo":"tupe","barba":"barba","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["9","GR",0,"Kostas Fortounis","MCO","#e3a078",["73","79","84","44","71",""],0,82,"MI",0,33,83,{"pelo":"tupe","barba":"barba","piel":"medio_calido","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["10","GR",0,"Manolis Saliakas","LD","#e3a078",["70","58","69","66","67",""],0,72,"MD",0,29,73,{"pelo":"crew","barba":"perilla","piel":"medio_calido","peloColor":"negro","barbaColor":"negro"}],
+["11","PT",0,"Gelson Martins","MD","#7d4e37",["87","69","71","51","64",""],0,77,"MI",0,31,82,{"pelo":"rastas","barba":"perilla","piel":"oscuro","peloColor":"negro","barbaColor":"negro"}],
+["12","JM",0,"Leon Bailey","MD","#bc825e",["86","73","73","38","58",""],0,77,"ED",0,28,82,{"pelo":"trenzas","barba":"barba","piel":"moreno","peloColor":"negro","barbaColor":"negro"}],
+["13","TR",0,"Yusuf Yazıcı","MCO","#fec2a5",["62","75","76","46","68",""],0,74,"MD",0,29,78,{"pelo":"hacia_atras","barba":"barba","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["14","GR",0,"Panagiotis Retsos","DF","#fec2a5",["74","38","64","77","81",""],0,78,"",0,27,79,{"pelo":"tupe","barba":"perilla","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["15","UA",0,"Roman Yaremchuk","DC","#fec2a5",["70","75","69","45","75",""],0,75,"",0,30,77,{"pelo":"tupe","barba":"barba","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["16","NO",0,"Marcus Pedersen","LD","#fec2a5",["88","49","69","65","66",""],0,73,"MD",0,25,75,{"pelo":"tupe","barba":"ninguna","piel":"melocoton_claro","peloColor":"rubio_oscuro_sucio","barbaColor":"rubio_oscuro_sucio"}],
+["17","MA",0,"Ayoub El Kaabi","DC","#bc825e",["82","81","62","46","77",""],0,80,"",0,33,80,{"pelo":"rapado","barba":"barba","piel":"moreno","peloColor":"negro","barbaColor":"negro"}],
+["18","PT",0,"Chiquinho","MCO","#e3a078",["73","75","77","67","70",""],0,77,"MD",0,30,78,{"pelo":"tupe","barba":"perilla","piel":"medio_calido","peloColor":"negro","barbaColor":"negro"}],
+["19","TD",0,"M. Mouandilmadji","DC","#7d4e37",["74","72","53","32","81",""],0,71,"",0,28,73,{"pelo":"rapado","barba":"ninguna","piel":"oscuro","peloColor":"negro","barbaColor":"negro"}],
+["20","AM",0,"Nair Tiknizyan","LI","#fec2a5",["76","59","65","70","69",""],0,74,"MI",0,27,76,{"pelo":"ondulado","barba":"barba","piel":"melocoton_claro","peloColor":"negro","barbaColor":"negro"}],
+["21","AO",0,"David Carmo","DF","#bc825e",["55","39","58","74","78",""],0,73,"",0,26,77,{"pelo":"rapado","barba":"perilla","piel":"moreno","peloColor":"negro","barbaColor":"negro"}],
+["22","AR",0,"Santiago Hezze","MCD","#fec2a5",["71","59","68","78","82",""],0,79,"MC",0,24,83,{"pelo":"tupe","barba":"perilla","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["23","IT",0,"Lorenzo Pirola","DF","#fec2a5",["69","45","61","77","76",""],0,77,"LI",0,24,83,{"pelo":"crew","barba":"perilla","piel":"melocoton_claro","peloColor":"castano_oscuro","barbaColor":"castano_oscuro"}],
+["24","PT",0,"Jota Silva","MI","#fec2a5",["79","72","69","46","72",""],0,75,"MD",0,26,77,{"pelo":"hacia_atras","barba":"barba","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["25","BR",0,"Clayton","DC","#bc825e",["73","75","66","37","77",""],0,74,"",0,27,76,{"pelo":"rapado","barba":"perilla","piel":"moreno","peloColor":"castano_oscuro","barbaColor":"castano_oscuro"}],
+["26","PT",0,"Gustavo Sá","MCO","#fec2a5",["75","70","75","70","75",""],0,75,"MC",0,21,83,{"pelo":"ondulado_medio","barba":"ninguna","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["27","NG",0,"Bruno Onyemaechi","LI","#7d4e37",["80","47","63","68","72",""],0,71,"MI",0,27,72,{"pelo":"rastas","barba":"ninguna","piel":"oscuro","peloColor":"negro","barbaColor":"negro"}],
+["28","ES",0,"Joel Roca","EI","#fec2a5",["83","66","66","45","63",""],0,73,"MI",0,21,80,{"pelo":"ondulado","barba":"perilla","piel":"melocoton_claro","peloColor":"castano_oscuro","barbaColor":"castano_oscuro"}],
+["29","CO",0,"Gustavo Puerta","MCD","#e3a078",["67","64","73","69","75",""],0,74,"MC",0,22,83,{"pelo":"tupe","barba":"perilla","piel":"medio_calido","peloColor":"negro","barbaColor":"negro"}],
+["30","BA",0,"Z. Smajlović","DF","#fec2a5",["66","42","55","69","78",""],0,70,"",0,22,80,{"pelo":"tupe","barba":"perilla","piel":"melocoton_claro","peloColor":"castano_oscuro","barbaColor":"castano_oscuro"}]];
+OLYSQ=benchSel(sortSquad(OLYSQ,['PO','LI','DF','DF','LD','MCD','MCD','MI','MCO','MD','DC']),PBN,1);
+OLYSQ.forEach(function(p){p[7]=STR(+p[8])});
+SQUADS['Olympiacos']=Object.assign({},SQUADS['Benfica'],{sq:OLYSQ});
+/* plantilla de Viktoria Plzeň (3-4-1-2), datos del usuario */
+var PLZSQ=[
+["1","AT",0,"F. Wiegele","PO","#fec2a5",["71","73","","","28","70"],0,72,"",0,25,76,{"pelo":"tupe","barba":"ninguna","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["2","SK",0,"Dominik Ťapaj","PO","#fec2a5",["54","56","","","28","54"],0,57,"",0,22,67,{"pelo":"tupe","barba":"perilla","piel":"melocoton_claro","peloColor":"rubio_oscuro_sucio","barbaColor":"rubio_oscuro_sucio"}],
+["3","SK",0,"Marián Tvrdoň","PO","#fec2a5",["72","65","","","30","69"],0,68,"",0,31,68,{"pelo":"tupe","barba":"perilla","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["4","CZ",0,"Viktor Baier","PO","#fec2a5",["66","64","","","18","66"],0,66,"",0,21,76,{"pelo":"tupe","barba":"ninguna","piel":"melocoton_claro","peloColor":"castano_oscuro","barbaColor":"castano_oscuro"}],
+["5","CZ",0,"Lukáš Červ","MCD","#fee1cd",["69","69","67","72","81",""],0,75,"MC",0,25,79,{"pelo":"tupe","barba":"ninguna","piel":"muy_claro","peloColor":"rubio_oscuro_sucio","barbaColor":"rubio_oscuro_sucio"}],
+["6","CZ",0,"C. Kabongo","DC","#bc825e",["68","68","57","25","69",""],0,67,"",0,22,77,{"pelo":"afro_corto","barba":"ninguna","piel":"moreno","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["7","CZ",0,"Filip Prebsl","DF","#fec2a5",["70","46","67","66","74",""],0,68,"MC",0,23,73,{"pelo":"tupe","barba":"barba","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["8","CZ",0,"Alexandr Sojka","MC","#fec2a5",["69","61","66","67","69",""],0,68,"MCO",0,23,76,{"pelo":"tupe","barba":"ninguna","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["9","CZ",0,"J. Maxim Panoš","MCO","#fec2a5",["75","54","65","24","53",""],0,67,"ED",0,18,80,{"pelo":"crew","barba":"ninguna","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["10","GH",0,"Prince Kwabena Adu","DC","#7d4e37",["73","71","58","30","69",""],0,72,"",0,22,77,{"pelo":"rastas","barba":"ninguna","piel":"oscuro","peloColor":"negro","barbaColor":"negro"}],
+["11","BA",0,"Amar Memić","MD","#fec2a5",["89","69","71","62","68",""],0,75,"MI",0,25,77,{"pelo":"tupe","barba":"perilla","piel":"melocoton_claro","peloColor":"rubio_oscuro_sucio","barbaColor":"rubio_oscuro_sucio"}],
+["12","IQ",0,"Merchas Doski","LI","#e3a078",["75","54","68","66","68",""],0,71,"MI",0,26,73,{"pelo":"hacia_atras","barba":"barba","piel":"medio_calido","peloColor":"negro","barbaColor":"negro"}],
+["13","CZ",0,"Tomáš Ladra","MCO","#fec2a5",["74","71","74","52","66",""],0,74,"MC",0,29,74,{"pelo":"tupe","barba":"barba","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["14","CZ",0,"Karel Spáčil","DF","#fee1cd",["67","56","62","72","73",""],0,71,"LI",0,23,78,{"pelo":"rapado","barba":"ninguna","piel":"muy_claro","peloColor":"rubio_oscuro_sucio","barbaColor":"rubio_oscuro_sucio"}],
+["15","CZ",0,"Denis Višinský","EI","#fec2a5",["76","71","69","49","64",""],0,72,"MCO",0,23,77,{"pelo":"tupe","barba":"ninguna","piel":"melocoton_claro","peloColor":"rubio_oscuro_sucio","barbaColor":"rubio_oscuro_sucio"}],
+["16","NG",0,"S. Fago Lawal","DC","#7d4e37",["85","65","53","43","68",""],0,66,"EI",0,23,73,{"pelo":"rapado","barba":"ninguna","piel":"oscuro","peloColor":"negro","barbaColor":"negro"}],
+["17","CZ",0,"S. Bohac","MC","#fec2a5",["62","49","57","49","56",""],0,60,"MCD",0,23,67,{"pelo":"tupe","barba":"perilla","piel":"melocoton_claro","peloColor":"rubio_platino","barbaColor":"rubio_platino"}],
+["18","GM",0,"Baboucarr Faal","DC","#7d4e37",["51","55","41","25","62",""],0,54,"",0,23,61,{"pelo":"rapado","barba":"ninguna","piel":"oscuro","peloColor":"negro","barbaColor":"negro"}],
+["19","RS",0,"Stefan Pirgić","MC","#fec2a5",["65","58","57","55","62",""],0,63,"MCD",0,23,71,{"pelo":"crew","barba":"perilla","piel":"melocoton_claro","peloColor":"castano_oscuro","barbaColor":"castano_oscuro"}],
+["20","GN",0,"Mohamed Toure","DC","#7d4e37",["61","56","40","22","58",""],0,56,"",0,20,68,{"pelo":"afro_corto","barba":"ninguna","piel":"oscuro","peloColor":"negro","barbaColor":"negro"}],
+["21","SK",0,"T. Pališcák","DF","#fec2a5",["64","29","39","57","64",""],0,58,"",0,18,75,{"pelo":"tupe","barba":"ninguna","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["22","CZ",0,"Matěj Vydra","DC","#fec2a5",["76","72","68","37","69",""],0,74,"MCO",0,34,75,{"pelo":"crew","barba":"perilla","piel":"melocoton_claro","peloColor":"rubio_oscuro_sucio","barbaColor":"rubio_oscuro_sucio"}],
+["23","SK",0,"Denis Vavro","DF","#fee1cd",["68","59","58","76","81",""],0,76,"",0,30,78,{"pelo":"rapado","barba":"ninguna","piel":"muy_claro","peloColor":"rubio_oscuro_sucio","barbaColor":"rubio_oscuro_sucio"}],
+["24","SK",0,"Patrik Hrošovský","MC","#fec2a5",["60","76","76","71","71",""],0,77,"MCO",0,34,77,{"pelo":"hacia_atras","barba":"barba","piel":"melocoton_claro","peloColor":"rubio_oscuro_sucio","barbaColor":"rubio_oscuro_sucio"}],
+["25","FR",0,"Cheick Souaré","MI","#7d4e37",["76","67","73","67","71",""],0,74,"EI",0,23,78,{"pelo":"rapado","barba":"perilla","piel":"oscuro","peloColor":"negro","barbaColor":"negro"}],
+["26","CZ",0,"Václav Jemelka","DF","#fee1cd",["66","49","65","76","78",""],0,76,"LI",0,31,76,{"pelo":"rapado","barba":"perilla","piel":"muy_claro","peloColor":"rubio_oscuro_sucio","barbaColor":"rubio_oscuro_sucio"}],
+["27","CZ",0,"Adam Gabriel","LD","#fec2a5",["83","41","56","60","68",""],0,65,"MD",0,25,70,{"pelo":"crew","barba":"perilla","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["28","LR",0,"Sampson Dweh","DF","#7d4e37",["73","34","62","76","76",""],0,76,"LD",0,24,80,{"pelo":"rapado","barba":"perilla","piel":"oscuro","peloColor":"negro","barbaColor":"negro"}],
+["29","CZ",0,"Jan Paluska","DF","#fec2a5",["68","33","52","67","69",""],0,67,"",0,21,74,{"pelo":"flequillo","barba":"ninguna","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}]];
+PLZSQ=benchSel(sortSquad(PLZSQ,['PO','DF','DF','DF','MI','MCD','MC','MD','MCO','DC','DC']),PBN,1);
+PLZSQ.forEach(function(p){p[7]=STR(+p[8])});
+SQUADS['Viktoria Plzeň']=Object.assign({},SQUADS['Sporting Braga'],{sq:PLZSQ,f:'3-4-1-2',LN:[4,5,2],POS:[[651,746],[443,631],[651,630],[859,631],[330,480],[540,505],[770,505],[975,480],[651,390],[524,268],[778,268]],SL:[['PO'],['DF'],['DF'],['DF'],['MI','EI','LI'],['MCD','MC'],['MC','MCD'],['MD','ED','LD'],['MCO','MC','MI','MD'],['DC'],['DC']],BN:PBN});
+/* plantillas de Salzburg y Sturm Graz (4-2-3-1), datos del usuario */
+var SALSQ=[
+["1","AT",0,"C. Zawieschitzky","PO","#fec2a5",["67","65","","","34","66"],0,68,"",0,19,84,{"pelo":"crew","barba":"ninguna","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["2","AT",0,"N. Sarcevic","PO","#fec2a5",["57","58","","","27","55"],0,57,"",0,19,77,{"pelo":"tupe","barba":"ninguna","piel":"melocoton_claro","peloColor":"castano_oscuro","barbaColor":"castano_oscuro"}],
+["3","DE",0,"Christian Früchtl","PO","#fec2a5",["73","68","","","24","66"],0,70,"",0,26,74,{"pelo":"tupe","barba":"perilla","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["4","SN",0,"G. Diakité","MCO","#7d4e37",["84","64","60","44","68",""],0,68,"DC",0,20,82,{"pelo":"rastas","barba":"ninguna","piel":"oscuro","peloColor":"negro","barbaColor":"negro"}],
+["5","JP",0,"Anrie Chase","DF","#bc825e",["68","27","41","66","73",""],0,66,"",0,22,75,{"pelo":"afro_corto","barba":"ninguna","piel":"moreno","peloColor":"negro","barbaColor":"negro"}],
+["6","DE",0,"Tim Drexler","DF","#fec2a5",["71","46","51","70","67",""],0,69,"LD",0,21,76,{"pelo":"tupe","barba":"perilla","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["7","GM",0,"Abubakr Barry","MC","#7d4e37",["68","65","67","65","75",""],0,70,"MCO",0,25,73,{"pelo":"rapado","barba":"ninguna","piel":"oscuro","peloColor":"negro","barbaColor":"negro"}],
+["8","SN",0,"S. Diabaté","MCD","#7d4e37",["74","54","59","65","65",""],0,68,"MC",0,21,79,{"pelo":"rapado","barba":"ninguna","piel":"oscuro","peloColor":"negro","barbaColor":"negro"}],
+["9","GH",0,"Edmund Baidoo","ED","#7d4e37",["79","66","59","28","49",""],0,67,"EI",0,20,79,{"pelo":"afro_corto","barba":"perilla","piel":"oscuro","peloColor":"negro","barbaColor":"negro"}],
+["10","PL",0,"B. Mazurek","MC","#fec2a5",["75","65","67","63","54",""],0,69,"MCD",0,19,85,{"pelo":"tupe","barba":"ninguna","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["11","CH",0,"E. Aguilar","MI","#bc825e",["82","57","51","27","55",""],0,60,"DC",0,19,77,{"pelo":"trenzas","barba":"ninguna","piel":"moreno","peloColor":"negro","barbaColor":"negro"}],
+["12","RS",0,"F. Matijašević","MCO","#fec2a5",["72","56","61","51","57",""],0,62,"ED",0,18,76,{"pelo":"tupe","barba":"ninguna","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["13","AT",0,"Johannes Moser","MI","#fee1cd",["70","54","57","33","48",""],0,61,"MCO",0,18,82,{"pelo":"tupe","barba":"ninguna","piel":"muy_claro","peloColor":"rubio_oscuro_sucio","barbaColor":"rubio_oscuro_sucio"}],
+["14","AT",0,"V. Zabransky","DF","#fee1cd",["65","37","51","66","64",""],0,65,"",0,19,81,{"pelo":"tupe","barba":"ninguna","piel":"muy_claro","peloColor":"rubio_oscuro_sucio","barbaColor":"rubio_oscuro_sucio"}],
+["15","BF",0,"A. S. Camara","EI","#7d4e37",["85","59","55","33","50",""],0,63,"DC",0,19,77,{"pelo":"afrofade","barba":"ninguna","piel":"oscuro","peloColor":"negro","barbaColor":"negro"}],
+["16","BA",0,"Haris Tabaković","DC","#fec2a5",["66","74","52","33","81",""],0,76,"",0,32,77,{"pelo":"tupe","barba":"perilla","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["17","AT",0,"Stefan Lainer","LD","#e3a078",["66","59","64","68","69",""],0,68,"MD",0,33,80,{"pelo":"tupe","barba":"perilla","piel":"medio_calido","peloColor":"castano_oscuro","barbaColor":"castano_oscuro"}],
+["18","CH",0,"Dominik Schmid","LI","#fec2a5",["80","58","75","67","73",""],0,75,"MI",0,28,75,{"pelo":"tupe","barba":"barba","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["19","DK",0,"Jesper Lindstrøm","MD","#fec2a5",["77","70","71","43","60",""],0,74,"MI",0,26,77,{"pelo":"tupe","barba":"ninguna","piel":"melocoton_claro","peloColor":"rubio_oscuro_sucio","barbaColor":"rubio_oscuro_sucio"}],
+["20","TG",0,"Kévin Boma","DF","#7d4e37",["44","37","49","72","72",""],0,71,"",0,23,76,{"pelo":"rapado","barba":"perilla","piel":"oscuro","peloColor":"negro","barbaColor":"negro"}],
+["21","BE",0,"Yorbe Vertessen","DC","#fec2a5",["84","68","65","35","70",""],0,71,"MCO",0,25,74,{"pelo":"tupe","barba":"barba","piel":"melocoton_claro","peloColor":"rubio_oscuro_sucio","barbaColor":"rubio_oscuro_sucio"}],
+["22","HU",0,"Damir Redzic","MD","#fec2a5",["83","70","63","31","53",""],0,69,"MI",0,23,77,{"pelo":"crew","barba":"ninguna","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["23","DE",0,"L. Morgalla","LD","#fec2a5",["75","41","54","66","72",""],0,68,"DF",0,21,75,{"pelo":"hacia_atras","barba":"perilla","piel":"melocoton_claro","peloColor":"rubio_oscuro_sucio","barbaColor":"rubio_oscuro_sucio"}],
+["24","AT",0,"N. Veratschnig","LD","#fec2a5",["86","59","66","67","69",""],0,71,"MD",0,23,77,{"pelo":"tupe","barba":"perilla","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["25","JP",0,"Sota Kitano","MCO","#fec2a5",["70","64","63","32","54",""],0,69,"MD",0,21,77,{"pelo":"flequillo","barba":"ninguna","piel":"melocoton_claro","peloColor":"rubio_platino","barbaColor":"rubio_platino"}],
+["26","DE",0,"Umut Tohumcu","MC","#e3a078",["68","62","67","56","53",""],0,69,"MCD",0,21,79,{"pelo":"tupe","barba":"barba","piel":"medio_calido","peloColor":"negro","barbaColor":"negro"}],
+["27","AT",0,"J. Omoregie","MCD","#bc825e",["63","52","60","64","66",""],0,64,"LI",0,22,71,{"pelo":"afro_corto","barba":"perilla","piel":"moreno","peloColor":"negro","barbaColor":"negro"}],
+["28","CI",0,"Karim Konaté","DC","#7d4e37",["84","70","56","40","62",""],0,71,"MCO",0,22,82,{"pelo":"rapado","barba":"ninguna","piel":"oscuro","peloColor":"negro","barbaColor":"negro"}],
+["29","SE",0,"John Mellberg","DF","#fec2a5",["60","29","46","64","66",""],0,63,"",0,19,79,{"pelo":"ondulado_medio","barba":"ninguna","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["30","DE",0,"Frans Krätzig","LI","#fec2a5",["71","59","67","66","56",""],0,70,"MI",0,23,77,{"pelo":"ondulado_medio","barba":"ninguna","piel":"melocoton_claro","peloColor":"rubio_oscuro_sucio","barbaColor":"rubio_oscuro_sucio"}],
+["31","BF",0,"Lassina Traoré","LI","#7d4e37",["72","40","53","55","55",""],0,58,"MI",0,19,74,{"pelo":"afro_corto","barba":"ninguna","piel":"oscuro","peloColor":"negro","barbaColor":"negro"}],
+["32","AT",0,"K. Adejenughure","DC","#7d4e37",["86","57","43","28","59",""],0,59,"",0,19,79,{"pelo":"afro_corto","barba":"ninguna","piel":"oscuro","peloColor":"negro","barbaColor":"negro"}]];
+SALSQ=benchSel(sortSquad(SALSQ,['PO','LI','DF','DF','LD','MCD','MCD','MI','MCO','MD','DC']),PBN,1);
+SALSQ.forEach(function(p){p[7]=STR(+p[8])});
+SQUADS['Salzburg']=Object.assign({},SQUADS['Benfica'],{sq:SALSQ});
+var STUSQ=[
+["1","AT",0,"Elias Lorenz","PO","#fec2a5",["60","54","","","22","58"],0,58,"",0,20,71,{"pelo":"tupe_lado","barba":"ninguna","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["2","AT",0,"Ammar Helac","PO","#fec2a5",["65","64","","","32","63"],0,65,"",0,28,68,{"pelo":"tupe","barba":"barba","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["3","RU",0,"D. Khudyakov","PO","#fec2a5",["67","65","","","40","66"],0,67,"",0,22,76,{"pelo":"tupe","barba":"perilla","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["4","CZ",0,"Adam Stejskal","PO","#fec2a5",["67","63","","","21","65"],0,65,"",0,24,73,{"pelo":"tupe","barba":"ninguna","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["5","BA",0,"Arjan Malić","LD","#fec2a5",["62","50","60","64","68",""],0,67,"LI",0,20,76,{"pelo":"tupe","barba":"ninguna","piel":"melocoton_claro","peloColor":"negro","barbaColor":"negro"}],
+["6","AT",0,"J. Peter Hödl","MI","#bc825e",["60","67","69","64","54",""],0,67,"MD",0,19,82,{"pelo":"afro_corto","barba":"ninguna","piel":"moreno","peloColor":"negro","barbaColor":"negro"}],
+["7","XK",0,"Valmir Matoshi","MC","#e3a078",["68","65","63","60","65",""],0,68,"MCO",0,22,75,{"pelo":"texturizado_corto","barba":"perilla","piel":"medio_calido","peloColor":"castano_oscuro","barbaColor":"castano_oscuro"}],
+["8","AT",0,"Luca Weinhandl","MC","#fec2a5",["65","61","64","66","64",""],0,65,"MCD",0,17,85,{"pelo":"tupe","barba":"ninguna","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["9","GE",0,"G. Mamageishvili","MCO","#fec2a5",["73","66","65","50","58",""],0,67,"DC",0,23,75,{"pelo":"tupe","barba":"barba","piel":"melocoton_claro","peloColor":"castano_oscuro","barbaColor":"castano_oscuro"}],
+["10","VE",0,"Luís Balbo","LI","#fec2a5",["62","41","58","63","52",""],0,64,"MI",0,20,75,{"pelo":"ondulado_medio","barba":"perilla","piel":"melocoton_claro","peloColor":"castano_oscuro","barbaColor":"castano_oscuro"}],
+["11","RS",0,"Petar Petrović","DF","#fec2a5",["68","43","54","65","71",""],0,66,"LD",0,20,74,{"pelo":"crew","barba":"ninguna","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["12","SI",0,"Jon Gorenc Stanković","MCD","#fec2a5",["36","46","59","74","81",""],0,73,"MC",0,30,74,{"pelo":"rapado","barba":"barba","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["13","AT",0,"Albert Vallci","DF","#fec2a5",["69","61","60","67","78",""],0,69,"",0,30,73,{"pelo":"hacia_atras","barba":"perilla","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["14","AT",0,"Jürgen Heil","LD","#fec2a5",["64","59","64","66","73",""],0,69,"DF",0,29,69,{"pelo":"tupe","barba":"barba","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["15","GE",0,"Otar Kiteishvili","MCO","#fec2a5",["72","72","72","67","58",""],0,74,"MC",0,30,75,{"pelo":"tupe","barba":"barba","piel":"melocoton_claro","peloColor":"castano_oscuro","barbaColor":"castano_oscuro"}],
+["16","AT",0,"P. Koller","DF","#fec2a5",["59","32","47","68","76",""],0,68,"",0,24,75,{"pelo":"hacia_atras","barba":"ninguna","piel":"melocoton_claro","peloColor":"rubio_oscuro_sucio","barbaColor":"rubio_oscuro_sucio"}],
+["17","AT",0,"N. Geyrhofer","DF","#fec2a5",["58","30","47","65","72",""],0,65,"",0,26,69,{"pelo":"ondulado_medio","barba":"perilla","piel":"melocoton_claro","peloColor":"rubio_oscuro_sucio","barbaColor":"rubio_oscuro_sucio"}],
+["18","PL",0,"Szymon Włodarczyk","DC","#fec2a5",["74","65","51","23","67",""],0,66,"",0,23,74,{"pelo":"tupe","barba":"perilla","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["19","NO",0,"Seedy Jatta","DC","#7d4e37",["82","63","48","26","67",""],0,66,"MCO",0,23,74,{"pelo":"rastas","barba":"ninguna","piel":"oscuro","peloColor":"negro","barbaColor":"negro"}],
+["20","DE",0,"Nelson Weiper","DC","#fec2a5",["72","66","52","26","73",""],0,69,"",0,21,79,{"pelo":"tupe","barba":"ninguna","piel":"melocoton_claro","peloColor":"rubio_oscuro_sucio","barbaColor":"rubio_oscuro_sucio"}],
+["21","AT",0,"B. Beganović","DC","#fec2a5",["83","63","53","29","60",""],0,64,"MD",0,21,74,{"pelo":"hacia_atras","barba":"ninguna","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["22","DE",0,"J. Quarshie","DF","#7d4e37",["81","33","48","68","76",""],0,69,"",0,21,79,{"pelo":"rapado","barba":"ninguna","piel":"oscuro","peloColor":"negro","barbaColor":"negro"}],
+["23","AT",0,"J. Halwachs","MCD","#fec2a5",["60","57","59","56","60",""],0,60,"MC",0,23,71,{"pelo":"tupe","barba":"ninguna","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["24","HR",0,"Leon Grgić","DC","#fec2a5",["67","64","54","21","63",""],0,65,"",0,20,78,{"pelo":"tupe","barba":"ninguna","piel":"melocoton_claro","peloColor":"castano_oscuro","barbaColor":"castano_oscuro"}],
+["25","AT",0,"Simon Seidl","MD","#fec2a5",["76","65","66","54","64",""],0,68,"MC",0,23,75,{"pelo":"tupe","barba":"perilla","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["26","PL",0,"Filip Rózga","MCO","#fec2a5",["88","63","62","38","59",""],0,65,"MC",0,19,79,{"pelo":"tupe","barba":"ninguna","piel":"melocoton_claro","peloColor":"rubio_oscuro_sucio","barbaColor":"rubio_oscuro_sucio"}],
+["27","CI",0,"Oumar Diakité","DC","#7d4e37",["83","71","57","21","72",""],0,73,"",0,22,82,{"pelo":"rapado","barba":"ninguna","piel":"oscuro","peloColor":"negro","barbaColor":"negro"}],
+["28","EN",0,"Emran Soglo","MI","#bc825e",["75","56","64","62","46",""],0,66,"LI",0,20,74,{"pelo":"rastas","barba":"perilla","piel":"moreno","peloColor":"negro","barbaColor":"negro"}],
+["29","CD",0,"Axel Kayombo","DC","#bc825e",["79","62","59","27","54",""],0,64,"MCO",0,20,77,{"pelo":"rastas","barba":"ninguna","piel":"moreno","peloColor":"negro","barbaColor":"negro"}]];
+STUSQ=benchSel(sortSquad(STUSQ,['PO','LI','DF','DF','LD','MCD','MCD','MI','MCO','MD','DC']),PBN,1);
+STUSQ.forEach(function(p){p[7]=STR(+p[8])});
+SQUADS['Sturm Graz']=Object.assign({},SQUADS['Benfica'],{sq:STUSQ});
+/* plantillas de AZ Alkmaar (4-2-1-3) y NEC Nijmegen (3-4-2-1), datos del usuario */
+var AZSQ=[
+["1","NL",0,"Jeroen Zoet","PO","#fee1cd",["66","70","","","51","69"],0,68,"",0,35,80,{"pelo":"rapado","barba":"barba","piel":"muy_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["2","NL",0,"Hobie Verhulst","PO","#fec2a5",["64","63","","","43","65"],0,65,"",0,33,69,{"pelo":"rapado","barba":"perilla","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["3","BE",0,"Jari De Busser","PO","#fec2a5",["75","70","","","24","71"],0,73,"",0,26,78,{"pelo":"tupe","barba":"perilla","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["4","NL",0,"Rome-Jayden Owusu-Oduro","PO","#bc825e",["68","65","","","40","69"],0,70,"",0,21,83,{"pelo":"afro_corto","barba":"ninguna","piel":"moreno","peloColor":"negro","barbaColor":"negro"}],
+["5","NL",0,"Kees Smit","MC","#fee1cd",["59","63","74","65","69",""],0,75,"MCD",0,20,87,{"pelo":"tupe","barba":"ninguna","piel":"muy_claro","peloColor":"rubio_oscuro_sucio","barbaColor":"rubio_oscuro_sucio"}],
+["6","MA",0,"Ayoub Oufkir","ED","#e3a078",["82","60","63","38","47",""],0,66,"EI",0,20,81,{"pelo":"tupe","barba":"ninguna","piel":"medio_calido","peloColor":"negro","barbaColor":"negro"}],
+["7","NL",0,"E. Dijkstra","LD","#bc825e",["83","53","64","62","66",""],0,71,"LI",0,19,85,{"pelo":"afro_corto","barba":"perilla","piel":"moreno","peloColor":"negro","barbaColor":"negro"}],
+["8","NL",0,"R. Daal","EI","#bc825e",["80","68","69","36","57",""],0,75,"MI",0,22,83,{"pelo":"texturizado_corto","barba":"ninguna","piel":"moreno","peloColor":"negro","barbaColor":"negro"}],
+["9","IT",0,"Andrea Natali","DF","#fec2a5",["56","33","53","60","60",""],0,60,"",0,18,82,{"pelo":"ondulado","barba":"ninguna","piel":"melocoton_claro","peloColor":"rubio_oscuro_sucio","barbaColor":"rubio_oscuro_sucio"}],
+["10","NL",0,"W. Bouziane","EI","#e3a078",["76","55","58","33","56",""],0,63,"MI",0,19,81,{"pelo":"crew","barba":"perilla","piel":"medio_calido","peloColor":"negro","barbaColor":"negro"}],
+["11","NL",0,"Julian Oerip","MCO","#e3a078",["64","48","65","45","57",""],0,62,"MC",0,19,78,{"pelo":"ondulado","barba":"ninguna","piel":"medio_calido","peloColor":"negro","barbaColor":"negro"}],
+["12","MX",0,"Mateo Chávez","LI","#fec2a5",["77","47","65","65","66",""],0,71,"MI",0,22,78,{"pelo":"tupe","barba":"ninguna","piel":"melocoton_claro","peloColor":"castano_oscuro","barbaColor":"castano_oscuro"}],
+["13","CW",0,"J. Bergraaf","DC","#7d4e37",["73","60","40","27","69",""],0,63,"ED",0,19,73,{"pelo":"rapado","barba":"ninguna","piel":"oscuro","peloColor":"negro","barbaColor":"negro"}],
+["14","BR",0,"Patati","ED","#bc825e",["87","68","65","31","64",""],0,72,"MD",0,22,82,{"pelo":"tupe","barba":"perilla","piel":"moreno","peloColor":"rubio_oscuro_sucio","barbaColor":"rubio_oscuro_sucio"}],
+["15","JP",0,"Rion Ichihara","DF","#fec2a5",["76","35","64","66","68",""],0,67,"",0,20,80,{"pelo":"flequillo","barba":"ninguna","piel":"melocoton_claro","peloColor":"negro","barbaColor":"negro"}],
+["16","HU",0,"B. Kovács","DC","#fec2a5",["64","64","46","29","69",""],0,64,"",0,19,82,{"pelo":"ondulado","barba":"ninguna","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["17","NL",0,"Hessel de Wit","MCO","#bc825e",["66","48","62","52","53",""],0,60,"MCD",0,19,80,{"pelo":"afro_corto","barba":"perilla","piel":"moreno","peloColor":"negro","barbaColor":"negro"}],
+["18","NL",0,"Jordy Clasie","MCD","#fee1cd",["43","63","78","70","66",""],0,76,"MC",0,35,79,{"pelo":"tupe","barba":"ninguna","piel":"muy_claro","peloColor":"rubio_oscuro_sucio","barbaColor":"rubio_oscuro_sucio"}],
+["19","NL",0,"Wesley Hoedt","DF","#fec2a5",["54","46","70","72","79",""],0,72,"",0,32,77,{"pelo":"hacia_atras","barba":"barba","piel":"melocoton_claro","peloColor":"castano_oscuro","barbaColor":"castano_oscuro"}],
+["20","NL",0,"Calvin Stengs","MCO","#bc825e",["64","68","78","50","67",""],0,76,"MC",0,27,78,{"pelo":"afro_corto","barba":"perilla","piel":"moreno","peloColor":"negro","barbaColor":"negro"}],
+["21","NL",0,"Jizz Hornkamp","DC","#fec2a5",["65","74","57","55","69",""],0,69,"",0,28,72,{"pelo":"tupe","barba":"perilla","piel":"melocoton_claro","peloColor":"castano_oscuro","barbaColor":"castano_oscuro"}],
+["22","NL",0,"Peer Koopmeiners","MCD","#fee1cd",["60","59","76","74","76",""],0,76,"MC",0,26,80,{"pelo":"crew","barba":"ninguna","piel":"muy_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["23","NL",0,"Mees de Wit","LI","#fec2a5",["75","54","69","63","73",""],0,70,"LD",0,28,70,{"pelo":"crew","barba":"barba","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["24","JP",0,"Seiya Maikuma","LD","#fec2a5",["72","61","67","68","72",""],0,72,"",0,28,74,{"pelo":"flequillo","barba":"ninguna","piel":"melocoton_claro","peloColor":"negro","barbaColor":"negro"}],
+["25","NL",0,"Denso Kasius","LD","#fec2a5",["90","58","68","65","73",""],0,73,"MD",0,23,81,{"pelo":"hacia_atras","barba":"barba","piel":"melocoton_claro","peloColor":"castano_oscuro","barbaColor":"castano_oscuro"}],
+["26","NL",0,"Mexx Meerdink","DC","#fee1cd",["69","74","58","32","78",""],0,75,"",0,22,84,{"pelo":"crew","barba":"barba","piel":"muy_claro","peloColor":"rubio_oscuro_sucio","barbaColor":"rubio_oscuro_sucio"}],
+["27","DK",0,"V. Byskov","MC","#fec2a5",["74","65","74","59","58",""],0,70,"MD",0,21,78,{"pelo":"ondulado_medio","barba":"ninguna","piel":"melocoton_claro","peloColor":"rubio_oscuro_sucio","barbaColor":"rubio_oscuro_sucio"}],
+["28","NL",0,"Wouter Goes","DF","#fec2a5",["60","31","58","77","81",""],0,77,"",0,22,82,{"pelo":"tupe","barba":"perilla","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["29","NL",0,"Lewis Schouten","DF","#fec2a5",["59","48","60","67","72",""],0,68,"MCD",0,22,78,{"pelo":"tupe","barba":"ninguna","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["30","NL",0,"Stije Resink","MCD","#fec2a5",["66","61","70","67","75",""],0,72,"MC",0,23,82,{"pelo":"tupe","barba":"perilla","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["31","NL",0,"Dave Kwakman","MC","#fec2a5",["67","59","68","65","68",""],0,71,"MCD",0,21,82,{"pelo":"tupe","barba":"ninguna","piel":"melocoton_claro","peloColor":"rubio_oscuro_sucio","barbaColor":"rubio_oscuro_sucio"}]];
+AZSQ=benchSel(sortSquad(AZSQ,['PO','LI','DF','DF','LD','MCD','MCD','MCO','EI','ED','DC']),PBN,1);
+AZSQ.forEach(function(p){p[7]=STR(+p[8])});
+// Chávez, zurdo natural, al lateral izquierdo
+(function(q){var f=function(n){return q.findIndex(function(p){return p[3]==n})},i=f('E. Dijkstra'),j=f('Mateo Chávez'),a=q[i],b=q[j];a[4]=a[10]||'LD';b[10]=b[4];b[4]='LI';q[i]=b;q[j]=a})(AZSQ);
+SQUADS['AZ Alkmaar']=Object.assign({},SQUADS['Benfica'],{sq:AZSQ,f:'4-2-1-3',LN:[5,3,3],POS:[[651,746],[370,584],[582,626],[720,626],[950,584],[540,495],[762,495],[651,385],[398,300],[905,300],[651,250]],SL:[['PO'],['LI','MI'],['DF'],['DF'],['LD','MD'],['MCD','MC'],['MCD','MC'],['MCO','MC'],['EI','MI'],['ED','MD'],['DC']],BN:PBN});
+var NECSQ=[
+["1","NL",0,"Freek Entius","PO","#fec2a5",["58","54","","","20","55"],0,58,"",0,20,72,{"pelo":"crew","barba":"ninguna","piel":"melocoton_claro","peloColor":"rubio_oscuro_sucio","barbaColor":"rubio_oscuro_sucio"}],
+["2","NL",0,"Joep Geneste","PO","#fec2a5",["54","53","","","22","59"],0,55,"",0,19,68,{"pelo":"tupe","barba":"ninguna","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["3","AR",0,"Gonzalo Crettaz","PO","#fec2a5",["72","72","","","57","73"],0,74,"",0,26,80,{"pelo":"hacia_atras","barba":"barba","piel":"melocoton_claro","peloColor":"castano_oscuro","barbaColor":"castano_oscuro"}],
+["4","AT",0,"Nikolas Polster","PO","#fec2a5",["71","68","","","19","69"],0,71,"",0,23,76,{"pelo":"flequillo","barba":"ninguna","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["5","PT",0,"Gabriel Brás","DF","#e3a078",["63","32","55","70","70",""],0,69,"",0,22,81,{"pelo":"rapado","barba":"perilla","piel":"medio_calido","peloColor":"negro","barbaColor":"negro"}],
+["6","NL",0,"Sam de Laat","MC","#fec2a5",["63","44","58","47","57",""],0,59,"MCO",0,20,74,{"pelo":"ondulado","barba":"ninguna","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["7","NL",0,"Yassin Moslih","DF","#e3a078",["57","28","45","62","61",""],0,62,"",0,18,76,{"pelo":"ondulado","barba":"ninguna","piel":"medio_calido","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["8","CW",0,"D. Fonville","DF","#bc825e",["73","34","47","69","67",""],0,69,"LI",0,23,75,{"pelo":"afro_corto","barba":"perilla","piel":"moreno","peloColor":"negro","barbaColor":"negro"}],
+["9","NL",0,"M. van de Wiel","DF","#fec2a5",["64","43","54","59","56",""],0,58,"MCD",0,20,72,{"pelo":"ondulado","barba":"ninguna","piel":"melocoton_claro","peloColor":"rubio_oscuro_sucio","barbaColor":"rubio_oscuro_sucio"}],
+["10","NL",0,"Kevin Kers","MD","#bc825e",["75","58","58","49","60",""],0,64,"MI",0,20,75,{"pelo":"afro_corto","barba":"ninguna","piel":"moreno","peloColor":"negro","barbaColor":"negro"}],
+["11","NL",0,"Delé Thomas","MI","#7d4e37",["77","62","57","35","54",""],0,64,"MCO",0,18,84,{"pelo":"afrofade","barba":"perilla","piel":"oscuro","peloColor":"negro","barbaColor":"negro"}],
+["12","MA",0,"Adam Tahaui","MD","#e3a078",["74","60","65","44","62",""],0,66,"MCO",0,20,76,{"pelo":"ondulado","barba":"ninguna","piel":"medio_calido","peloColor":"negro","barbaColor":"negro"}],
+["13","NL",0,"Bram Nuytinck","DF","#fee1cd",["39","40","51","69","72",""],0,68,"",0,36,75,{"pelo":"rapado","barba":"perilla","piel":"muy_claro","peloColor":"rubio_oscuro_sucio","barbaColor":"rubio_oscuro_sucio"}],
+["14","NL",0,"Bryan Linssen","DC","#fec2a5",["60","74","71","46","69",""],0,73,"",0,35,75,{"pelo":"tupe","barba":"barba","piel":"melocoton_claro","peloColor":"rubio_platino","barbaColor":"rubio_platino"}],
+["15","RS",0,"Dušan Tadić","MCO","#fec2a5",["56","75","83","43","73",""],0,78,"MI",0,37,84,{"pelo":"tupe","barba":"barba","piel":"melocoton_claro","peloColor":"castano_oscuro","barbaColor":"castano_oscuro"}],
+["16","SR",0,"Tjaronn Chery","MCO","#bc825e",["61","79","75","29","71",""],0,74,"MC",0,38,77,{"pelo":"afrofade","barba":"barba","piel":"moreno","peloColor":"rubio_platino","barbaColor":"rubio_platino"}],
+["17","CV",0,"Jamiro Monteiro","MC","#7d4e37",["71","59","70","54","68",""],0,69,"MCO",0,32,75,{"pelo":"rapado","barba":"perilla","piel":"oscuro","peloColor":"negro","barbaColor":"negro"}],
+["18","NL",0,"Philippe Sandler","DF","#fec2a5",["68","44","70","72","77",""],0,73,"",0,29,76,{"pelo":"texturizado_corto","barba":"barba","piel":"melocoton_claro","peloColor":"castano_oscuro","barbaColor":"castano_oscuro"}],
+["19","DE",0,"Dennis Geiger","MCD","#fec2a5",["55","53","72","63","56",""],0,71,"MC",0,28,75,{"pelo":"texturizado_corto","barba":"perilla","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["20","NL",0,"Mitchel Bakker","MI","#fee1cd",["75","63","69","70","78",""],0,72,"LI",0,26,75,{"pelo":"tupe_lado","barba":"barba","piel":"muy_claro","peloColor":"rubio_platino","barbaColor":"rubio_platino"}],
+["21","NL",0,"Kaj Sierhuis","DC","#fec2a5",["54","72","56","29","70",""],0,68,"",0,28,72,{"pelo":"tupe","barba":"perilla","piel":"melocoton_claro","peloColor":"rubio_oscuro_sucio","barbaColor":"rubio_oscuro_sucio"}],
+["22","NL",0,"Perr Schuurs","DF","#fee1cd",["68","64","71","78","68",""],0,76,"",0,26,80,{"pelo":"flequillo","barba":"ninguna","piel":"muy_claro","peloColor":"rubio_platino","barbaColor":"rubio_platino"}],
+["23","HR",0,"Darko Nejašmić","MCD","#fec2a5",["60","60","65","71","78",""],0,76,"MC",0,27,78,{"pelo":"crew","barba":"ninguna","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["24","TR",0,"Ahmetcan Kaplan","DF","#fec2a5",["62","30","58","74","78",""],0,74,"",0,23,83,{"pelo":"tupe","barba":"perilla","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["25","NO",0,"Isak Hansen-Aarøen","MCO","#fee1cd",["70","51","61","47","50",""],0,63,"MC",0,21,76,{"pelo":"rapado","barba":"ninguna","piel":"muy_claro","peloColor":"rubio_oscuro_sucio","barbaColor":"rubio_oscuro_sucio"}],
+["26","IS",0,"Willum Willumsson","MCO","#fec2a5",["54","67","70","52","74",""],0,68,"MD",0,27,70,{"pelo":"hacia_atras","barba":"barba","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["27","FR",0,"Noé Lebreton","MCO","#bc825e",["73","64","68","66","78",""],0,72,"MC",0,22,82,{"pelo":"afro_corto","barba":"ninguna","piel":"moreno","peloColor":"rubio_oscuro_sucio","barbaColor":"rubio_oscuro_sucio"}],
+["28","DK",0,"Tobias Storm","DF","#fec2a5",["77","46","59","64","72",""],0,66,"LD",0,21,76,{"pelo":"flequillo","barba":"ninguna","piel":"melocoton_claro","peloColor":"castano_oscuro","barbaColor":"castano_oscuro"}],
+["29","DK",0,"C. Bischoff","MI","#e3a078",["76","62","63","52","62",""],0,67,"LI",0,20,77,{"pelo":"texturizado_corto","barba":"ninguna","piel":"medio_calido","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["30","DE",0,"Almugera Kabar","DF","#bc825e",["75","45","60","59","74",""],0,64,"LI",0,20,79,{"pelo":"afrofade","barba":"barba","piel":"moreno","peloColor":"negro","barbaColor":"negro"}]];
+NECSQ=benchSel(sortSquad(NECSQ,['PO','DF','DF','DF','MCD','MCD','MI','MD','MCO','MCO','DC']),PBN,1);
+NECSQ.forEach(function(p){p[7]=STR(+p[8])});
+SQUADS['NEC Nijmegen']=Object.assign({},SQUADS['Sporting Braga'],{sq:NECSQ});
+/* plantillas de Union Saint-Gilloise (3-4-1-2) y Anderlecht (4-4-2), datos del usuario */
+var USGSQ=[
+["1","GE",0,"Giorgi Kavlashvili","PO","#fec2a5",["62","52","","","35","48"],0,55,"",0,19,73,{"pelo":"tupe","barba":"ninguna","piel":"melocoton_claro","peloColor":"castano_oscuro","barbaColor":"castano_oscuro"}],
+["2","BF",0,"Hervé Koffi","PO","#7d4e37",["80","80","","","56","76"],0,80,"",0,29,82,{"pelo":"rapado","barba":"barba","piel":"oscuro","peloColor":"negro","barbaColor":"negro"}],
+["3","BE",0,"Vic Chambaere","PO","#fec2a5",["69","67","","","42","68"],0,68,"",0,23,75,{"pelo":"texturizado_corto","barba":"ninguna","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["4","BE",0,"Keo Boets","PO","#fec2a5",["63","58","","","21","52"],0,58,"",0,22,69,{"pelo":"tupe","barba":"ninguna","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["5","SN",0,"Massiré Sylla","DF","#7d4e37",["61","40","54","67","78",""],0,68,"MCD",0,21,81,{"pelo":"rastas","barba":"perilla","piel":"oscuro","peloColor":"negro","barbaColor":"negro"}],
+["6","BE",0,"D. De Roeve","LD","#fec2a5",["71","52","62","66","70",""],0,69,"MD",0,21,77,{"pelo":"ondulado_medio","barba":"perilla","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["7","AT",0,"Raul Florucz","DC","#fec2a5",["71","75","69","31","66",""],0,73,"MCO",0,25,76,{"pelo":"tupe","barba":"barba","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["8","BR",0,"Guilherme Smith","MI","#bc825e",["81","69","68","18","62",""],0,72,"DC",0,23,80,{"pelo":"rapado","barba":"ninguna","piel":"moreno","peloColor":"negro","barbaColor":"negro"}],
+["9","ZA",0,"Relebohile Mofokeng","MCO","#7d4e37",["78","60","68","37","53",""],0,71,"MI",0,21,82,{"pelo":"rapado","barba":"ninguna","piel":"oscuro","peloColor":"negro","barbaColor":"negro"}],
+["10","BE",0,"Sekou Keita","DC","#7d4e37",["73","58","47","29","59",""],0,59,"EI",0,20,76,{"pelo":"afro_corto","barba":"ninguna","piel":"oscuro","peloColor":"negro","barbaColor":"negro"}],
+["11","BE",0,"Ilan Hurtevent","ED","#fee1cd",["72","60","57","35","58",""],0,63,"MCO",0,21,73,{"pelo":"tupe","barba":"perilla","piel":"muy_claro","peloColor":"rubio_oscuro_sucio","barbaColor":"rubio_oscuro_sucio"}],
+["12","FR",0,"Nohim Chibani","DF","#e3a078",["64","51","62","68","68",""],0,67,"",0,22,74,{"pelo":"texturizado_corto","barba":"barba","piel":"medio_calido","peloColor":"castano_oscuro","barbaColor":"castano_oscuro"}],
+["13","BE",0,"Rob Schoofs","MC","#fee1cd",["46","72","76","67","66",""],0,75,"MCD",0,32,76,{"pelo":"crew","barba":"barba","piel":"muy_claro","peloColor":"rubio_oscuro_sucio","barbaColor":"rubio_oscuro_sucio"}],
+["14","AR",0,"Kevin Mac Allister","DF","#e3a078",["76","49","61","79","83",""],0,79,"",0,28,79,{"pelo":"ondulado_medio","barba":"barba","piel":"medio_calido","peloColor":"castano_oscuro","barbaColor":"castano_oscuro"}],
+["15","EN",0,"Ross Sykes","DF","#fec2a5",["32","47","58","73","80",""],0,73,"",0,27,76,{"pelo":"tupe","barba":"ninguna","piel":"melocoton_claro","peloColor":"castano_oscuro","barbaColor":"castano_oscuro"}],
+["16","RO",0,"Darius Olaru","MCO","#fec2a5",["84","75","73","66","77",""],0,74,"MC",0,28,74,{"pelo":"tupe","barba":"perilla","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["17","BE",0,"Kamiel Van de Perre","MCD","#fec2a5",["74","61","68","72","72",""],0,77,"MC",0,22,84,{"pelo":"ondulado_medio","barba":"perilla","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["18","JP",0,"Nikki Havenaar","DF","#fee1cd",["40","38","42","67","81",""],0,68,"",0,31,68,{"pelo":"flequillo","barba":"barba","piel":"muy_claro","peloColor":"rubio_oscuro_sucio","barbaColor":"rubio_oscuro_sucio"}],
+["19","BE",0,"Anouar Ait El Hadj","MCO","#e3a078",["70","71","70","39","59",""],0,72,"MC",0,24,76,{"pelo":"hacia_atras","barba":"barba","piel":"medio_calido","peloColor":"negro","barbaColor":"negro"}],
+["20","BE",0,"Ivan Pavlic","MC","#fec2a5",["68","59","65","54","66",""],0,62,"MCO",0,24,68,{"pelo":"ondulado_medio","barba":"barba","piel":"melocoton_claro","peloColor":"castano_oscuro","barbaColor":"castano_oscuro"}],
+["21","BE",0,"Louis Patris","MD","#fee1cd",["75","60","68","67","72",""],0,71,"LD",0,25,75,{"pelo":"rapado","barba":"ninguna","piel":"muy_claro","peloColor":"rubio_oscuro_sucio","barbaColor":"rubio_oscuro_sucio"}],
+["22","DZ",0,"Adem Zorgane","MCD","#e3a078",["43","71","78","73","84",""],0,79,"MC",0,26,81,{"pelo":"texturizado_corto","barba":"barba","piel":"medio_calido","peloColor":"negro","barbaColor":"negro"}],
+["23","DE",0,"Mateo Biondic","DC","#fec2a5",["65","67","56","33","70",""],0,69,"",0,22,77,{"pelo":"tupe","barba":"perilla","piel":"melocoton_claro","peloColor":"castano_oscuro","barbaColor":"castano_oscuro"}],
+["24","SE",0,"Besfort Zeneli","MCO","#fec2a5",["67","71","76","63","68",""],0,77,"MC",0,23,84,{"pelo":"ondulado","barba":"perilla","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["25","EC",0,"Kevin Rodríguez","DC","#7d4e37",["85","68","58","32","71",""],0,71,"MCO",0,26,74,{"pelo":"trenzas","barba":"ninguna","piel":"oscuro","peloColor":"negro","barbaColor":"negro"}],
+["26","CZ",0,"O. Kričfaluši","DF","#fec2a5",["58","34","55","68","78",""],0,70,"MCD",0,22,79,{"pelo":"crew","barba":"ninguna","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["27","DE",0,"Dennis Egel","DF","#fec2a5",["61","24","37","57","57",""],0,55,"",0,21,68,{"pelo":"crew","barba":"ninguna","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["28","AR",0,"Dylan Aquino","MI","#e3a078",["82","58","64","35","43",""],0,69,"EI",0,21,79,{"pelo":"tupe","barba":"ninguna","piel":"medio_calido","peloColor":"negro","barbaColor":"negro"}]];
+USGSQ=benchSel(sortSquad(USGSQ,['PO','DF','DF','DF','MI','MCD','MC','MD','MCO','DC','DC']),PBN,1);
+USGSQ.forEach(function(p){p[7]=STR(+p[8])});
+SQUADS['Union Saint-Gilloise']=Object.assign({},SQUADS['Sporting Braga'],{sq:USGSQ,f:'3-4-1-2',LN:[4,5,2],POS:[[651,746],[443,631],[651,630],[859,631],[330,480],[540,505],[770,505],[975,480],[651,390],[524,268],[778,268]],SL:[['PO'],['DF'],['DF'],['DF'],['MI','EI','LI'],['MCD','MC'],['MC','MCD'],['MD','ED','LD'],['MCO','MC','MI','MD'],['DC'],['DC']],BN:PBN});
+var ANDSQ=[
+["1","BE",0,"Mattis Seghers","PO","#fec2a5",["60","54","","","42","49"],0,56,"",0,17,76,{"pelo":"tupe","barba":"ninguna","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["2","BE",0,"M. Haentjens","PO","#fec2a5",["62","58","","","48","53"],0,60,"",0,20,71,{"pelo":"ondulado","barba":"ninguna","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["3","BE",0,"Colin Coosemans","PO","#fec2a5",["77","74","","","44","76"],0,76,"",0,33,77,{"pelo":"tupe","barba":"barba","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["4","DE",0,"Justin Heekeren","PO","#fec2a5",["66","58","","","39","66"],0,66,"",0,25,70,{"pelo":"tupe","barba":"barba","piel":"melocoton_claro","peloColor":"castano_oscuro","barbaColor":"castano_oscuro"}],
+["5","MA",0,"T. Bentayeb","DC","#7d4e37",["84","71","52","22","64",""],0,71,"ED",0,24,77,{"pelo":"rapado","barba":"perilla","piel":"oscuro","peloColor":"negro","barbaColor":"negro"}],
+["6","MA",0,"Ali Maamar","LD","#e3a078",["77","40","65","62","67",""],0,69,"LI",0,21,78,{"pelo":"ondulado","barba":"perilla","piel":"medio_calido","peloColor":"negro","barbaColor":"negro"}],
+["7","RS",0,"Mihajlo Cvetković","DC","#fec2a5",["70","71","65","33","65",""],0,70,"EI",0,19,84,{"pelo":"tupe_lado","barba":"ninguna","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["8","BE",0,"J. Nga Kana","MD","#bc825e",["69","56","56","34","46",""],0,61,"MCO",0,17,82,{"pelo":"afro_corto","barba":"ninguna","piel":"moreno","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["9","BE",0,"J. Onia Seke","ED","#7d4e37",["78","51","52","25","59",""],0,61,"EI",0,17,81,{"pelo":"trenzas","barba":"ninguna","piel":"oscuro","peloColor":"negro","barbaColor":"negro"}],
+["10","BE",0,"Noah Kalonji","MCD","#bc825e",["58","33","57","55","65",""],0,59,"MC",0,17,80,{"pelo":"trenzas","barba":"ninguna","piel":"moreno","peloColor":"negro","barbaColor":"negro"}],
+["11","BE",0,"Noa Ojea","EI","#fec2a5",["71","57","56","24","37",""],0,62,"MCO",0,16,85,{"pelo":"crew","barba":"ninguna","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["12","BE",0,"Kaïs Barry","DF","#bc825e",["61","27","49","59","66",""],0,61,"",0,20,72,{"pelo":"afro_corto","barba":"perilla","piel":"moreno","peloColor":"negro","barbaColor":"negro"}],
+["13","SE",0,"Ludwig Augustinsson","LI","#fee1cd",["64","59","74","73","73",""],0,74,"MI",0,32,77,{"pelo":"tupe","barba":"ninguna","piel":"muy_claro","peloColor":"rubio_oscuro_sucio","barbaColor":"rubio_oscuro_sucio"}],
+["14","MD",0,"Oleg Reabciuk","LI","#fec2a5",["87","39","57","65","68",""],0,71,"",0,28,72,{"pelo":"tupe","barba":"perilla","piel":"melocoton_claro","peloColor":"rubio_oscuro_sucio","barbaColor":"rubio_oscuro_sucio"}],
+["15","FR",0,"Giulio Biancone","DF","#fec2a5",["69","45","69","75","77",""],0,75,"LD",0,26,78,{"pelo":"hacia_atras","barba":"barba","piel":"melocoton_claro","peloColor":"castano_oscuro","barbaColor":"castano_oscuro"}],
+["16","UA",0,"Danylo Sikan","DC","#fee1cd",["79","70","62","29","69",""],0,72,"EI",0,25,76,{"pelo":"crew","barba":"ninguna","piel":"muy_claro","peloColor":"rubio_oscuro_sucio","barbaColor":"rubio_oscuro_sucio"}],
+["17","FI",0,"Oliver Antman","MD","#fee1cd",["83","65","69","37","64",""],0,72,"MI",0,24,76,{"pelo":"tupe","barba":"ninguna","piel":"muy_claro","peloColor":"rubio_oscuro_sucio","barbaColor":"rubio_oscuro_sucio"}],
+["18","FR",0,"Léo Pétrot","DF","#fec2a5",["65","33","58","72","78",""],0,72,"LI",0,29,72,{"pelo":"hacia_atras","barba":"barba","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["19","BE",0,"Adriano Bertaccini","DC","#fec2a5",["82","75","58","28","66",""],0,72,"MD",0,25,76,{"pelo":"tupe","barba":"barba","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["20","BE",0,"Killian Sardella","LD","#bc825e",["71","38","68","68","69",""],0,71,"DF",0,24,76,{"pelo":"rapado","barba":"barba","piel":"moreno","peloColor":"negro","barbaColor":"negro"}],
+["21","BE",0,"Marco Kana","MCD","#7d4e37",["65","32","64","67","69",""],0,69,"DF",0,23,74,{"pelo":"afrofade","barba":"ninguna","piel":"oscuro","peloColor":"negro","barbaColor":"negro"}],
+["22","NO",0,"Thelo Aasgaard","MCO","#fec2a5",["67","70","71","46","63",""],0,71,"MC",0,24,76,{"pelo":"rapado","barba":"ninguna","piel":"melocoton_claro","peloColor":"rubio_oscuro_sucio","barbaColor":"rubio_oscuro_sucio"}],
+["23","CD",0,"Mario Stroeykens","MC","#bc825e",["70","71","68","55","67",""],0,71,"MCO",0,21,80,{"pelo":"afrofade","barba":"perilla","piel":"moreno","peloColor":"negro","barbaColor":"negro"}],
+["24","IE",0,"Andrew Omobamidele","DF","#bc825e",["68","27","52","75","75",""],0,74,"",0,24,79,{"pelo":"afro_corto","barba":"barba","piel":"moreno","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["25","NL",0,"Enric Llansana","MCD","#e3a078",["53","58","65","73","75",""],0,72,"DF",0,25,75,{"pelo":"tupe","barba":"barba","piel":"medio_calido","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["26","DE",0,"Marten Winkler","MD","#fec2a5",["92","63","60","24","61",""],0,70,"MI",0,23,75,{"pelo":"tupe","barba":"perilla","piel":"melocoton_claro","peloColor":"rubio_oscuro_sucio","barbaColor":"rubio_oscuro_sucio"}],
+["27","BE",0,"Tristan Degreef","ED","#fec2a5",["66","62","66","32","34",""],0,68,"EI",0,21,77,{"pelo":"ondulado_medio","barba":"ninguna","piel":"melocoton_claro","peloColor":"castano_oscuro","barbaColor":"castano_oscuro"}],
+["28","CI",0,"Romeo Amane","MC","#7d4e37",["80","62","68","67","72",""],0,71,"MCD",0,23,77,{"pelo":"rapado","barba":"ninguna","piel":"oscuro","peloColor":"negro","barbaColor":"negro"}],
+["29","GR",0,"Ilias Koutsoupias","MC","#e3a078",["64","62","66","63","73",""],0,70,"MCO",0,25,74,{"pelo":"crew","barba":"ninguna","piel":"medio_calido","peloColor":"negro","barbaColor":"negro"}],
+["30","DK",0,"Lucas Hey","DF","#fec2a5",["64","30","52","70","73",""],0,70,"",0,23,76,{"pelo":"ondulado_medio","barba":"ninguna","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["31","CZ",0,"Lukáš Ambros","MCO","#fec2a5",["71","61","72","49","64",""],0,71,"MC",0,22,78,{"pelo":"ondulado","barba":"perilla","piel":"melocoton_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["32","SN",0,"Ilay Camara","LD","#bc825e",["79","54","66","61","68",""],0,69,"MI",0,23,75,{"pelo":"afrofade","barba":"perilla","piel":"moreno","peloColor":"negro","barbaColor":"negro"}],
+["33","DE",0,"Zoumana Keita","DF","#7d4e37",["56","24","39","58","70",""],0,61,"",0,20,72,{"pelo":"rapado","barba":"ninguna","piel":"oscuro","peloColor":"negro","barbaColor":"negro"}]];
+ANDSQ=benchSel(sortSquad(ANDSQ,['PO','LI','DF','DF','LD','MI','MCD','MC','MD','DC','DC']),PBN,1);
+ANDSQ.forEach(function(p){p[7]=STR(+p[8])});
+SQUADS['Anderlecht']=Object.assign({},SQUADS['Benfica'],{sq:ANDSQ,f:'4-4-2',LN:[5,4,2],POS:[[651,746],[370,584],[582,626],[720,626],[950,584],[370,455],[556,486],[746,486],[932,455],[524,268],[778,268]],SL:[['PO'],['LI','MI'],['DF'],['DF'],['LD','MD'],['MI','EI','LI'],['MCD','MC'],['MC','MCD'],['MD','ED','LD'],['DC'],['DC']],BN:PBN});
 /* plantillas de Lyon (4-3-3), Marsella (4-2-3-1) y Rennes (4-1-4-1), datos del usuario */
 var LYOSQ=[
 ["1","SN",0,"Lassine Diarra","PO","#7d4e37",["65","60","","","34","63"],0,64,"",0,23,74,{"pelo":"rapado","barba":"ninguna","piel":"oscuro","peloColor":"negro","barbaColor":"negro"}],
@@ -3906,8 +4257,17 @@ window.FORMS=(function(){var B=SQUADS['Sporting Braga'],Pt=SQUADS['FC Porto'],Bn
   SL:[['PO'],['LI','MI'],['DF'],['DF'],['LD','MD'],['MI','EI','LI'],['MCD','MC'],['MC','MCD'],['MD','ED','LD'],['MCO','DC','MC'],['DC']],BN:PBN},
  '4-1-4-1':{slots:['PO','LI','DF','DF','LD','MCD','MI','MC','MC','MD','DC'],LN:[5,5,1],
   POS:[[651,746],[370,584],[582,626],[720,626],[950,584],[651,505],[370,390],[546,410],[756,410],[932,390],[651,255]],
-  SL:[['PO'],['LI','MI'],['DF'],['DF'],['LD','MD'],['MCD','MC'],['MI','EI','LI'],['MC','MCD','MCO'],['MC','MCD','MCO'],['MD','ED','LD'],['DC']],BN:PBN}}})();
-window.FORDER=['3-4-2-1','3-4-3','4-3-3','4-2-3-1','4-3-2-1','4-4-1-1','4-1-4-1'];
+  SL:[['PO'],['LI','MI'],['DF'],['DF'],['LD','MD'],['MCD','MC'],['MI','EI','LI'],['MC','MCD','MCO'],['MC','MCD','MCO'],['MD','ED','LD'],['DC']],BN:PBN},
+ '3-4-1-2':{slots:['PO','DF','DF','DF','MI','MCD','MC','MD','MCO','DC','DC'],LN:[4,5,2],
+  POS:[[651,746],[443,631],[651,630],[859,631],[330,480],[540,505],[770,505],[975,480],[651,390],[524,268],[778,268]],
+  SL:[['PO'],['DF'],['DF'],['DF'],['MI','EI','LI'],['MCD','MC'],['MC','MCD'],['MD','ED','LD'],['MCO','MC','MI','MD'],['DC'],['DC']],BN:PBN},
+ '4-4-2':{slots:['PO','LI','DF','DF','LD','MI','MCD','MC','MD','DC','DC'],LN:[5,4,2],
+  POS:[[651,746],[370,584],[582,626],[720,626],[950,584],[370,455],[556,486],[746,486],[932,455],[524,268],[778,268]],
+  SL:[['PO'],['LI','MI'],['DF'],['DF'],['LD','MD'],['MI','EI','LI'],['MCD','MC'],['MC','MCD'],['MD','ED','LD'],['DC'],['DC']],BN:PBN},
+ '4-2-1-3':{slots:['PO','LI','DF','DF','LD','MCD','MCD','MCO','EI','ED','DC'],LN:[5,3,3],
+  POS:[[651,746],[370,584],[582,626],[720,626],[950,584],[540,495],[762,495],[651,385],[398,300],[905,300],[651,250]],
+  SL:[['PO'],['LI','MI'],['DF'],['DF'],['LD','MD'],['MCD','MC'],['MCD','MC'],['MCO','MC'],['EI','MI'],['ED','MD'],['DC']],BN:PBN}}})();
+window.FORDER=['3-4-2-1','3-4-3','4-3-3','4-2-3-1','4-3-2-1','4-4-1-1','4-1-4-1','4-4-2','3-4-1-2','4-2-1-3'];
 window.GFORM=function(f,save){var C=window.CURCFG,name=window.CTEAM&&CTEAM[0];if(!C||!name||!SQUADS[name]||!FORMS[f])return;
  if(!C.f0)C.f0=C.f;var F=FORMS[f];
  /* al cambiar de formación se parte del once que hay puesto (campo, suplentes, reservas), no del original */
@@ -4899,7 +5259,7 @@ addEventListener('DOMContentLoaded',function(){var loc={};try{loc=JSON.parse(loc
   function campo(){var m=LR.res[0],f=m.f,F=document.createElement('iframe');PH='campo';
    function eq(t){var d=document.createElement('div');d.innerHTML=cr(t,100);var im=d.querySelector('img');var k=Array.isArray(t[1])?t[1]:[t[1],t[2]];return {once:once(t),lanz:LANZADORES(t[0],SQUADOF(t).sq),tactica:SQUADOF(t).f,plan:window.CTEAM&&t[0]==CTEAM[0]?PLANUI():null,nombre:t[0],c1:hex(k[0]),c2:hex(k[1]),escudo:im?im.src:'',equipaciones:window.KITDE?KITDE(t[0]):null}}
    // once segun la tactica del club: portero y luego cada linea de atras adelante, de izquierda a derecha
-   function once(t,orig){var F={'3-4-2-1':[[1,2,3],[6,4,5,7],[8,9],[10]],'3-4-3':[[1,2,3],[4,5,6,7],[8,10,9]],'4-3-3':[[1,2,3,4],[5,6,7],[8,10,9]],'4-2-3-1':[[1,2,3,4],[5,6],[7,8,9],[10]],'4-3-2-1':[[1,2,3,4],[5,6,7],[8,9],[10]],'4-4-1-1':[[1,2,3,4],[5,6,7,8],[9],[10]],'4-1-4-1':[[1,2,3,4],[5],[6,7,8,9],[10]],'4-4-2':[[1,2,3,4],[8,5,6,9],[7,10]]};
+   function once(t,orig){var F={'3-4-2-1':[[1,2,3],[6,4,5,7],[8,9],[10]],'3-4-3':[[1,2,3],[4,5,6,7],[8,10,9]],'4-3-3':[[1,2,3,4],[5,6,7],[8,10,9]],'4-2-3-1':[[1,2,3,4],[5,6],[7,8,9],[10]],'4-3-2-1':[[1,2,3,4],[5,6,7],[8,9],[10]],'4-4-1-1':[[1,2,3,4],[5,6,7,8],[9],[10]],'4-1-4-1':[[1,2,3,4],[5],[6,7,8,9],[10]],'4-4-2':[[1,2,3,4],[5,6,7,8],[9,10]],'3-4-1-2':[[1,2,3],[4,5,6,7],[8],[9,10]],'4-2-1-3':[[1,2,3,4],[5,6],[7],[8,10,9]]};
     var S=SQUADOF(t),f=F[S.f]?S.f:'4-4-2',puesto=sortSquad(S.sq.slice(0,11).map(function(p){var q=p.slice();q[4]=p[10]||p[4];return q}),window.FORMS&&FORMS[f]&&FORMS[f].slots);
     // mi equipo: cada uno donde esta puesto en Gestion del Equipo, no por su posicion natural
     if(window.CTEAM&&t[0]==CTEAM[0]&&window.TKS&&TKS.length){var C=CURCFG,once11={},mios=[],n=0;S.sq.slice(0,11).forEach(function(p){once11[p[3]]=p});
@@ -6340,8 +6700,11 @@ function gala(){var w=window.INDIV&&INDIV.historial().filter(function(x){return 
    '3-4-2-1':[G,F(250),F(472),F(694),M(['MI'],130,285),M(['MCD','MC'],355,295),M(['MCD','MC'],589,295),M(['MD'],814,285),M(['MCO'],300,180),M(['MCO'],644,180),D(['DC'],472,70)],
    '4-3-2-1':[G,LI,F(330),F(614),LD,M(['MCD','MC'],250,295),M(['MC','MCD'],472,310),M(['MC','MCD'],694,295),M(['MCO'],300,180),M(['MCO'],644,180),D(['DC'],472,70)],
    '4-4-1-1':[G,LI,F(330),F(614),LD,M(['MI'],180,265),M(['MCD','MC'],360,295),M(['MC','MCD'],584,295),M(['MD'],764,265),M(['MCO'],472,170),D(['DC'],472,70)],
-   '4-1-4-1':[G,LI,F(330),F(614),LD,M(['MCD','MC'],472,320),M(['MI'],180,195),M(['MC','MCO'],360,215),M(['MC','MCO'],584,215),M(['MD'],764,195),D(['DC'],472,70)]};
-  ['4-2-3-1','3-4-2-1','4-3-2-1','4-4-1-1','4-1-4-1'].forEach(function(k){XIFORM[k]=XIFORM[k].map(function(q){return q[0]=='DEF'?[q[0],q[1],q[2],412]:q[3]==295?[q[0],q[1],q[2],286]:q})});
+   '4-1-4-1':[G,LI,F(330),F(614),LD,M(['MCD','MC'],472,320),M(['MI'],180,195),M(['MC','MCO'],360,215),M(['MC','MCO'],584,215),M(['MD'],764,195),D(['DC'],472,70)],
+   '4-4-2':[G,LI,F(330),F(614),LD,M(['MI'],180,250),M(['MCD','MC'],360,295),M(['MC','MCD'],584,295),M(['MD'],764,250),D(['DC'],350,90),D(['DC'],594,90)],
+   '3-4-1-2':[G,F(250),F(472),F(694),M(['MI'],130,285),M(['MCD','MC'],355,295),M(['MC','MCD'],589,295),M(['MD'],814,285),M(['MCO'],472,180),D(['DC'],350,70),D(['DC'],594,70)],
+   '4-2-1-3':[G,LI,F(330),F(614),LD,M(['MCD','MC'],350,295),M(['MCD','MC'],594,295),M(['MCO','MC'],472,215)].concat(TRI)};
+  ['4-2-3-1','3-4-2-1','4-3-2-1','4-4-1-1','4-1-4-1','4-4-2','3-4-1-2','4-2-1-3'].forEach(function(k){XIFORM[k]=XIFORM[k].map(function(q){return q[0]=='DEF'?[q[0],q[1],q[2],412]:q[3]==295?[q[0],q[1],q[2],286]:q})});
   function place(sl,by){var used={},res=[],sum=0,fit=0,need={},got={},line;
    sl.forEach(function(q){need[q[0]]=(need[q[0]]||0)+1});
    for(line in need){var L=(by[line]||[]).filter(function(x){return !used[x.r.team+'|'+x.r.name]}).slice(0,need[line]);if(L.length<need[line])return null;L.forEach(function(x){used[x.r.team+'|'+x.r.name]=1;sum+=x.rating});got[line]=L}
