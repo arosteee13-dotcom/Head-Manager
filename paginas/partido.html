@@ -2520,11 +2520,23 @@ function mapa(){
    caja_(0,0,300,H,'#8aa862');for(let b=30;b<H;b+=44)for(let a=26;a<290;a+=44){arbol(a,b,15,'#3f7a3a');bola(a+5,b+3,4,'#f08a1d')}
    for(const [a,rx] of [[1600,300],[1950,260]]){x.fillStyle='#7d8a63';x.beginPath();x.moveTo(a-rx,150);x.lineTo(a,0);x.lineTo(a+rx,150);x.fill()}
    via([[300,150],[W,150]],26);via([[330,0],[330,H]],26)},
-  'Benfica'(){ // Lisboa: barrio denso, autovia al norte, centro comercial y aparcamientos
-   caja_(0,0,W,H,'#a7a49c');barrio(['#c0705a','#d49a6a','#e8dcc0','#b5604c','#f0ece2'],96,true);
-   caja_(0,44,W,120,'#8f9a74');via([[0,82],[W,82]],44);via([[0,134],[W,134]],44);bosque(0,100,W,10,30,['#4c7d44']);
-   caja_(20,330,300,250,'#a7a49c');casa(46,350,250,200,'#dfe3e8',false);for(let k=0;k<4;k++)caja_(70+k*56,385,34,130,'#7fb2dc',4);
-   caja_(W-330,300,320,440,'#a7a49c');aparca(W-310,320,7,10)},
+  'Benfica'(){ // Da Luz visto como en el satelite, girado para que el campo quede horizontal
+   caja_(0,0,W,H,'#b9b3a7');
+   // arriba la avenida Machado Santos; abajo la 2a Circular y Lusiada con su lazo
+   via([[-20,30],[W+20,56]],40);for(let a=30;a<W;a+=70)arbol(a,a/W*26+66,10,'#5b7a48');
+   caja_(0,H-190,400,190,'#97a274');x.strokeStyle='#55585f';x.lineWidth=30;x.beginPath();x.arc(200,H-150,88,0,7);x.stroke();bola(200,H-150,70,'#8a9a68');
+   via([[-20,H-200],[420,H-14],[W+20,H]],46);
+   // norte (izquierda): aparcamientos
+   aparca(14,170,4,9);aparca(14,420,4,9);
+   // sureste (arriba a la derecha): campo de entrenamiento
+   caja_(W-270,110,256,236,'#3f5f43',6);caja_(W-260,120,236,216,'#4f8a52');for(let k=0;k<6;k+=2)caja_(W-260+k*39.4,120,39.4,216,'#59965a');
+   x.strokeStyle='#e8f2e4';x.lineWidth=3;x.strokeRect(W-250,130,216,196);raya([[W-142,130],[W-142,326]],'#e8f2e4',3);x.beginPath();x.arc(W-142,228,28,0,7);x.stroke();x.strokeRect(W-250,182,36,92);x.strokeRect(W-70,182,36,92);
+   // sur (derecha): pabellones blancos y la cupula nervada
+   casa(W-236,390,140,290,'#d6dce4',false);for(let b=462;b<660;b+=68)raya([[W-228,b],[W-104,b]],'#aab4c2',4);
+   casa(W-88,420,72,210,'#c9d1dc',false);
+   const cx_=W-140,cy_=730;x.fillStyle='#0003';x.beginPath();x.arc(cx_+10,cy_+12,124,0,Math.PI);x.fill();x.fillStyle='#e4e8ee';x.beginPath();x.arc(cx_,cy_,124,0,Math.PI);x.fill();
+   for(let k=1;k<9;k++){const g=k*Math.PI/9;raya([[cx_,cy_],[cx_+Math.cos(g)*122,cy_+Math.sin(g)*122]],'#b3bdca',4)}
+   bola(W-286,928,46,'#0003');bola(W-294,920,46,'#d9dde3');bola(W-294,920,26,'#b8c0cc')},
   'FC Porto'(){ // Oporto: el Duero con un puente, circunvalacion y tejados rojos
    caja_(0,0,W,H,'#9d9a93');barrio(['#b84f38','#c96a45','#a8432f','#d98a5c','#e6d3b0'],82,true);
    const rio=[[-40,250],[140,330],[190,520],[120,720],[200,H+40]];raya(rio,'#c9bb95',190);raya(rio,'#3f7c96',150);for(let k=0;k<30;k++)caja_(60+r()*200,300+r()*600,26+r()*30,4,'#ffffff30',2);
@@ -2755,12 +2767,23 @@ function mapa(){
  // anillo de cubierta: ovalo exterior menos el hueco central
  const anillo=(rx,ry,hx,hy,col)=>{x.fillStyle=col;x.beginPath();x.ellipse(W/2,fy+fh/2,rx,ry,0,0,7);x.ellipse(W/2,fy+fh/2,hx,hy,0,0,7);x.fill('evenodd')};
  const recinto={
-  'Benfica'(){ // ovalo, anillos rojos, cubierta translucida colgada de 4 arcos rojos
-   caja_(W/2-sw/2-20,sy-10,sw+40,sh+40,'#0003',260);for(let k=0;k<64;k++){const g=k*Math.PI/32;linea(W/2+Math.cos(g)*sw*.49,fy+fh/2+Math.sin(g)*sh*.52,W/2+Math.cos(g)*sw*.53,fy+fh/2+Math.sin(g)*sh*.55,'#c8102e',9)}
-   anillo(sw*.5,sh*.52,0,0,'#b9c6cf');for(const [k,col] of [[0,'#a80d24'],[1,'#c8102e'],[2,'#e0243c']])anillo(fw*.5+210-k*55,fh*.5+200-k*50,0,0,col);
-   anillo(sw*.5,sh*.52,fw*.5+120,fh*.5+105,'#eef4f8b0');rotulo(W/2,fy-118,'#fff');
-   for(const [a,b] of esquinas){x.strokeStyle='#d5102a';x.lineWidth=20;x.beginPath();x.moveTo(a,b);x.quadraticCurveTo(W/2+(a-W/2)*.55,fy+fh/2+(b-fy-fh/2)*1.3,W/2,fy+fh/2+(b<fy?-1:1)*(fh/2+150));x.stroke();bola(a,b,17,'#8a0a1d')}
-   pantalla(fx-150,fy+fh*.36,34,fh*.28);pantalla(fx+fw+116,fy+fh*.36,34,fh*.28)},
+  'Benfica'(){ // ovalo con paseo rosa, membrana clara, estrella blanca de 4 puntas y tirantes rojos
+   const cx=W/2,cy=fy+fh/2,px=sw*.43,py=sh*.42;
+   const elip=(rx,ry,col,dx=0,dy=0)=>{x.fillStyle=col;x.beginPath();x.ellipse(cx+dx,cy+dy,rx,ry,0,0,7);x.fill()};
+   elip(sw*.63,sh*.665,'#0003',12,16);elip(sw*.62,sh*.65,'#2f3a52',0,-8);elip(sw*.612,sh*.64,'#c97f88',0,6);elip(sw*.58,sh*.605,'#8f8a84');elip(sw*.567,sh*.59,'#d6d0c6');
+   for(let k=0;k<56;k++){const g=k*Math.PI/28;linea(cx+Math.cos(g)*sw*.4,cy+Math.sin(g)*sh*.4,cx+Math.cos(g)*sw*.565,cy+Math.sin(g)*sh*.588,'#bdb7ae',3)}
+   // estrella de membrana translucida alrededor de la abertura
+   x.fillStyle='#f4f5f6';x.beginPath();x.moveTo(cx-px,cy-py);
+   x.quadraticCurveTo(cx,cy-py+66,cx+px,cy-py);x.quadraticCurveTo(cx+px-130,cy,cx+px,cy+py);
+   x.quadraticCurveTo(cx,cy+py-66,cx-px,cy+py);x.quadraticCurveTo(cx-px+130,cy,cx-px,cy-py);x.fill();
+   // abertura: borde de gradas rojas
+   caja_(fx-34,fy-28,fw+68,fh+56,'#a8324a',84);caja_(fx-20,fy-16,fw+40,fh+32,'#141a26',62);
+   // tirantes: dobles en los laterales, sencillos en los fondos, y patas hacia el borde
+   const tirante=(a,b,c,d,mx,my,g)=>{x.lineCap='round';x.strokeStyle='#0002';x.lineWidth=g;x.beginPath();x.moveTo(a+6,b+9);x.quadraticCurveTo(mx+6,my+9,c+6,d+9);x.stroke();x.strokeStyle='#c22b3c';x.beginPath();x.moveTo(a,b);x.quadraticCurveTo(mx,my,c,d);x.stroke()};
+   for(const s_ of [-1,1]){const b=cy+s_*py;tirante(cx-px,b,cx+px,b,cx,b+s_*40,10);tirante(cx-px,b,cx+px,b,cx,b,7);
+    const a=cx+s_*px;tirante(a,cy-py,a,cy+py,a+s_*46,cy,7)}
+   for(const [i,j] of [[-1,-1],[1,-1],[-1,1],[1,1]]){const a=cx+i*px,b=cy+j*py;tirante(a,b,a+i*sw*.085,b+j*sh*.012,a+i*sw*.05,b,7);tirante(a,b,a+i*sw*.02,b+j*sh*.095,a,b+j*sh*.05,7);bola(a+5,b+7,19,'#0004');bola(a,b,19,'#8a0a1d');bola(a,b,8,'#f4f5f6')}
+   rotulo(cx,fy-136,'#c8102e');pantalla(fx-132,fy+fh*.36,34,fh*.28);pantalla(fx+fw+98,fy+fh*.36,34,fh*.28)},
   'FC Porto'(){ // rectangular, franjas azul y blanco, esquinas abiertas, dos vigas blancas en los laterales
    base('#c6c8cc','#8d9096',60);asientos(5,(k,t)=>(t*7+(k>>1))%5<2?'#eef1f6':'#0b2a6f');
    for(const [a,b] of esquinas){caja_(a+(a<W/2?30:-160),b+(b<fy?26:-106),130,80,'#7c7f86');for(let k=0;k<4;k++)linea(a+(a<W/2?40:-150)+k*32,b+(b<fy?30:-30),a+(a<W/2?40:-150)+k*32,b+(b<fy?100:-100),'#a9acb2',8)}
