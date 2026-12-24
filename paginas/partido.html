@@ -1563,6 +1563,8 @@ function lanzar(desde,a,dur,alto,fin,z1,z0,corta){suelto=null;z1=z1||0;z0=z0||0;
 function volar(dt){const f=vuelo;f.t+=dt;const t=Math.min(f.T,f.t), e=Math.exp(-f.K*t), r=(1-e)/f.K, vz0=(f.z1-f.z0)/f.T+f.g*f.T/2;
  balon_.u=f.u0+f.vu*r;balon_.v=f.v0+f.vv*r;balon_.z=Math.max(0,f.z0+vz0*t-f.g*t*t/2);
  const vel={vu:f.vu*e,vv:f.vv*e,vz:vz0-f.g*t};
+ const s=f.salto;if(s&&f.t>=f.T-.3){const k=Math.min(1,dt/Math.max(dt,f.T-f.t+dt));
+  for(const [j,u,v] of s){if(!j.acc||j.acc.nombre!=='cabeza'){accion(j,'cabeza',.72);j.giro=mira(f.u0-j.u,f.v0-j.v)}j.u+=(u-j.u)*k;j.v+=(v-j.v)*k}}
  if(f.t>=f.T){vuelo=null;balon_.u=f.u1;balon_.v=f.v1;balon_.z=f.z1;f.fin(vel);
   if(suelto&&!f.z1&&suelto.vz===undefined&&-vel.vz>BOTE){suelto.vz=-vel.vz*.65;suelto.bote=true;suelto.du*=.7;suelto.dv*=.7}}
  else if(f.corta&&f.t>.1)interceptar(f,vel)}
@@ -1604,7 +1606,7 @@ function rodar(dt){const s=suelto,roce=CLI&&CLI.t==='llu'?.75:CLI&&CLI.t==='nie'
  if(balon_.z>0||s.vz>0){s.vz=(s.vz||0)-G*dt;balon_.z+=s.vz*dt;
   if(balon_.z<=0){balon_.z=0;if(-s.vz>BOTE){s.vz*=-.55;s.du*=.7;s.dv*=.7}else s.vz=0}}
  balon_.u=acota(balon_.u+s.du*dt,.03,.97);balon_.v+=s.dv*dt;s.du*=f;s.dv*=f;
- if(balon_.v<0||balon_.v>1){if(puedeParar()){saqueBanda(balon_.v<0?0:1);return}balon_.v=acota(balon_.v,.02,.98);s.dv=0}
+ if(balon_.v<-.01||balon_.v>1.01){if(!jugada&&!tirando){saqueBanda(balon_.v<0?0:1);return}balon_.v=acota(balon_.v,.02,.98);s.dv=0}
  if(s.reb){if(s.t<1)return;
   const c=J.filter(o=>o.i>0&&!fuera(o)).sort((a,b)=>dist(a,balon_)-dist(b,balon_))[0], ata=s.reb.ata;suelto=null;
   if(c.t!==ata){accion(c,'chutar',.45);despejar(c);return}
@@ -1634,7 +1636,7 @@ function chutar(j,gol,alto,tipo,z0){
  // vaselina: cruzada, en diagonal hacia el palo contrario (92 = pedida por la escena de prueba)
  const picar=tipo!=='cabeza'&&j.i>0&&(alto===92||(alto===undefined&&manoAMano(j)&&Math.random()<.4));
  if(picar){v=j.v<.5?az(.515,.545):az(.455,.485);alto=100;t*=1.6}
- if(tipo==='cabeza')accion(j,'cabeza',.65);else if(j.i>0)accion(j,'chutar',.55);
+ if(tipo==='cabeza'){if(!j.acc||j.acc.nombre!=='cabeza')accion(j,'cabeza',.65)}else if(j.i>0)accion(j,'chutar',.55);
  dueno=null;ultimo=j.t;
  const modo=j.modo, dm=Math.round(Math.hypot((linea-balon_.u)*105,(balon_.v-.5)*68));j.modo=null;
  let zIni=z0||0;const lz=(de,a,dur,alto2,fin)=>{const z=zIni;zIni=0;lanzar(de,a,dur,alto2,fin,0,z)};
@@ -1731,7 +1733,7 @@ function corner(t){_passCancel();
   const bien=Math.random()<atr(saca,'pas')/160;
   saca.giro=mira(meta.u-saca.u,meta.v-saca.v);ultimo=t;
   accion(saca,'chutar',.55);
-  lanzar(saca,meta,.9,c.suelto?95:130,()=>dueloAereo(t,meta,c.suelto?null:a,c.v+(bien?.12:-.18)),34);
+  let par;lanzar(saca,meta,.9,c.suelto?95:130,vel=>dueloAereo(t,meta,c.suelto?null:a,c.v+(bien?.12:-.18),par,vel),34,0,1);par=saltoAereo(t,meta,c.suelto?null:a);
   if(!c.suelto)vuelo.para=a;
  },'CÓRNER');
 }
@@ -1743,7 +1745,7 @@ function centro(t,saca,ata,den,desde,txt){const d=t?-1:1,u=d>0?1:0;
   const meta={u:d>0?acota(a.u,.82,.93):1-acota(a.u,.82,.93),v:acota(a.v,.3,.7)};
   saca.giro=mira(meta.u-saca.u,meta.v-saca.v);ultimo=t;
   accion(saca,'chutar',.55);
-  lanzar(saca,meta,.8,130,()=>dueloAereo(t,meta,a,bien?.12:-.18),34);
+  let par;lanzar(saca,meta,.8,130,vel=>dueloAereo(t,meta,a,bien?.12:-.18,par,vel),34,0,1);par=saltoAereo(t,meta,a);
   vuelo.para=a;
  },txt)}
 // centro desde la linea de fondo en jugada abierta: el extremo/carrilero cuelga al area
@@ -1758,21 +1760,26 @@ function centrar(j){const ats=atacantesEnArea(j);if(!ats.length)return false;
  const blanco=orden[Math.random()<.72?0:Math.min(1,orden.length-1)];
  const meta={u:d>0?.87:.13,v:acota(.5+(blanco.v-.5)*.3+az(-.05,.05),.28,.72)};
  j.giro=mira(meta.u-j.u,meta.v-j.v);ultimo=j.t;accion(j,'chutar',.55);
- lanzar(j,meta,.85,155,()=>dueloAereo(j.t,meta,blanco),38);
+ let par;lanzar(j,meta,.85,155,vel=>dueloAereo(j.t,meta,blanco,0,par,vel),34,38,1);par=saltoAereo(j.t,meta,blanco);
  vuelo.para=blanco;return true}
 // duelo aereo en el area: los dos mas cercanos saltan y el que gana cabecea a puerta o despeja
-function dueloAereo(t,meta,cabeceador,ventaja){
- const att=cabeceador&&!fuera(cabeceador)?cabeceador:J.filter(o=>o.t===t&&o.i>0&&!fuera(o)).sort((a,b)=>dist(a,meta)-dist(b,meta))[0];
+function duelistas(t,meta,cabeceador){
+ const cerca=e=>J.filter(o=>o.t===e&&o.i>0&&!fuera(o)).sort((a,b)=>dist(a,meta)-dist(b,meta))[0];
+ return [cabeceador&&!fuera(cabeceador)?cabeceador:cerca(t),cerca(1-t)]}
+// al salir el centro: los dos atacan el punto de caida y saltan justo antes de que llegue
+function saltoAereo(t,meta,cabeceador){const par=duelistas(t,meta,cabeceador), [att,def]=par;if(!att||!vuelo)return par;
+ vuelo.salto=[[att,meta.u,meta.v]];if(def)vuelo.salto.push([def,acota(meta.u+(t?.012:-.012),.02,.98),acota(meta.v,.04,.96)]);
+ for(const [j,u,v] of vuelo.salto)j.des={u,v,t:reloj+2,ritmo:1.7};
+ return par}
+function dueloAereo(t,meta,cabeceador,ventaja,par,vel){
+ const [att,def]=par||duelistas(t,meta,cabeceador), z=Math.max(0,balon_.z);
  if(!att)return;
- const def=J.filter(o=>o.t!==t&&o.i>0&&!fuera(o)).sort((a,b)=>dist(a,meta)-dist(b,meta))[0];
- const mov=[[att,meta.u,meta.v]];if(def)mov.push([def,acota(meta.u+(t?.012:-.012),.02,.98),acota(meta.v,.04,.96)]);
- parar(.24,mov,()=>{
-  if(def)def.acc=null;
-  const p=acota(.52+((atr(att,'dis')+atr(att,'ent')*.45)-((def?atr(def,'def')+atr(def,'ent')*.45:0)))/180+(ventaja||0),.15,.88);
-  if(!def||Math.random()<p)chutar(att,false,55,'cabeza',Math.max(0,balon_.z));
-  else despejar(def,Math.max(0,balon_.z));
- },'');
- accion(att,'cabeza',.72);if(def)accion(def,'cabeza',.72);
+ // a veces nadie llega: el balon pasa de largo y sigue vivo
+ if(vel&&Math.random()<.14){const du=vel.vu*.3, dv=vel.vv*.3;
+  lanzar({u:balon_.u,v:balon_.v},{u:acota(balon_.u+du,.04,.96),v:balon_.v+dv},.45,6,()=>{suelto={du:du*.6,dv:dv*.6,t:0,para:null}},0,z,1);return}
+ const p=acota(.52+((atr(att,'dis')+atr(att,'ent')*.45)-((def?atr(def,'def')+atr(def,'ent')*.45:0)))/180+(ventaja||0),.15,.88);
+ if(!def||Math.random()<p)chutar(att,false,55,'cabeza',z);
+ else despejar(def,z);
 }
 // ---------- faltas y penaltis ----------
 // el de Roles; si no esta en el campo, el mejor en disparo (penalti) o en pase
@@ -1884,12 +1891,15 @@ function jugadaGol(g){
 }
 function seguirJugada(dt){const q=jugada;q.t+=dt;
  const pase=(de,a,dur,alto,paso)=>{q.paso=-1;dueno=null;lanzar(de,a,dur,alto,()=>{q.paso=paso;if(a.t!==undefined){dueno=a;a.freno=9}})};
+ const remata=()=>{GOLES.shift();jugada=null;chutar(q.o,true,55,'cabeza',balon_.z)};
  if(q.paso===0){const x=q.m||q.a||q.o;ultimo=x.t;pase(balon_,x,.5,12,x===q.o?3:x===q.a?2:1)}
  else if(q.paso===1&&q.t>1){const x=q.a||q.o;pase(dueno||balon_,x,.6,15,x===q.o?3:2)}
- else if(q.paso===2&&q.t>1.9){const cruz=Math.abs((dueno||balon_).v-.5)>.22;q.cabeza=cruz;pase(dueno||balon_,q.spot,.75,cruz?110:20,3)}
+ else if(q.paso===2&&q.t>1.9){const cruz=Math.abs((dueno||balon_).v-.5)>.22;
+  if(!cruz)pase(dueno||balon_,q.spot,.75,20,3);
+  else if(minuto>=q.g.m-.45){q.paso=-1;const de=dueno||balon_;dueno=null;lanzar(de,q.spot,.75,110,remata,30);vuelo.salto=[[q.o,q.spot.u,q.spot.v]]}}
  // el goleador llega al balon y define cuando toca
  else if(q.paso===3){if(dueno!==q.o&&dist(q.o,balon_)<.05){dueno=q.o;q.o.freno=9}
-  if((dueno===q.o&&minuto>=q.g.m)||minuto>=q.g.m+2){GOLES.shift();jugada=null;const o=q.o;dueno=null;balon_={u:o.u,v:o.v,z:0};if(q.cabeza)chutar(o,true,55,'cabeza');else chutar(o,true)}}
+  if((dueno===q.o&&minuto>=q.g.m)||minuto>=q.g.m+2){GOLES.shift();jugada=null;const o=q.o;dueno=null;balon_={u:o.u,v:o.v,z:0};chutar(o,true)}}
 }
 let avisos=[];const setT=(s,f)=>avisos.push({s,f});
 // final: se van en dos filas por el tunel de abajo; un toque lo salta
@@ -1957,7 +1967,7 @@ function paso_(dt){
  if(EXT&&!forzado&&minuto>=88&&puedeParar())for(const t of [0,1])if(marcador[t]-marcador[1-t]===-1&&!(t===MIO&&TOCADO)){forzado=true;balon_.v=Math.random()<.5?0:1;corner(t);return}
  if(jugada)seguirJugada(dt);
  if(vuelo){volar(dt);
-  if(vuelo&&(balon_.v<0||balon_.v>1)){if(puedeParar())saqueBanda(balon_.v<0?0:1);else balon_.v=acota(balon_.v,.02,.98)}
+  if(vuelo&&(balon_.v<-.01||balon_.v>1.01)){if(!jugada&&!tirando)saqueBanda(balon_.v<0?0:1);else balon_.v=acota(balon_.v,.02,.98)}
   if(parada)return}
  if(roja&&(roja.t-=dt)<=0)roja=null;
  if(amarilla&&(amarilla.t-=dt)<=0)amarilla=null;
@@ -1972,9 +1982,9 @@ function paso_(dt){
  if(suelto)rodar(dt);
  if(parada)return;
  // los dos rivales mas cercanos van a por el balon
- const presion=new Set();for(const t of [0,1])if(!dueno||dueno.t!==t){const p=situacion(t).p;
+ const obj=vuelo?{u:vuelo.u1,v:vuelo.v1}:balon_, presion=new Set();for(const t of [0,1])if(!dueno||dueno.t!==t){const p=situacion(t).p;
   if(dueno&&p===0&&(t?1-balon_.u:balon_.u)>.5)continue; // presion baja: espera en su campo
-  J.filter(j=>j.t===t&&j.i>0&&!fuera(j)).sort((a,b)=>dist(a,balon_)-dist(b,balon_)).slice(0,dueno?(p===2?3:2):1).forEach(j=>presion.add(j))}
+  J.filter(j=>j.t===t&&j.i>0&&!fuera(j)).sort((a,b)=>dist(a,obj)-dist(b,obj)).slice(0,dueno?(p===2?3:2):1).forEach(j=>presion.add(j))}
  for(const j of J){
   if(fuera(j)){j.acc=null;j.corre=!j.ido;if(!j.ido){const b=j.v<.5?-.12:1.12;avanzar(j,j.u,b,.55,dt);j.giro=b<0?180:0;j.ido=j.v<-.07||j.v>1.09}continue}
   if(j.acc){j.corre=false;j.rapidez=0;continue}
@@ -1990,7 +2000,7 @@ function paso_(dt){
    if(j.i===0){mu=j.u;mv=j.v}else{mu=j.u+d*.2;mv=j.burst>0?j.lado:j.v+Math.sin(reloj*1.3+j.i)*.12;ritmo=situacion(j.t).e?.85:.6}
   }else if((vuelo&&vuelo.para===j)||(suelto&&suelto.para===j)){mu=vuelo?vuelo.u1:balon_.u;mv=vuelo?vuelo.v1:balon_.v;ritmo=1
   }else if(j.i===0&&suelto&&(j.t?1-balon_.u:balon_.u)<.18){mu=balon_.u;mv=balon_.v;ritmo=1
-  }else if(presion.has(j)){mu=balon_.u-(dueno?d*.012:0);mv=balon_.v;ritmo=1}
+  }else if(presion.has(j)){mu=obj.u-(dueno?d*.012:0);mv=obj.v;ritmo=vuelo?1.3:1}
   else if(j.i===0&&dueno&&dueno.t!==j.t&&manoAMano(dueno)){mu=j.t?.915:.085;mv=.5+(dueno.v-.5)*.35;ritmo=1.3}
   else if(j.i===0){mu=j.t?.975:.025;mv=Math.max(.44,Math.min(.56,balon_.v));ritmo=Math.abs(j.u-mu)>.2?1.4:.6}
   else{const ataca=dueno&&dueno.t===j.t, T=situacion(j.t), casa=x=>d>0?x:1-x, bloque=(casa(balon_.u)-.5)*.62+.12*(T.m-1);
