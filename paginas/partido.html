@@ -6,7 +6,9 @@
 #aj svg{transition:transform .28s}#aj[aria-expanded=true] svg{transform:rotate(90deg)}
 @media(prefers-reduced-motion:reduce){#menu button{animation:none}#aj svg{transition:none}}
 #carga{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#10162a}
-#mandos{position:absolute;right:12px;bottom:8px;display:flex;gap:8px;align-items:center}button{font:inherit;color:#fff;background:#0006;border:0;border-radius:7px;cursor:pointer}#mandos>button,#menu button{width:40px;height:40px;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:400}#mandos svg{width:26px;height:26px}button.si{background:#2d5fd0}#p .b,#p.si .a{display:none}#p.si .b{display:inline}#vel{min-width:30px;text-align:center;font-weight:800;text-shadow:0 1px 2px #000}#menu{position:absolute;right:0;bottom:48px;display:flex;gap:6px}#menu[hidden],#menu button[hidden]{display:none}</style></head><body>
+#mandos{position:absolute;right:12px;bottom:8px;display:flex;gap:8px;align-items:center}button{font:inherit;color:#fff;background:#0006;border:0;border-radius:7px;cursor:pointer}#mandos>button,#menu button{width:40px;height:40px;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:400}#mandos svg{width:26px;height:26px}button.si{background:#2d5fd0}#p .b,#p.si .a{display:none}#p.si .b{display:inline}#vel{min-width:30px;text-align:center;font-weight:800;text-shadow:0 1px 2px #000}#menu{position:absolute;right:0;bottom:48px;display:flex;gap:6px}#menu[hidden],#menu button[hidden]{display:none}/* toques seguidos para saltar: sin zoom de doble toque ni seleccion */
+html,body{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+</style></head><body>
 <div id="caja"><canvas id="c" width="2056" height="1036"></canvas><div id="mandos"><button id="menos" aria-label="Más lento">−</button><span id="vel">1x</span><button id="mas" aria-label="Más rápido">+</button><button id="aj" aria-label="Opciones" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M10.3 2h3.4l.5 2.6 1.6.7 2.2-1.5 2.4 2.4-1.5 2.2.7 1.6 2.4.5v3.4l-2.6.5-.7 1.6 1.5 2.2-2.4 2.4-2.2-1.5-1.6.7-.5 2.6h-3.4l-.5-2.6-1.6-.7-2.2 1.5-2.4-2.4 1.5-2.2-.7-1.6L2 13.700v-3.400l2.600-.5.7-1.600L3.800 6l2.400-2.400 2.200 1.500 1.600-.7z"/></svg></button><div id="menu" hidden><button id="p" aria-label="Pausa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g class="a"><path d="M8 5v14M16 5v14"/></g><path class="b" d="M7 4l12 8-12 8z"/></svg></button><button id="t" aria-label="Táctica"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8l3 3M11 8l-3 3M13 16l2-2 2 2M9.5 17h.1M15 8h.1"/></svg></button><button id="n" aria-label="Ver nombres" aria-pressed="false"><b style="font:800 .85em system-ui">Aa</b></button><button id="e" aria-label="Energía" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="8" width="18" height="8" rx="2"/><path d="M22 11v2M6 11v2M10 11v2M14 11v2"/></svg></button></div></div><div id="carga"></div></div>
 <script>
 
@@ -2755,6 +2757,33 @@ function mapa(){
   'Twente'(){suelo('#a9a69d');barrio(['#b5604c','#c9ced6','#d49a6a'],120,true,.6);caja_(0,180,360,420,'#6d9b55');bosque(0,190,340,400,60,verdes);rio([[60,0],[90,400],[30,H]],36);raya([[W-390,0],[W-390,H]],'#8d8a82',40);for(const a of [W-400,W-380])raya([[a,0],[a,H]],'#c9ccd1',4);aparca(W-345,620,6,12);via([[0,160],[W,160]],30)},
   'Universitatea Craiova'(){suelo('#6d9b55');bosque(0,0,360,H,130,verdes);lago(170,720,120,160);raya([[0,300],[200,420],[360,380]],'#d9cba6',24);bloques(['#e8e4da','#d9c9a8']);caja_(0,180,360,H,'#6d9b55');bosque(0,190,340,H-190,110,verdes);lago(170,720,120,160);via([[0,155],[W,155]],46);via([[W-365,155],[W-365,H]],30)}
  });
+ // Premier League desde arriba: calles de casas de ladrillo y lo propio de cada barrio
+ const ladrillo=['#a8553f','#963a2a','#b5604c','#8a5a48','#c9b59a'], pizarra=['#6d7079','#8a8d94','#a8553f'];
+ const ingles=(cols,extra,paso=78)=>()=>{suelo('#8f8c86');barrio(cols,paso,true,.93);if(extra)extra();via([[0,150],[W,150]],34);via([[345,150],[345,H]],24);via([[W-345,150],[W-345,H]],24)};
+ const parque=(a,b,w,h,num=40)=>{caja_(a,b,w,h,'#6d9b55',14);bosque(a+15,b+15,w-30,h-30,num,verdes)};
+ const agua=(pts,g)=>{raya(pts,'#b9b1a0',g+22);raya(pts,'#3f7391',g)};
+ const nave=(a,b,w,h,col='#c9ced6')=>{casa(a,b,w,h,col,false);for(let k=14;k<w-10;k+=28)caja_(a+k,b+10,10,h-20,'#0000001a')};
+ Object.assign(ENTORNOS,{
+  'Arsenal FC':ingles(ladrillo,()=>{via([[0,215],[W,235]],16);raya([[W-300,160],[W-240,H]],'#8d8a82',40);caja_(W-200,620,190,230,'#d9d6cc',8);nave(W-185,640,160,190,'#b5604c')}),
+  'Manchester City':ingles(ladrillo,()=>{caja_(0,180,360,H,'#a7a49c');nave(30,240,280,200);parque(20,500,300,330,20);caja_(W-350,180,350,H,'#a7a49c');aparca(W-330,240,5,11);parque(W-330,590,310,260,30)},90),
+  'Liverpool FC':ingles(ladrillo,()=>{parque(W-355,200,355,H-200,110);nave(20,720,280,110,'#963a2a')},66),
+  'Manchester United':ingles(ladrillo,()=>{agua([[-20,205],[200,240],[360,200]],60);caja_(0,330,330,H,'#a7a49c');aparca(16,360,6,11);for(let b=200;b<H;b+=170)nave(W-300,b,270,140);raya([[345,170],[345,H]],'#8d8a82',40)},110),
+  'Chelsea FC':ingles(['#e8dcc0','#f0ece2','#b5604c','#c9b48d'],()=>{raya([[W-310,150],[W-330,H]],'#8d8a82',46);parque(20,520,290,330,70)},74),
+  'Tottenham Hotspur':ingles(ladrillo,()=>{via([[W-290,150],[W-290,H]],52);caja_(20,560,290,280,'#d9d6cc',8);aparca(30,590,4,10)}),
+  'Brentford':ingles(ladrillo,()=>{raya([[0,230],[300,380],[345,H]],'#8d8a82',44);raya([[W,230],[W-300,380],[W-345,H]],'#8d8a82',44);for(const b of [520,690]){nave(W-290,b,250,120,'#dfe3e8');nave(40,b,250,120,'#dfe3e8')}},84),
+  'AFC Bournemouth':ingles(pizarra,()=>{parque(0,180,340,H-180,120);parque(W-340,480,340,H-480,60);aparca(W-320,240,4,10)},92),
+  'Newcastle United':ingles(['#8a5a48','#c9b59a','#a8553f','#6d7079'],()=>{parque(0,180,330,330,50);caja_(W-340,180,340,H,'#a7a49c');for(let b=220;b<H;b+=190)nave(W-310,b,270,150,'#d9c9a8')},70),
+  'Nottingham Forest':ingles(ladrillo,()=>{agua([[-20,215],[W*.3,190],[W*.7,215],[W+20,190]],80);parque(W-340,300,330,250,30);nave(30,330,280,180,'#dfe3e8')}),
+  'Aston Villa':ingles(ladrillo,()=>{parque(0,180,340,H-180,100);nave(70,360,190,130,'#c9745a');for(const a of [90,230])bola(a,360,20,'#8a9399')}),
+  'Crystal Palace':ingles(ladrillo,()=>{nave(W-310,330,280,240,'#dfe3e8');aparca(W-320,620,4,10)},68),
+  'Sunderland':ingles(pizarra,()=>{agua([[-20,235],[360,205],[W-360,230],[W+20,195]],100);caja_(0,330,330,H,'#a7a49c');aparca(16,360,6,11);parque(W-340,330,330,H-330,40)}),
+  'Leeds United':ingles(ladrillo,()=>{via([[0,215],[W,215]],60);parque(0,260,340,240,30);aparca(W-320,300,6,10)}),
+  'Everton FC':ingles(ladrillo,()=>{mar(W-360,360,'#4a7a93');caja_(W-380,160,28,H,'#c9c4b8');for(const b of [230,520]){nave(20,b,300,230,'#963a2a')}}),
+  'Fulham FC':ingles(['#b5604c','#e8dcc0','#a8553f'],()=>{mar(W-330,330,'#56788a');caja_(W-348,160,22,H,'#c9c4b8');for(let b=240;b<H;b+=150)caja_(W-230,b,40,12,'#eef1f6',6);parque(0,180,340,H-180,100)},74),
+  'Ipswich Town':ingles(ladrillo,()=>{agua([[W-300,170],[W-260,500],[W-320,H]],70);parque(0,180,340,300,45);nave(40,560,260,200)}),
+  'Hull City':ingles(pizarra,()=>{parque(0,180,345,H-180,120);parque(W-345,180,345,H-180,90);aparca(W-320,300,5,10)}),
+  'Coventry City':ingles(pizarra,()=>{via([[0,215],[W,240]],54);for(const b of [300,520,740])nave(W-310,b,270,170);aparca(16,330,6,11)},96)
+ });
  const entorno=ENTORNOS[EQUIPOS[0].nombre];
  if(entorno)entorno();else{
  // suelo, mar, playa y paseo
@@ -3122,7 +3151,29 @@ function mapa(){
  });
  // estadios de la Conference vistos desde arriba
  const elipse=(rx,ry,col,g,a0=0,a1=6.284)=>{x.strokeStyle=col;x.lineWidth=g;x.beginPath();x.ellipse(cx,cy,rx,ry,0,a0,a1);x.stroke()};
- for(const [n,e] of Object.entries(EURO))recinto[n]=()=>{
+ // Premier League: mismos campos que EURO, pero solo cambian la vista desde arriba (Brighton ya esta en EURO)
+ const PREM={
+  'Arsenal FC':{c:['#d5101f','#d5101f'],f:'o',t:'NSOE',tc:'#e6e9ee',m:'#b8c4cc',rm:'cables'},
+  'Manchester City':{c:['#0c2340','#6cb4e4'],f:'o',t:'NSOE',tc:'#cfe3eecc',m:'#dfe3e8',rm:'mastiles'},
+  'Liverpool FC':{c:['#c8102e','#b00d27'],f:'r',t:'NSOE',tc:'#8d939d',m:'#a8462f',rm:'focos'},
+  'Manchester United':{c:['#da291c','#b81f14'],f:'r',t:'NSOE',tc:'#c9ced6',m:'#8a3a2c',rm:'mastiles'},
+  'Chelsea FC':{c:['#034694','#0a5cb8'],f:'o',t:'NSOE',tc:'#aab2bc',m:'#b5604c',fx:'hotel'},
+  'Tottenham Hotspur':{c:['#0b1f4a','#eef1f6'],f:'o',t:'NSOE',tc:'#f6f7f9',m:'#aeb7c4',rm:'ondas',fx:'luz'},
+  'Brentford':{c:['#e30613','#14161c'],f:'r',t:'NSOE',tc:'#5d6470',m:'#2f3440',abierto:1},
+  'AFC Bournemouth':{c:['#da291c','#111111'],f:'r',t:'NSOE',abierto:1,tc:'#c9ced6'},
+  'Newcastle United':{c:['#14161c','#eef1f6'],f:'r',t:'NSOE',tc:'#6d737d',m:'#8d949f',fx:'ala'},
+  'Nottingham Forest':{c:['#dd0000','#a80000'],f:'r',t:'NSOE',abierto:1,tc:'#dfe3e8',rm:'focos'},
+  'Aston Villa':{c:['#7a1d3a','#95bfe5'],f:'r',t:'NSOE',tc:'#7a1d3a',m:'#a8462f',rm:'focos'},
+  'Crystal Palace':{c:['#1b458f','#c4122e'],f:'r',t:'NSOE',abierto:1,tc:'#d5d9e0',m:'#8a5a48'},
+  'Sunderland':{c:['#eb172b','#eef1f6'],f:'r',t:'NSOE',tc:'#e6e9ee',m:'#a8462f',rm:'focos'},
+  'Leeds United':{c:['#1d428a','#ffffff'],f:'r',t:'NSOE',tc:'#dfe3e8',m:'#9a9892',rm:'focos'},
+  'Everton FC':{c:['#003399','#0a4fc4'],f:'r',t:'NSOE',tc:'#c9ced6',m:'#a8553f',fx:'luz'},
+  'Fulham FC':{c:['#14161c','#eef1f6'],f:'r',t:'NSOE',abierto:1,tc:'#e6e9ee',m:'#963a2a'},
+  'Ipswich Town':{c:['#0047ab','#eef1f6'],f:'r',t:'NSOE',abierto:1,tc:'#8d949f',rm:'focos'},
+  'Hull City':{c:['#f5a12d','#111111'],f:'o',t:'NSOE',tc:'#f6f7f9',m:'#c9c4b8',fx:'arcos'},
+  'Coventry City':{c:['#6ec6ff','#0b1f4a'],f:'r',t:'NSOE',tc:'#aab2bc',m:'#cfd6de'}
+ };
+ for(const [n,e] of Object.entries({...EURO,...PREM}))recinto[n]=()=>{
   const l=e.l||'NSOE',[c1,c2]=e.c,det=e.fx||'',col=(k,t)=>(t+(k>>1))%2?c1:c2;
   if(e.f==='o'){
    ovalo(642,374,'#0004',14);ovalo(636,370,e.m);ovalo(612,350,'#c3c0b6');
@@ -3153,9 +3204,50 @@ function mapa(){
   if(det.includes('torres'))for(const [a,b] of esquinas){const A=a<cx?fx-214:fx+fw+124,B=b<cy?fy-190:fy+fh+90;caja_(A+14,B+18,90,90,'#0005',4);caja_(A,B,90,90,'#7f98ae',4);for(let k=10;k<80;k+=20)caja_(A+10,B+k,70,7,'#c8dbe8')}
   if(det.includes('hotel')){caja_(fx-130,fy+fh+110,fw+260,92,'#dfe3e8',4);for(let a=fx-112;a<fx+fw+110;a+=44)for(const b of [128,164])caja_(a,fy+fh+b,26,20,'#3f7fd0')}
   if(e.rm==='cables')radios(612,350,650,384,28,'#eef1f6',4);
+  if(e.rm==='mastiles')for(const [a,b] of esquinas){const A=cx+Math.sign(a-cx)*(e.f==='o'?520:fw/2+215),B=cy+Math.sign(b-cy)*(e.f==='o'?330:fh/2+180),col=e.c[0]==='#0c2340'?'#f6f7f9':'#da291c';for(const [u,v] of [[cx,B],[A,cy],[cx+(A-cx)*.4,cy+(B-cy)*.4]])linea(A,B,u,v,col,4);bola(A,B,20,'#0004');bola(A,B,15,col)}
   if(e.rm==='focos'||(e.f==='r'&&!e.m))for(const [a,b] of esquinas)torre(a,b);
   rotulo(cx,ov?fy-110:fy-113,['#f6f7f9','#f4f2ec','#e6e9ee','#d9d6cc','#dfe3e8','#d5d9e0','#c9ced6','#cfe3eecc','#bcd6e8cc'].includes(e.tc)&&e.t.includes('N')?c1:'#fff');
  };
+ // Arsenal, City, Tottenham y Chelsea: cubierta de una pieza con la boca rectangular pegada al campo y la grada visible dentro
+ const cerrado=(n,o)=>recinto[n]=()=>{
+  const cx=W/2,cy=fy+fh/2,[bx,by]=o.boca||[76,62],
+  forma=(rx,ry,k=0)=>{for(let i=0;i<=120;i++){const t=i/120*6.2832,c=Math.cos(t),s=Math.sin(t),m=1+(o.lobulos||0)*Math.cos(4*t),
+    u=cx+Math.sign(c)*Math.pow(Math.abs(c),2/o.exp)*(rx+k)*m,v=cy+Math.sign(s)*Math.pow(Math.abs(s),2/o.exp)*(ry+k)*m;i?x.lineTo(u,v):x.moveTo(u,v)}x.closePath()},
+  llena=(rx,ry,col,k=0,dx=0,dy=0)=>{x.save();x.translate(dx,dy);x.beginPath();forma(rx,ry,k);x.fillStyle=col;x.fill();x.restore()},
+  hueco=g=>{const a=fx-bx-g,b=fy-by-g,w=fw+(bx+g)*2,h=fh+(by+g)*2;x.roundRect?x.roundRect(a,b,w,h,o.esq??46):x.rect(a,b,w,h)},
+  anillo=(col,g0,rx,ry)=>{x.beginPath();forma(rx,ry);hueco(g0);x.fillStyle=col;x.fill('evenodd')};
+  llena(o.rx,o.ry,'#0005',0,10,16);llena(o.rx,o.ry,o.fachada);llena(o.rx,o.ry,'#b9b6ad',-16);
+  // grada: filas desde el campo hacia la cubierta, con pasillos (recortada al contorno)
+  x.save();x.beginPath();forma(o.rx,o.ry,-22);x.clip();
+  for(let k=0;k<8;k++){const d=28+k*13;caja_(fx-d-12,fy-d,fw+(d+12)*2,fh+d*2,'#0000',0);x.strokeStyle=o.asiento[k%2];x.lineWidth=10;x.beginPath();x.roundRect?x.roundRect(fx-d-8,fy-d,fw+(d+8)*2,fh+d*2,20+k*7):x.rect(fx-d-8,fy-d,fw+(d+8)*2,fh+d*2);x.stroke()}
+  for(let k=1;k<9;k++){const a=fx+fw*k/9;linea(a,fy-132,a,fy-26,'#d6d3ca',5);linea(a,fy+fh+26,a,fy+fh+132,'#d6d3ca',5)}
+  x.restore();
+  anillo('#0004',-14,o.rx-16,o.ry-16);anillo(o.techo,0,o.rx-16,o.ry-16);
+  // nervios de la cubierta, solo sobre el techo
+  x.save();x.beginPath();forma(o.rx,o.ry,-16);hueco(0);x.clip('evenodd');
+  for(let k=0;k<o.nervios;k++){const t=(k+.5)/o.nervios*6.2832;linea(cx,cy,cx+Math.cos(t)*900,cy+Math.sin(t)*560,o.nervio,3)}
+  x.restore();
+  x.lineWidth=10;x.strokeStyle=o.borde;x.beginPath();hueco(5);x.stroke();
+  x.beginPath();forma(o.rx,o.ry,-20);x.lineWidth=8;x.stroke();
+  if(o.extra)o.extra(cx,cy);
+  x.textAlign='center';x.font='900 34px system-ui';x.fillStyle=o.letra;x.fillText(o.lema,cx,fy-by-(o.alto||30),fw);
+ };
+ // Emirates: ovalo de cuatro lobulos, con las dos grandes cerchas a lo largo y a lo ancho
+ cerrado('Arsenal FC',{rx:622,ry:366,exp:2.7,lobulos:.035,fachada:'#c3ced6',techo:'#e4e9ee',borde:'#8a939c',nervios:56,nervio:'#aab4be',asiento:['#d5101f','#b80d1b'],lema:'EMIRATES STADIUM',letra:'#9b0a16',
+  extra:(cx,cy)=>{for(const s of [-1,1]){linea(cx-500,cy+s*(fh/2+76),cx+500,cy+s*(fh/2+76),'#6f7883',9);linea(cx+s*(fw/2+92),cy-300,cx+s*(fw/2+92),cy+300,'#6f7883',9)}}});
+ // Etihad: ovalo con los mastiles por fuera y sus tirantes sobre la cubierta
+ cerrado('Manchester City',{rx:596,ry:350,exp:2.5,fachada:'#aeb9c4',techo:'#dce4ec',borde:'#f8fafc',nervios:72,nervio:'#b3bfca',asiento:['#6cb4e4','#4b9bd4'],lema:'ETIHAD STADIUM',letra:'#0c2340',
+  extra:(cx,cy)=>{for(let k=0;k<12;k++){const t=(k+.5)/12*6.2832,A=cx+Math.cos(t)*668,B=cy+Math.sin(t)*398;for(const g of [-.2,0,.2])linea(A,B,cx+Math.cos(t+g)*520,cy+Math.sin(t+g)*300,'#ffffff',3);bola(A+6,B+8,15,'#0005');bola(A,B,14,'#f4f7fa');bola(A,B,6,'#5d6470')}}});
+ // Tottenham: carcasa metalica cerrada, anillo oscuro en la boca y la grada sur de una sola pieza
+ cerrado('Tottenham Hotspur',{rx:628,ry:368,exp:3.4,fachada:'#7e8a99',techo:'#d3d9e1',borde:'#232c42',nervios:96,nervio:'#9aa5b3',asiento:['#0b1f4a','#1b3266'],lema:'TOTTENHAM HOTSPUR STADIUM',letra:'#0b1f4a',
+  extra:(cx,cy)=>{for(let k=0;k<6;k++)caja_(fx-70+k*8,fy-20,5,fh+40,k%2?'#eef1f6':'#0b1f4a');x.lineWidth=14;x.strokeStyle='#f4f6f9';x.beginPath();x.ellipse(cx,cy,612,356,0,3.5,5.9);x.stroke()}});
+ // Stamford Bridge: rectangular y apretado, cada grada con su techo, puntales al este y el hotel al sur
+ cerrado('Chelsea FC',{rx:560,ry:338,exp:6,esq:8,fachada:'#a8553f',techo:'#c6ccd4',borde:'#eef1f6',nervios:0,asiento:['#034694','#0a5cb8'],lema:'STAMFORD BRIDGE',letra:'#034694',
+  extra:(cx,cy)=>{const bw=fw/2+76,bh=fh/2+62;
+   for(const s of [-1,1])for(const t of [-1,1])linea(cx+s*bw,cy+t*bh,cx+s*540,cy+t*322,'#5d6470',7);
+   for(let k=1;k<12;k++){const a=cx-bw+k*bw/6;linea(a,cy-bh-8,a,cy-326,'#9aa3ae',4);linea(a,cy+bh+8,a,cy+326,'#9aa3ae',4)}
+   for(let k=0;k<9;k++){const b=cy-200+k*50;linea(cx+bw+6,b,cx+552,b,'#f8fafc',8);bola(cx+552,b,9,'#f8fafc')}
+   const hy=cy+350;caja_(cx-330,hy+8,660,66,'#0005',4);caja_(cx-340,hy,660,66,'#d9d2c3',4);for(let a=cx-322;a<cx+300;a+=38)for(const b of [12,39])caja_(a,hy+b,22,17,'#3f6f9e')}});
  const dib=recinto[EQUIPOS[0].nombre];
  if(dib)dib();
  else{
@@ -3251,8 +3343,8 @@ function formaciones(x,s){
 function presentacion(dt){
  const I=intro;I.t+=dt;
  if(I.saltar){if(I.listos){empezar();return}
-  // ya se ha pedido saltar: mientras cargan los jugadores se deja la ultima imagen (nunca el campo vacio)
-  return}
+  // ya se ha pedido saltar: mientras cargan los jugadores sigue la vista aerea (no se queda congelada)
+  dron(ctx);return}
  if(!I.salida){if((I.t<ESTADIO_T&&!I.pasar)||!I.listos){dron(ctx);return}I.salida=true;I.w=0;I.fin=0;I.sale=[]}
  I.w+=dt;
  // el saludo espera a que hayan llegado todos
