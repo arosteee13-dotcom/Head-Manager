@@ -363,7 +363,7 @@ window.EDITOR_DATOS={
   },
   "data": {
    "num": "39",
-   "name": "M. Safonov",
+   "name": "Matvey Safonov",
    "pos": "PO",
    "pos2": "",
    "at": [
@@ -484,7 +484,7 @@ window.EDITOR_DATOS={
   },
   "data": {
    "num": "41",
-   "name": "D. Rice",
+   "name": "Declan Rice",
    "pos": "MCD",
    "pos2": "MC",
    "at": [
@@ -534,7 +534,7 @@ window.EDITOR_DATOS={
   },
   "data": {
    "num": "1",
-   "name": "E. Martínez",
+   "name": "Emiliano Martínez",
    "pos": "PO",
    "pos2": "",
    "at": [
@@ -559,7 +559,7 @@ window.EDITOR_DATOS={
   },
   "data": {
    "num": "1",
-   "name": "G. Donnarumma",
+   "name": "Gianluigi Donnarumma",
    "pos": "PO",
    "pos2": "",
    "at": [
@@ -784,7 +784,7 @@ window.EDITOR_DATOS={
   },
   "data": {
    "num": "22",
-   "name": "A. Rüdiger",
+   "name": "Antonio Rüdiger",
    "pos": "DF",
    "pos2": "",
    "at": [
@@ -809,7 +809,7 @@ window.EDITOR_DATOS={
   },
   "data": {
    "num": "4",
-   "name": "D. Huijsen",
+   "name": "Dean Huijsen",
    "pos": "DF",
    "pos2": "",
    "at": [
@@ -875,7 +875,7 @@ window.EDITOR_DATOS={
   },
   "data": {
    "num": "14",
-   "name": "A. Tchouaméni",
+   "name": "Aurélien Tchouaméni",
    "pos": "MCD",
    "pos2": "MC",
    "at": [
@@ -923,7 +923,7 @@ window.EDITOR_DATOS={
   },
   "data": {
    "num": "6",
-   "name": "E. Camavinga",
+   "name": "Eduardo Camavinga",
    "pos": "MC",
    "pos2": "MCD",
    "at": [
