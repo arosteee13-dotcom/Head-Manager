@@ -1968,6 +1968,15 @@ function despedida(){jugada=null;parada=null;salen={t:0,de:J.map(j=>[j.u,j.v])};
 function irse(dt){salen.t+=dt;
  J.forEach((j,n)=>{const u=j.t?.515:.485;Object.assign(j,tramo([salen.de[n],[u,.62],[u,1.14]],salen.t-.6-j.i*.14,.24));j.salta=false;j.acc=null;if(j.corre)j.fase+=dt*1.8});
  if(salen.t>2&&J.every(j=>j.v>1.13)){salen=null;acabar()}}
+// jugadas clave: tras unos segundos sin nada, salta hasta poco antes del siguiente gol, tarjeta o final
+let ultClave=0;
+function saltarMuerto(){
+ let clave=false;try{clave=localStorage.getItem('cm_partido')==='clave'}catch(e){}
+ if(!clave||jugada||tirando||avisos.length||roja||amarilla){ultClave=reloj;return}
+ if(reloj-ultClave<4)return;
+ const g=GOLES[0],sig=Math.min(g?g.m-(g.how?1:previo(g)+1):FIN-2,AMAR[0]?AMAR[0].m:FIN,ROJAS[0]?ROJAS[0].m:FIN);
+ if(sig-minuto>2){gastar(sig-minuto);minuto=sig;ultClave=reloj}
+}
 function paso_(dt){
  reloj+=dt;
  for(const a of avisos)a.s-=dt;const ya=avisos.filter(a=>a.s<=0);avisos=avisos.filter(a=>a.s>0);ya.forEach(a=>a.f());
@@ -1979,6 +1988,7 @@ function paso_(dt){
  if(parada){mover_parada(dt);return}
  if(pausa>0){pausa-=dt;if(!vuelo){J.forEach(j=>j.corre=false);return}}
  else if(!cartel){minuto+=dt*.6;gastar(dt*.6)}
+ if(EXT&&!FOTO)saltarMuerto();
  if(!EXT&&minuto>=90){minuto=0;marcador=[0,0];fichas();saque(0)}
  if(EXT&&!tirando&&!avisos.length){
   const g=GOLES[0];

@@ -18,6 +18,25 @@ window.FALTA=function(n){F.push(n);ver()};window.addEventListener('error',functi
 <script src="js/clima.js?v=5"></script>
 <script src="js/personajes.js?v=2" onerror="FALTA('personajes.js')"></script>
 <script src="js/editor_datos.js?v=2" onerror="FALTA('editor_datos.js')"></script>
+<script>
+/* modo de partido: completo o solo jugadas clave (lo lee paginas/partido.html) */
+window.MODOCLAVE=function(){try{return localStorage.getItem('cm_partido')==='clave'}catch(e){return false}};
+window.PONMODO=function(c){try{localStorage.setItem('cm_partido',c?'clave':'completo')}catch(e){}};
+window.MODALPARTIDO=function(donde){
+  var o=document.createElement('div');o.style.cssText='position:absolute;left:0;top:0;width:2000px;height:924px;background:rgba(0,0,0,.55);z-index:60';
+  function op(c,t){var si=MODOCLAVE()===c;return '<div class="go" data-m="'+(c?1:0)+'" style="margin:0 auto 24px;width:520px;height:80px;line-height:80px;border-radius:8px;font-size:32px;font-weight:700;color:#fff;background:linear-gradient(90deg,#14307a,#3a2a85);opacity:'+(si?1:.4)+'">'+t+(si?' ✓':'')+'</div>'}
+  function pinta(){o.innerHTML='<div style="position:absolute;left:656px;top:250px;width:688px;height:400px;border-radius:24px;background:linear-gradient(135deg,#fff,#d2d2d8);text-align:center">'
+    +'<div class="go" data-x="1" style="position:absolute;right:24px;top:12px;font-size:56px;line-height:56px;color:#1a1a5e">×</div>'
+    +'<div style="margin:56px 0 40px;font-size:40px;font-weight:700;color:#1a1a5e">JUGAR EL PARTIDO</div>'+op(false,'PARTIDO COMPLETO')+op(true,'JUGADAS CLAVE')+'</div>'}
+  o.onclick=function(e){var b=e.target.closest('[data-m],[data-x]');if(!b)return;if(b.dataset.m){PONMODO(b.dataset.m==='1');pinta()}else o.cierra()};
+  pinta();donde.appendChild(o);
+  var caja0=o.firstElementChild;
+  if(caja0&&caja0.animate)caja0.animate([{opacity:0,transform:'translateY(40px) scale(.9)'},{opacity:1,transform:'none'}],{duration:260,easing:'cubic-bezier(.22,.8,.3,1)'});
+  o.cierra=function(){var caja=o.firstElementChild;if(!caja||!caja.animate){o.remove();return}
+    var a=caja.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(40px) scale(.9)'}],{duration:200,easing:'ease-in',fill:'forwards'});
+    o.style.pointerEvents='none';a.onfinish=function(){o.remove()}};
+};
+</script>
 <script src="js/plantillas_premier.js?v=7"></script>
 <script src="js/plantillas_championship.js?v=1"></script>
 <script src="js/championship.js?v=2"></script>
@@ -5577,7 +5596,8 @@ addEventListener('DOMContentLoaded',function(){var loc={};try{loc=JSON.parse(loc
     +'<span style="position:absolute;left:318px;width:56px;text-align:center">'+(oa?'?':a[8])+'</span>'+(oa?'':ST(a,416,1))+'<span style="position:absolute;right:1170px">'+a[3]+'</span><span style="position:absolute;left:832px;width:42px;text-align:right;font-weight:400;font-size:27px">'+a[0]+'</span>'
     +'<span style="position:absolute;left:898px;top:2px">'+(window.AVATARHTML&&window.FACEOF?AVATARHTML(FACEOF(a),46):'')+'</span>'+PS(a,950)+PS(b,1034)+'<span style="position:absolute;left:1096px;top:2px">'+(window.AVATARHTML&&window.FACEOF?AVATARHTML(FACEOF(b),46):'')+'</span>'
     +'<span style="position:absolute;left:1160px;font-weight:400;font-size:27px">'+b[0]+'</span><span style="position:absolute;left:1206px">'+b[3]+'</span>'+(ob?'':ST(b,1506))+'<span style="position:absolute;left:1708px;width:56px;text-align:center">'+(ob?'?':b[8])+'</span></div>'}
-  A.innerHTML=h;if(window.WEEKDATA&&WEEKDATA.cup){var im=A.querySelector('img[src*="liga-portugal"]');if(im)im.src=CUPLOGO(WEEKDATA.cup)}EUSKIN(A,window.WEEKDATA&&WEEKDATA.cup);A.querySelector('#aSkip').onclick=function(){if(window.BAJAS&&BAJAS().length)return show('home');PLAYWEEK(1)};A.querySelector('#aPlay').onclick=function(){if(window.BAJAS&&BAJAS().length)return show('home');PLAYWEEK(2)};try{localStorage.setItem('cm_screen','home')}catch(e){}};
+  h+='<div class="abs go" id="aGear" style="left:1915px;top:140px;width:85px;height:74px;border-radius:10px 0 0 10px;background:linear-gradient(90deg,#14307a,#0a1a4a);display:flex;align-items:center;justify-content:center"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.82 1.17V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-2.82-1.17l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 3.6 14H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.17-2.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 10 3.09V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 2.82 1.17l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 20.82 10H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div>';
+  A.innerHTML=h;if(window.WEEKDATA&&WEEKDATA.cup){var im=A.querySelector('img[src*="liga-portugal"]');if(im)im.src=CUPLOGO(WEEKDATA.cup)}EUSKIN(A,window.WEEKDATA&&WEEKDATA.cup);A.querySelector('#aGear').onclick=function(){MODALPARTIDO(A)};A.querySelector('#aSkip').onclick=function(){if(window.BAJAS&&BAJAS().length)return show('home');PLAYWEEK(1)};A.querySelector('#aPlay').onclick=function(){if(window.BAJAS&&BAJAS().length)return show('home');PLAYWEEK(2)};try{localStorage.setItem('cm_screen','home')}catch(e){}};
  var go=document.getElementById('go');if(go){go.classList.add('go');go.onclick=function(){if(window.BAJAS&&BAJAS().length)return;if(window.FINTEMP&&FINTEMP())return;show('jorn')}}
 })();
 /* ===== Simulación de partido, resultados y avance de semana ===== */
@@ -5692,7 +5712,7 @@ addEventListener('DOMContentLoaded',function(){var loc={};try{loc=JSON.parse(loc
        if(!window.SQUADOF(yo).sq[10])return;var o=once(yo,f.S&&f.S[s]);window.show=real;tapa.remove();show(prev);F.style.display='';
        F.contentWindow.postMessage({tactica:{once:o,f:SQUADOF(yo).f,plan:PLANUI(),lanz:LANZADORES(yo[0],SQUADOF(yo).sq)}},'*')}}
    window.ENPARTIDO=1;
-   addEventListener('message',oir);F.src='paginas/partido.html?v=34#juego';F.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;background:#000;z-index:99999';document.body.appendChild(F)}
+   addEventListener('message',oir);F.src='paginas/partido.html?v=36#juego';F.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;background:#000;z-index:99999';document.body.appendChild(F)}
   function hex(c){return /^#[0-9a-f]{6}$/i.test(c)?c:/^#[0-9a-f]{3}$/i.test(c)?'#'+c[1]+c[1]+c[2]+c[2]+c[3]+c[3]:'#8a8f99'}
   function sedeHoy(){return window.SEDE&&LR.D&&LR.D.cup?SEDE(LR.D.n+' - '+LR.D.r):null}
   function recinto(m){var s=sedeHoy();return s?s.n:(window.STAD&&STAD[m.h[0]]||[])[0]||''}
@@ -8012,10 +8032,12 @@ window.fichajeDatos=function(club,p){
  var SYM={eng2:'t-eng2',copa:'t-taca',copaliga:'t-tacaliga'},CONT={Europa:'Europa',Portugal:'Europa',Inglaterra:'Europa'},BAN={Europa:'🇪🇺',Portugal:'🇵🇹',Inglaterra:'🏴󠁧󠁢󠁥󠁮󠁧󠁿'},fp='',fc='';
  // ajustes: sonido ON/OFF (se guarda); idioma y moneda, de momento con una sola opcion
  var aju=pantalla('ajustes','mainmenu','Ajustes'),mudo=function(){try{return localStorage.getItem('cm_sonido')==='off'}catch(e){return false}},val=function(t,v){return t+'&nbsp;<span style="color:#4a2fd0">'+v+'</span>'};
- function pintaAj(){[].slice.call(aju.querySelectorAll('#ajIdioma,#ajSonido,#ajMoneda')).forEach(function(e){e.remove()});
+ function pintaAj(){[].slice.call(aju.querySelectorAll('#ajIdioma,#ajSonido,#ajMoneda,#ajPartido')).forEach(function(e){e.remove()});
   aju.insertAdjacentHTML('beforeend',boton('ajIdioma',336,'<circle cx="28" cy="28" r="20"/><path d="M8 28h40M28 8c-14 12-14 28 0 40M28 8c14 12 14 28 0 40"/>',val('IDIOMA','ESPAÑOL')).replace('abs go','abs aj')
    +boton('ajSonido',454,mudo()?'<path d="M10 22h9l12-10v32L19 34h-9zM38 21l13 14M51 21L38 35"/>':'<path d="M10 22h9l12-10v32L19 34h-9zM38 20q7 8 0 16M44 14q13 14 0 28"/>',val('SONIDO',mudo()?'OFF':'ON'))
-   +boton('ajMoneda',572,'<circle cx="28" cy="28" r="20"/><path d="M36 19c-10-7-19 1-18 9s8 16 18 9M13 25h16M13 32h16"/>',val('MONEDA','€')).replace('abs go','abs aj'));
+   +boton('ajMoneda',572,'<circle cx="28" cy="28" r="20"/><path d="M36 19c-10-7-19 1-18 9s8 16 18 9M13 25h16M13 32h16"/>',val('MONEDA','€')).replace('abs go','abs aj')
+   +boton('ajPartido',690,'<circle cx="28" cy="28" r="20"/><path d="M28 17l10 8-4 12H22l-4-12z"/>',val('PARTIDO',MODOCLAVE()?'JUGADAS CLAVE':'COMPLETO')));
+  aju.querySelector('#ajPartido').onclick=function(){PONMODO(!MODOCLAVE());pintaAj()};
   aju.querySelector('#ajSonido').onclick=function(){try{localStorage.setItem('cm_sonido',mudo()?'on':'off')}catch(e){}pintaAj()}}
  pintaAj();
  var mus=pantalla('museo','mainmenu','Museo de trofeos');
