@@ -4678,7 +4678,7 @@ window.GFORMSTEP=function(d){var C=window.CURCFG;if(!C)return;var i=FORDER.index
 /* ===== HUD: resto de tarjetas (scroll horizontal) ===== */
 (function(){var hs=document.getElementById('hs'),hin=document.getElementById('hin');if(!hs)return;
  var X=[1995,2371,2748,3124],TOP=[246,562],HT=[291,133],B={};
- function card(k,x,y,h,title,body,tst){var d=document.createElement('div');d.className='card abs';d.style.cssText='left:'+x+'px;top:'+y+'px;width:351px;height:'+h+'px';
+ function card(k,x,y,h,title,body,tst){var d=document.createElement('div');d.className='card abs';d.dataset.k=k;d.style.cssText='left:'+x+'px;top:'+y+'px;width:351px;height:'+h+'px';
   d.innerHTML='<h2 style="'+(tst||'')+'">'+title+'<b>»</b></h2>'+(body||'');hin.appendChild(d);B[k]=d;return d}
  function body(k,html){var d=B[k];Array.prototype.slice.call(d.children).forEach(function(c){if(c.tagName!='H2')c.remove()});d.insertAdjacentHTML('beforeend',html)}
  function circ(code,w){return '<span style="display:inline-block;width:'+w+'px;height:'+w+'px;border-radius:50%;overflow:hidden;position:relative;vertical-align:middle"><span style="position:absolute;left:'+(-(w*.25))+'px;top:0">'+flagSVG(code,Math.round(w*1.5))+'</span></span>'}
@@ -5921,7 +5921,7 @@ addEventListener('DOMContentLoaded',function(){var loc={};try{loc=JSON.parse(loc
   thumb:'<svg width="110" height="110" viewBox="0 0 100 100"><rect x="62" y="38" width="14" height="46" rx="3" fill="#4e6670"/><path d="M14 46h32l6-26c1-5 8-5 9 1 1 8-2 16-5 22h20v34H22c-5 0-8-3-8-7z" fill="#f2b27a"/></svg>',
   card:'<svg width="110" height="110" viewBox="0 0 100 100"><rect x="26" y="10" width="48" height="80" rx="7" fill="#ffd400" stroke="#c9a400" stroke-width="3"/></svg>',
   ok:'<svg width="110" height="110" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="#2fb36a"/><path d="M28 52l16 16 28-32" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
- var MG={eur:[IC.ok,'PREVIAS EUROPEAS',function(m){return m.t}],seu:[IC.ok,'SUPERCOPA DE EUROPA',function(m){return m.t}],roja:[IC.card.replace('#ffd400','#e02020').replace('#c9a400','#8f1010'),'TARJETA ROJA',function(m){return m.n+' ha sido expulsado y se pierde '+(m.w>1?'los próximos '+m.w+' partidos.':'el próximo partido.')}],les:[IC.band,'ALERTA DE LESIÓN DEL JUGADOR',function(m){return m.n+' es baja por '+m.w+(m.w>1?' semanas':' semana')+' debido a una lesión.'}],
+ var MG={ret:['<svg width="120" height="120" viewBox="0 0 100 100"><path d="M50 6L32 40M50 6L70 44" stroke="#9fb0c4" stroke-width="3.5" stroke-linecap="round" fill="none"/><circle cx="50" cy="7" r="6" fill="#9fb0c4"/><g transform="translate(31 40) rotate(12) scale(1.02)"><path d="M-10 0Q0 -6 10 -1L12 15Q22 29 22 42Q21 54 10 53Q0 51 -6 41L-13 24Q-16 11 -10 0Z" fill="#2b3a55"/><path d="M-10 0Q0 -6 10 -1L9 6Q0 2 -9 7Z" fill="#fff"/><path d="M-1 19L11 16M1 27L13 24M3 35L16 32" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/><g fill="#ffd400"><circle cx="-15" cy="10" r="4"/><circle cx="-16" cy="21" r="4"/><circle cx="-10" cy="34" r="4"/><circle cx="-3" cy="45" r="4"/></g></g><g transform="translate(70 44) rotate(-10) scale(1.02)"><path d="M-10 0Q0 -6 10 -1L12 15Q22 29 22 42Q21 54 10 53Q0 51 -6 41L-13 24Q-16 11 -10 0Z" fill="#2b3a55"/><path d="M-10 0Q0 -6 10 -1L9 6Q0 2 -9 7Z" fill="#fff"/><path d="M-1 19L11 16M1 27L13 24M3 35L16 32" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/><g fill="#ffd400"><circle cx="-15" cy="10" r="4"/><circle cx="-16" cy="21" r="4"/><circle cx="-10" cy="34" r="4"/><circle cx="-3" cy="45" r="4"/></g></g></svg>','RETIRADAS',function(m){return 'Cuelgan las botas y dejan la plantilla: '+m.t+'.'}],eur:[IC.ok,'PREVIAS EUROPEAS',function(m){return m.t}],seu:[IC.ok,'SUPERCOPA DE EUROPA',function(m){return m.t}],roja:[IC.card.replace('#ffd400','#e02020').replace('#c9a400','#8f1010'),'TARJETA ROJA',function(m){return m.n+' ha sido expulsado y se pierde '+(m.w>1?'los próximos '+m.w+' partidos.':'el próximo partido.')}],les:[IC.band,'ALERTA DE LESIÓN DEL JUGADOR',function(m){return m.n+' es baja por '+m.w+(m.w>1?' semanas':' semana')+' debido a una lesión.'}],
   rec:[IC.thumb,'ACTUALIZACIÓN DE LESIÓN',function(m){return m.n+' regresa a los entrenamientos tras su lesión.'}],
   san:[IC.card,'ALERTA DE SANCIÓN',function(m){return m.n+' está sancionado por acumulación de tarjetas y no podrá jugar el próximo partido.'}],
   fsan:[IC.ok,'ACTUALIZACIÓN DE SANCIÓN',function(m){return m.n+' ha cumplido su sanción y vuelve a estar disponible.'}]};
@@ -6763,6 +6763,26 @@ ensureScreen();
  /* edades: la plantilla original se guarda como base y se le suman las temporadas jugadas */
  var BASE=[];Object.keys(SQUADS).forEach(function(k){SQUADS[k].sq.forEach(function(p){if(!BASE.some(function(b){return b[0]===p}))BASE.push([p,window.playerAge?playerAge(p):+p[11]||24])})});
  function edades(){BASE.forEach(function(b){b[0][11]=b[1]+TEMP.y-1})}
+  /* retiradas: TEMP.ret guarda 'club|jugador'; antes de aplicar se devuelven los quitados, que pueden ser de otra partida */
+  var RETIRADOS=[];
+  function linea(p){return p[4]=='PO'?0:/^(LI|LD|DF|DFC)$/.test(p[4])?1:/^(MCD|MC|MCO|MI|MD)$/.test(p[4])?2:3}
+  window.APLICARET=function(){
+    RETIRADOS.reverse().forEach(function(r){if(r.sq.indexOf(r.p)<0)r.sq.splice(r.i,0,r.p)});RETIRADOS=[];
+    ((window.TEMP&&TEMP.ret)||[]).forEach(function(k){var c=k.split('|'),S=window.SQUADS&&SQUADS[c[0]];if(!S)return;var sq=S.sq;
+      for(var i=0;i<sq.length;i++)if(sq[i]&&sq[i][3]===c[1]){var p=sq[i];RETIRADOS.push({sq:sq,p:p,i:i});sq.splice(i,1);
+        /* si era titular, su hueco lo ocupa el mejor suplente de su línea */
+        if(i<11){var m=-1;for(var j=10;j<sq.length;j++)if(linea(sq[j])==linea(p)&&(m<0||+sq[j][8]>+sq[m][8]))m=j;if(m>10){var q=sq.splice(m,1)[0];sq.splice(i,0,q)}}
+        break}})};
+  /* al empezar la temporada: desde los 34 (porteros desde los 36), cada vez más probable */
+  window.RETIRA=function(){
+    var ret=TEMP.ret||(TEMP.ret=[]),mios=[];
+    Object.keys(SQUADS).forEach(function(tm){var sq=SQUADS[tm].sq,quedan=sq.length,porteros=sq.filter(function(p){return p&&p[4]=='PO'}).length;
+      sq.forEach(function(p){if(!p)return;var a=playerAge(p),e=a-(p[4]=='PO'?36:34);
+        if(e<0||Math.random()>=[.15,.3,.5,.7,.85][Math.min(4,e)]||quedan<=18||(p[4]=='PO'&&porteros<=2))return;
+        quedan--;if(p[4]=='PO')porteros--;ret.push(tm+'|'+p[3]);if(window.CTEAM&&tm===CTEAM[0])mios.push(p[3]+' ('+a+' años)')})});
+    APLICARET();window.CTEAM&&window.RESQUAD&&RESQUAD(CTEAM[0]);
+    if(mios.length)(window.PMSG||(window.PMSG=[])).push({k:'ret',t:mios.join(', ')});
+  };
  /* guardado */
  /* lo que se sortea fuera de una semana jugada (cuadros, finales) se guarda al momento para que no cambie al recargar */
  window.GUARDACOMPS=function(){setTimeout(function(){try{var i=window.CURSLOT,ds=SLDATA(),q=ds[i],t=q&&q.prog&&q.prog.tp;
@@ -6777,9 +6797,9 @@ ensureScreen();
   q.y=TEMP.y;q.t=SEASONLBL();q.s=window.CWEEK||1;if(window.CTEAM){q.team=CTEAM[0];q.n=CTEAM[0]}
   return Object.assign({},TEMP,{sst:filas(TEMP.sst,function(r){return Array.isArray(r)?r:CAMPOS.map(function(f){return typeof r[f]=='number'?Math.round(r[f]*100)/100:r[f]})})})};
  var as0=window.AUTOSAVE;window.AUTOSAVE=function(){window.CARGADA=window.CURSLOT;as0()};
- var ld0=window.LOADSAVE;window.LOADSAVE=function(q){window.CARGADA=window.CURSLOT;TEMP=copia(q.prog&&q.prog.tp);edades();window.APLICADIV&&APLICADIV(TEMP.div);window.CTEAM&&HOMEAPPLY(CTEAM);ld0(q);window.RESQUAD&&window.CTEAM&&RESQUAD(CTEAM[0]);try{window.PONLAY&&PONLAY(q)}catch(e){}/* otra vez: con fichajes las fichas no estaban completas la primera */};
- var rs0=window.RESETPROG;window.RESETPROG=function(){TEMP=nueva();edades();window.APLICADIV&&APLICADIV();rs0()};
- window.RECARGATEMP=function(){try{var q0=SLDATA()[window.CURSLOT];if(q0&&window.CTEAM&&q0.team==CTEAM[0]&&q0.prog){TEMP=copia(q0.prog.tp);edades();window.APLICADIV&&APLICADIV(TEMP.div);HOMEAPPLY(CTEAM);window.PONLAY&&PONLAY(q0);window.UPDWEEK&&UPDWEEK()}}catch(e){}};
+ var ld0=window.LOADSAVE;window.LOADSAVE=function(q){window.CARGADA=window.CURSLOT;TEMP=copia(q.prog&&q.prog.tp);edades();window.APLICADIV&&APLICADIV(TEMP.div);window.CTEAM&&HOMEAPPLY(CTEAM);ld0(q);APLICARET();window.RESQUAD&&window.CTEAM&&RESQUAD(CTEAM[0]);try{window.PONLAY&&PONLAY(q)}catch(e){}/* otra vez: con fichajes las fichas no estaban completas la primera */};
+ var rs0=window.RESETPROG;window.RESETPROG=function(){TEMP=nueva();edades();APLICARET();window.APLICADIV&&APLICADIV();rs0()};
+ window.RECARGATEMP=function(){try{var q0=SLDATA()[window.CURSLOT];if(q0&&window.CTEAM&&q0.team==CTEAM[0]&&q0.prog){TEMP=copia(q0.prog.tp);edades();APLICARET();window.APLICADIV&&APLICADIV(TEMP.div);HOMEAPPLY(CTEAM);window.PONLAY&&PONLAY(q0);window.UPDWEEK&&UPDWEEK()}}catch(e){}};
  RECARGATEMP();
  /* registro de resultados de liga (para las marcas) */
  window.REGPARTIDO=function(){var L=window.LASTRES;if(!L||L._reg||!L.D||L.D.am||L.D.cup||!window.CTEAM)return;L._reg=1;var r=L.res[0],h=r.h[0]==CTEAM[0];if(!h&&r.a[0]!=CTEAM[0])return;TEMP.log.push([h?r.a[0]:r.h[0],h?r.sh:r.sa,h?r.sa:r.sh])};
@@ -6969,7 +6989,7 @@ function gala(){var w=window.INDIV&&INDIV.historial().filter(function(x){return 
   window.MHIST=[];window.RACHA={};window.STAND={};window.GOLES={};window.ASIST={};window.CWEEK=1;window.EUDRAW=null;window.EUSEEN=0;window.INJ=vend;window.ENE={};window.JUG=0;window.YC={};window.PST={};window.PMSG=[];window.REJ={};window.LASTRES=null;window.WEEKDATA=null;
   if(club){window.RESTCANT&&RESTCANT();window.RESTBUY&&RESTBUY();window.RESTOVD&&RESTOVD();window.RESTDORS&&RESTDORS();window.INJ={};window.ENE={};window.JUG=0;window.CTEAM=club;try{localStorage.setItem('cm_team',club[0])}catch(e){}window.MONEY=BUDGET0();window.TLVL=TL0();window.TOBRA=0;window.CLVL=window.CL0?CL0():window.CLVL;window.COBRA=0;HOMEAPPLY(club);window.CHUD&&CHUD()}
   else{window.MONEY+=d.prima;HOMEAPPLY(CTEAM);window.CHUD&&CHUD()}
-  window.EUROGEN&&EUROGEN();window.MONEYSET&&MONEYSET();window.TRHUD&&TRHUD();window.UPDWEEK&&UPDWEEK();AUTOSAVE();window.EUROMSG&&EUROMSG();setTimeout(function(){window.SHOWMSGS&&SHOWMSGS()},400);
+  RETIRA();window.EUROGEN&&EUROGEN();window.MONEYSET&&MONEYSET();window.TRHUD&&TRHUD();window.UPDWEEK&&UPDWEEK();AUTOSAVE();window.EUROMSG&&EUROMSG();setTimeout(function(){window.SHOWMSGS&&SHOWMSGS()},400);
   O.style.display='none';show('home');BIENVENIDA();/* al cerrarse la firma, la bienvenida entra de nuevo, ya a la vista */if(club)fichajeShow(['entrenador'],fichajeDatos(club),function(){var b=document.getElementById('bienv');b&&b.entra&&b.entra()})}
  window.FINTEMP=function(){if(!window.CTEAM||(window.CWEEK||1)<FINSEM())return false;if(O.style.display!='none')return true;if(window.COPAS){if(COPAS.pendiente(window.CWEEK))return false;COPAS.resolver(99);COPAS.sync();window.GUARDACOMPS&&GUARDACOMPS()}if(!window.SIM&&window.AIFINALS&&window.AIFINALS())return true;try{window.AWARDS&&AWARDS.sealAll(true)}catch(e){}O.style.display='block';carga();return true};
  /* si sales o recargas a mitad del cierre, al volver a la partida empieza otra vez */
@@ -8410,6 +8430,7 @@ window.fichajeDatos=function(club,p){
 <script src="js/trofeos.js?v=3"></script>
 <script src="js/premios.js?v=27"></script>
 <script src="js/cuerpo.js?v=5"></script>
+<script src="js/estad.js?v=2"></script>
 <script src="js/gala.js?v=2"></script>
 <script>/* tarjeta del entrenador bajo los títulos del club (tu equipo = tu manager) */(function(){
 function pon(tblId,cont,left,w,nombreEq){
