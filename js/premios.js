@@ -2,7 +2,7 @@
    Se deciden al cerrar la temporada y se guardan en TEMP.ind. */
 (function(){
 var TROF=[['bal','Balón de Oro'],['bota','Bota de Oro'],['boy','Golden Boy'],['yas','Trofeo Yashin'],['dt','Mejor Entrenador'],['puskas','Premio Puskás']];
-var COMPS=[['li1','Liga Portugal'],['li2','Liga Portugal 2'],['li3','Premier League'],['ucl','Champions'],['uel','Europa League'],['uecl','Conference']];
+var COMPS=[['li1','Primeira Liga'],['li2','Segunda Liga'],['li3','Premier League'],['ucl','Champions'],['uel','Europa League'],['uecl','Conference']];
 var TIPO={falta:'Falta directa',lejano:'Disparo lejano',vaselina:'Vaselina',cabeza:'Cabezazo',jugada:'Jugada colectiva'};
 function ico(k,w){return TROFEOS.svg(k,w)}
 
