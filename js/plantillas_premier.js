@@ -346,10 +346,10 @@ window.fichaPremier=function(INFO,LIGAEXT){for(var n in PREMIER_CLUBES){var c=PR
 window.kitsPremier=function(FAB){for(var n in PREMIER_CLUBES)FAB[n]=PREMIER_CLUBES[n][8]};
 
 /* división de mi equipo: 1 y 2 Portugal, 3 Inglaterra (se usa desde el arranque) */
-window.DIVN=function(){var c=window.CTEAM,P=window.PVD||{};return c&&c.eng&&P[3]?3:c&&c.seg&&P[2]?2:1};
+window.DIVN=function(){var c=window.CTEAM,P=window.PVD||{};return c&&c.eng&&c.ch&&P[4]?4:c&&c.eng&&P[3]?3:c&&c.seg&&P[2]?2:1};
 window.LIGAKEY=function(){return 'li'+DIVN()};
-window.LIGASLUG=function(){return ['liga-portugal','liga-portugal2','premier'][DIVN()-1]};
-window.FINSEM=function(){return DIVN()==3?41:37};
+window.LIGASLUG=function(){return ['liga-portugal','liga-portugal2','premier','championship'][DIVN()-1]};
+window.FINSEM=function(){return DIVN()==4?51:DIVN()==3?41:37};
 
 /* ---- la Premier como liga jugable: PVD[3] (solo liga, sin descensos) ---- */
 window.montaPremier=function(){

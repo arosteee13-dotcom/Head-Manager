@@ -415,3 +415,8 @@ function flagSVG(code, w){
 }
 if(typeof window!=='undefined'){window.PAISES=PAISES;window.FLAGS=FLAGS;window.flagSVG=flagSVG;}
 if(typeof module!=='undefined'){module.exports={PAISES:PAISES,FLAGS:FLAGS,flagSVG:flagSVG};}
+
+/* Gales e Irlanda del Norte (XN: NI es Nicaragua) */
+PAISES.WA='Gales';PAISES.XN='Irlanda del Norte';
+FLAGS.WA=function(){return '<rect width="30" height="10" fill="#fff"/><rect y="10" width="30" height="10" fill="#00a650"/><path d="M7 13l3-3-2-3 4 2 2-4 2 3 4-2-1 3 5 1-5 2 2 3-4-1-1 3-2-3-4 2 1-3z" fill="#d30731"/>'};
+FLAGS.XN=function(){return '<rect width="30" height="20" fill="#fff"/><path d="M13 0h4v8h13v4H17v8h-4v-8H0V8h13z" fill="#CE1124"/><path d="M15 4.5l1.6 2.8h3.2L18.2 10l1.6 2.7h-3.2L15 15.5l-1.6-2.8h-3.2L11.8 10l-1.6-2.7h3.2z" fill="#fff" stroke="#CE1124" stroke-width=".5"/><circle cx="15" cy="10" r="1.8" fill="#CE1124"/>'};
