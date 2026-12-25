@@ -99,7 +99,8 @@ html,body{width:100%;height:100%;height:100dvh;background:radial-gradient(ellips
 #go i{border-left:20px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent}
 #crown{left:111px;top:121px;width:45px;height:44px;background:#2a2d4a;border-radius:4px;display:flex;align-items:center;justify-content:center}
 #date{left:0;top:111px;width:2000px;height:64px;line-height:64px;text-align:center;font-size:31px;font-weight:700}
-.chip{top:121px;height:44px;background:#1d2250;border-radius:4px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:25px;font-weight:700}
+.chip{top:121px;height:44px;background:#1d2250;border-radius:4px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:25px;font-weight:700;white-space:nowrap}
+.budget-chip svg{flex:none}
 #corner{right:0;top:111px;width:0;height:0;border-top:36px solid #b8862b;border-left:32px solid transparent}
 /* tarjetas */
 .card{background:linear-gradient(135deg,#34357a,#2c2d6e);overflow:hidden}
@@ -6073,7 +6074,14 @@ Object.assign(TITLES,{"Real Madrid":{"es_liga":36,"es_copa":20,"es_super":13,"cl
  window.BUDGET0=function(){return Math.round((window.BUDGET[window.CTEAM&&CTEAM[0]]||2)*1e6)};
  if(window.MONEY==null)window.MONEY=window.BUDGET0();
  function fm(v){return v>=1e6?'€'+(Math.round(v/1e5)/10)+'M':'€'+Math.round(v/1e3)+'K'}
- window.MONEYSET=function(){var cs=document.querySelectorAll('.budget-chip');for(var i=0;i<cs.length;i++){var c=cs[i],n=c.lastChild;if(n&&n.nodeType===3)n.textContent=fm(window.MONEY);else c.appendChild(document.createTextNode(fm(window.MONEY)))}var r=[].slice.call(document.querySelectorAll('#club .rw, .rw')).filter(function(e){return /Presupuesto Fichajes/.test(e.textContent)});r.forEach(function(e){var b=e.querySelector('b');if(b)b.textContent=fm(window.MONEY)})};
+ /* la tarjeta del dinero crece hacia la izquierda (empujando las de su lado) en vez de encoger el billete */
+ var mide=document.createElement('canvas').getContext('2d');
+ function ANCHOCHIP(c){var d=c.dataset;if(!d.w){d.w=parseFloat(c.style.width);d.l=parseFloat(c.style.left)}
+  var f=c.classList.contains('chip')?25:24;mide.font='700 '+f+'px '+getComputedStyle(document.body).fontFamily;
+  var mas=Math.max(0,Math.ceil(mide.measureText(c.textContent.replace(/\$/,'')).width+(c.querySelector('svg').getAttribute('width')|0)+10+22-d.w));
+  c.style.width=(+d.w+mas)+'px';c.style.left=(d.l-mas)+'px';
+  for(var p=c.previousElementSibling;p&&p.classList.contains('chip');p=p.previousElementSibling){if(!p.dataset.l)p.dataset.l=parseFloat(p.style.left);p.style.left=(p.dataset.l-mas)+'px'}}
+ window.MONEYSET=function(){var cs=document.querySelectorAll('.budget-chip');for(var i=0;i<cs.length;i++){var c=cs[i],n=c.lastChild;if(n&&n.nodeType===3)n.textContent=fm(window.MONEY);else c.appendChild(document.createTextNode(fm(window.MONEY)));ANCHOCHIP(c)}var r=[].slice.call(document.querySelectorAll('#club .rw, .rw')).filter(function(e){return /Presupuesto Fichajes/.test(e.textContent)});r.forEach(function(e){var b=e.querySelector('b');if(b)b.textContent=fm(window.MONEY)})};
  function sold(p){var o=window.INJ&&INJ[p[3]];return !!(o&&o.k=='v')}
  function loaned(p){return (window.BGT||[]).some(function(o){return o.l&&o.p[3]===p[3]})}
  window.ISSOLD=sold;
@@ -6928,8 +6936,20 @@ function box(x,y,w,h,title,body){return '<div style="position:absolute;left:'+x+
  /* cobra y celebra cada título nuevo de la temporada (también los que caen simulando); semana y competición del último partido */
  window.CELTIT=function(semana,cup){if(semana>=37){try{if(cup=='cl')UCLG.campeon();else if(cup=='eu'||cup=='cf')EULG[cup].campeon()}catch(e){console.error(e)}}
   if(!window.TEMP)return;var C=TEMP.cel||(TEMP.cel={}),N=GANADOS().filter(function(n){return !C[TEMP.y+'|'+n]});if(!N.length)return;
-  N.forEach(function(n){C[TEMP.y+'|'+n]=1;if(n!=='Supercopa de Europa')window.MONEY+=Math.round((PREMIOT[n]||0)*1e6)});
-  window.MONEYSET&&MONEYSET();window.PALRANK&&(PALRANK('liga'),PALRANK('liga2'));try{window.AUTOSAVE()}catch(e){}CELEBRA(N,function(){})};
+  N.forEach(function(n){C[TEMP.y+'|'+n]=1;if(n!=='Supercopa de Europa')window.MONEY+=Math.round((PREMIOT[n]||0)*1e6);if(PREMIOT[n])(TEMP.premHud||(TEMP.premHud=[])).push(n)});
+  window.MONEYSET&&MONEYSET();window.PALRANK&&(PALRANK('liga'),PALRANK('liga2'));try{window.AUTOSAVE()}catch(e){}CELEBRA(N,PREMHUD)};
+ /* de vuelta al HUD: el dinero que han dado las competiciones ganadas */
+ /* monedas cayendo, sintetizadas (sin archivo de audio); respeta Ajustes > Sonido */
+ function sonarDinero(){try{if(localStorage.getItem('cm_sonido')==='off')return;var C=window.AudioContext||window.webkitAudioContext,c=new C();
+  [[0,1319],[.09,1760],[.22,2093],[.3,2637],[.42,2093],[.5,3136]].forEach(function(n){var o=c.createOscillator(),g=c.createGain(),t=c.currentTime+n[0];o.type='triangle';o.frequency.value=n[1];
+   g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.22,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+.28);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.3)});
+  setTimeout(function(){c.close()},1200)}catch(e){}}
+ window.PREMHUD=function(){var T=window.TEMP,L=T&&T.premHud;if(!L||!L.length||CUR!='home'||window.SIM||document.getElementById('premhud')||document.querySelector('iframe[src*="#copa"]'))return;
+  salModal('<div class="abs" style="'+MB+'left:600px;top:'+(330-L.length*30)+'px;width:800px;height:'+(264+L.length*60)+'px"><div style="margin-top:40px;font-size:40px;font-weight:700;color:#1a1a5e;margin-bottom:26px">PREMIO ECONÓMICO</div>'
+   +L.map(function(n){return '<div style="display:flex;justify-content:space-between;padding:0 60px;height:60px;line-height:60px;font-size:32px;font-weight:700"><span>'+n+'</span><span style="color:#0a7a3a">+€'+String(PREMIOT[n]).replace('.',',')+'M</span></div>'}).join('')
+   +'<div class="go" style="margin:26px auto 0;width:360px;height:74px;line-height:74px;border-radius:8px;background:linear-gradient(135deg,#14307a,#3a2a85);color:#fff;font-size:32px;font-weight:700">ACEPTAR</div></div>',
+   function(o){o.id='premhud';sonarDinero();o.querySelector('.go').onclick=function(){T.premHud=[];o.remove();try{window.AUTOSAVE()}catch(e){}}})};
+ var verHud=window.show;window.show=function(id){var r=verHud.apply(this,arguments);if(id=='home')setTimeout(PREMHUD,300);return r};
  window.CELEBRA=function(titulos,despues){
   if(!titulos.length)return despues();
   var nombre=CTEAM[0],col=Array.isArray(CTEAM[1])?CTEAM[1]:[CTEAM[1],CTEAM[2]],once=SQUADOF(CTEAM).sq.filter(Boolean),
@@ -6940,9 +6960,9 @@ function box(x,y,w,h,title,body){return '<div style="position:absolute;left:'+x+
   var jugadores=once.map(function(p){var c=FACEOF(p);return {piel:c.piel,pelo:c.pelo,barba:c.barba,color:color(c.peloColor),colorBarba:color(c.barbaColor||c.peloColor),num:+p[0]||0,por:/^(POR|GK|PT)/i.test(p[4])||p===once[0]}});
   var F=document.createElement('iframe');
   function oir(e){if(e.source!==F.contentWindow||!e.data)return;
-   if(e.data.partido=='copaLista')F.contentWindow.postMessage({copa:{nombre:nombre,titulo:titulos[0],premio:PREMIOT[titulos[0]]?'Premio: €'+String(PREMIOT[titulos[0]]).replace('.',',')+'M':'',trofeo:copaSVG(COPAIMG[titulos[0]]),c1:hex(col[0]),c2:hex(col[1]),equipaciones:window.KITDE?KITDE(nombre):null,jugadores:jugadores,cap:cap}},'*');
+   if(e.data.partido=='copaLista')F.contentWindow.postMessage({copa:{nombre:nombre,titulo:titulos[0],trofeo:copaSVG(COPAIMG[titulos[0]]),c1:hex(col[0]),c2:hex(col[1]),equipaciones:window.KITDE?KITDE(nombre):null,jugadores:jugadores,cap:cap}},'*');
    if(e.data.partido=='copaFin'){removeEventListener('message',oir);F.remove();CELEBRA(titulos.slice(1),despues)}}
-  addEventListener('message',oir);F.src='paginas/partido.html?v=15#copa';F.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;background:#000;z-index:99999';document.body.appendChild(F)};
+  addEventListener('message',oir);F.src='paginas/partido.html?v=37#copa';F.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;background:#000;z-index:99999';document.body.appendChild(F)};
  function campeonesDe(){var lc=LIGACAMP(),otros=PVD[1].filter(function(t){return t[0]!=CTEAM[0]}),r=azar('camp'),f=function(t){return Math.pow(t[5]||1,4)};
   var copa=COPAS.campeon('co'),tl=COPAS.campeon('tl'),su=COPAS.campeon('su');
   var eu=function(k,n){var L=EUP[k],g=L[Math.floor(r()*Math.min(n,L.length))];return [g[0],[g[1],g[2]]]};
