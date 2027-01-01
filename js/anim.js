@@ -32,6 +32,12 @@ new MutationObserver(function(ms){
  // si cambia la pantalla entera, no dejar el fantasma
  idos.forEach(function(p){if(p[1].padre.offsetParent!==null)cierra(p[0],p[1])});
 }).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['style','class']});
+// entrada escalonada de la lista más larga de la pantalla (filas anchas, mismo padre y tamaño)
+window.ANIMLISTA=function(n){var g=new Map(),mejor=[];
+ n.querySelectorAll('div').forEach(function(e){var w=e.offsetWidth,h=e.offsetHeight;if(w<500||h<30||h>170)return;
+  var m=g.get(e.parentNode)||g.set(e.parentNode,{}).get(e.parentNode),k=w+'x'+h,l=m[k]||(m[k]=[]);l.push(e);if(l.length>mejor.length)mejor=l});
+ if(mejor.length<4)return;
+ mejor.slice(0,16).forEach(function(e,i){e.animate([{opacity:0,translate:'-60px 0'},{opacity:1,translate:'0 0'}],{duration:700,delay:i*100,easing:EASE,fill:'backwards'})})};
 // respuesta al pulsar
 addEventListener('pointerdown',function(ev){var e=ev.target;if(!e.closest)return;e=e.closest('*');
  if(e.ownerSVGElement)e=e.closest('svg').parentNode;
