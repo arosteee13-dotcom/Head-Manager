@@ -10,6 +10,7 @@
 html,body{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 </style></head><body>
 <div id="caja"><canvas id="c" width="2056" height="1036"></canvas><div id="mandos"><button id="menos" aria-label="Más lento">−</button><span id="vel">1x</span><button id="mas" aria-label="Más rápido">+</button><button id="aj" aria-label="Opciones" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M10.3 2h3.4l.5 2.6 1.6.7 2.2-1.5 2.4 2.4-1.5 2.2.7 1.6 2.4.5v3.4l-2.6.5-.7 1.6 1.5 2.2-2.4 2.4-2.2-1.5-1.6.7-.5 2.6h-3.4l-.5-2.6-1.6-.7-2.2 1.5-2.4-2.4 1.5-2.2-.7-1.6L2 13.700v-3.400l2.600-.5.7-1.600L3.800 6l2.400-2.400 2.200 1.500 1.600-.7z"/></svg></button><div id="menu" hidden><button id="p" aria-label="Pausa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g class="a"><path d="M8 5v14M16 5v14"/></g><path class="b" d="M7 4l12 8-12 8z"/></svg></button><button id="t" aria-label="Táctica"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8l3 3M11 8l-3 3M13 16l2-2 2 2M9.5 17h.1M15 8h.1"/></svg></button><button id="n" aria-label="Ver nombres" aria-pressed="false"><b style="font:800 .85em system-ui">Aa</b></button><button id="e" aria-label="Energía" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="8" width="18" height="8" rx="2"/><path d="M22 11v2M6 11v2M10 11v2M14 11v2"/></svg></button></div></div><div id="carga"></div></div>
+<script src="../js/clima.js?v=5"></script>
 <script>
 
 const PIELES=["#fee1cd", "#ffc2a2", "#e4a079", "#ba835b", "#84533d"];
@@ -2152,6 +2153,8 @@ function cartelGol(x){
 function nombres(x){x.font='700 19px system-ui';x.textAlign='center';x.lineWidth=4;x.lineJoin='round';x.strokeStyle='#000c';x.fillStyle='#fff';
  for(const j of J){const f=XI[j.t][j.i];if(!f||j.ido||!PLANTILLA[j.t][j.asp])continue;const [px,py]=punto(j.u,j.v),n=f.nombre.split(' ').pop();x.strokeText(n,px,py+22);x.fillText(n,px,py+22)}}
 // el mismo marcador y la misma franja que la simulacion (head() y band() de index.html, en su escala de 2000 de ancho)
+const ICOC={};
+function icoClima(v){if(!ICOC[v]){ICOC[v]=new Image();ICOC[v].src='data:image/svg+xml,'+encodeURIComponent(CLIMAICO(v,64).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" '))}return ICOC[v]}
 function marcadorArriba(x){const k=W/2000, luz=c=>{const n=parseInt(c.slice(1),16);return((n>>16&255)*299+(n>>8&255)*587+(n&255)*114)/1000}, f='Roboto,"Segoe UI",Helvetica,Arial,sans-serif';
  x.save();x.scale(k,k);const [a,b]=[EQUIPOS[0].c1||EQUIPOS[0].fondo,EQUIPOS[1].c1||EQUIPOS[1].fondo];
  x.fillStyle=a;x.fillRect(0,0,872,139);x.fillStyle=b;x.fillRect(1115,0,885,139);x.fillStyle='#000';x.fillRect(872,0,243,139);
@@ -2168,7 +2171,7 @@ function marcadorArriba(x){const k=W/2000, luz=c=>{const n=parseInt(c.slice(1),1
    for(let i=Math.max(0,L.length-5),k=0;k<5;i++,k++){x.beginPath();x.arc(950+k*56,y,17,0,7);x.fillStyle=i<L.length?(L[i]?'#2ecc40':'#e02020'):'#555';x.fill()}}}
  x.fillStyle='#6b6024';x.fillRect(0,139,2000,56);x.fillStyle='#fff';x.font='400 31px '+f;x.textAlign='left';x.fillText(ARBITRO,82,168);x.textAlign='right';x.fillText(ESTADIO,1923,168);
  if(parada&&parada.txt&&parada.txt!=='FALTA'){x.fillStyle='#ffe600';x.font='700 27px '+f;x.textAlign='center';x.fillText(parada.txt,998,168)}
- else if(CLI){x.fillStyle='#fff';x.font='700 29px '+f;x.textAlign='center';x.fillText({des:'🌙 Despejado',sol:'☀️ Soleado',nub:'☁️ Nublado',llu:'🌧️ Lluvia',nie:'❄️ Nieve'}[CLI.v||CLI.t]+(CLI.h?' · '+{dia:'Día',tar:'Tarde',noc:'Noche'}[CLI.h]:'')+' · '+CLI.g+'°C',998,169)}
+ else if(CLI){x.fillStyle='#fff';x.font='700 29px '+f;x.textAlign='left';const v=CLI.v||CLI.t,s=CLIMANOMBRE[v]+(CLI.h?' · '+CLIMAHORA[CLI.h]:'')+' · '+CLI.g+'°C',ix=998-(x.measureText(s).width+44)/2;x.fillText(s,ix+44,169);x.drawImage(icoClima(v),ix,150,36,36)}
  x.restore()}
 /* ===== Clima: lo manda Head Manager en la config ===== */
 let CLI=null;
