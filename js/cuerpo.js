@@ -42,12 +42,12 @@
   function boton(txt,attr,color,w,on){return '<div class="go" '+attr+' style="width:'+w+'px;height:52px;line-height:52px;border-radius:5px;background:linear-gradient(90deg,'+color+');font-size:25px;font-weight:700;text-align:center;white-space:nowrap;opacity:'+(on===false?.5:1)+'">'+txt+'</div>'}
   var VERDE='#06b476,#1b7a3a',ROJO='#f01010,#8a0030',AZUL='#14307a,#0a1a4a',GRIS='#55555f,#77777f';
   function cinta(t){return '<div style="margin:0 auto 6px;width:230px;height:42px;line-height:42px;background:#14174a;font-size:23px;font-weight:700;text-align:center;clip-path:polygon(0 0,100% 0,94% 50%,100% 100%,0 100%,6% 50%)">'+t+'</div>'}
-  function hueco(i){return 'position:absolute;left:'+(60+(i%2)*950)+'px;top:'+(190+Math.floor(i/2)*366)+'px;width:930px;height:350px;background:#80808f;border-radius:5px'}
+  function hueco(i){return 'position:absolute;left:'+(110+(i%2)*920)+'px;top:'+(190+Math.floor(i/2)*366)+'px;width:860px;height:350px;background:#80808f;border-radius:5px'}
   function puesto(r,i){
     var p=S[r],titulo=ROLES[r][0];
     var h='<div style="'+hueco(i)+'">';
     var linea='<div style="position:absolute;left:320px;top:18px;width:2px;height:314px;background:#fff8"></div>';
-    if(!p)return h+linea+'<div style="position:absolute;left:0;width:320px;top:100px">'+cinta(titulo)+'<div style="margin-top:30px;display:flex;justify-content:center">'+boton('CONTRATAR ▸','data-r="'+r+'"',VERDE,220)+'</div></div><div style="position:absolute;left:345px;top:40px;width:565px;height:270px;background:#5a5a68;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px"><div style="font-size:30px;font-weight:700">Posición Disponible</div><div style="font-size:22px;opacity:.85">'+ROLES[r][1]+'</div></div></div>';
+    if(!p)return h+linea+'<div style="position:absolute;left:0;width:320px;top:100px">'+cinta(titulo)+'<div style="margin-top:30px;display:flex;justify-content:center">'+boton('CONTRATAR ▸','data-r="'+r+'"',VERDE,220)+'</div></div><div style="position:absolute;left:345px;top:40px;width:495px;height:270px;background:#5a5a68;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px"><div style="font-size:30px;font-weight:700">Posición Disponible</div><div style="font-size:22px;opacity:.85">'+ROLES[r][1]+'</div></div></div>';
     var estado='', informe='';
     if(r==='oje'){
       estado=p.busy?'Buscando jugadores':'Ojeador disponible';
@@ -55,9 +55,9 @@
     }
     var trabajo=r==='oje'?(p.busy?'<div style="font-size:23px">Informe en '+p.busy.sem+(p.busy.sem>1?' semanas':' semana')+'</div>'+boton('✕ CANCELAR','data-cancela="1"',ROJO,230):boton('ASIGNAR ▸','data-asigna="1"',VERDE,260)):r==='ent'?boton('SUGERIR ONCE ▸','data-once="1"',VERDE,260):'<div style="font-size:23px;text-align:center;padding:0 16px">'+ROLES[r][1]+'</div>';
     return h+linea+'<div style="position:absolute;left:0;width:320px;top:18px">'+cinta(titulo)+nombre(r,p.n)+'<div style="margin-top:8px">'+circulo(p.n)+'</div></div>'
-      +'<div style="position:absolute;left:345px;top:22px;width:565px;height:170px;background:#5a5a68;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px"><div style="font-size:26px;font-weight:700">'+(r==='ent'?'2º ENTRENADOR DISPONIBLE':r==='oje'?estado.toUpperCase():titulo.toUpperCase()+' TRABAJANDO')+'</div>'+trabajo+'</div>'
-      +'<div style="position:absolute;left:345px;top:'+(informe?204:212)+'px">'+atributos(r,p.n,350)+(informe?'<div style="margin-top:4px;height:30px;transform:scale(1,.7);transform-origin:top">'+informe+'</div>':'')+'</div>'
-      +'<div style="position:absolute;left:712px;top:212px;display:flex;flex-direction:column;gap:8px">'+boton('DESPEDIR','data-d="'+r+'"',ROJO,198)+boton('CAMBIAR','data-r="'+r+'"',AZUL,198)+'</div></div>';
+      +'<div style="position:absolute;left:345px;top:22px;width:495px;height:170px;background:#5a5a68;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px"><div style="font-size:26px;font-weight:700">'+(r==='ent'?'2º ENTRENADOR DISPONIBLE':r==='oje'?estado.toUpperCase():titulo.toUpperCase()+' TRABAJANDO')+'</div>'+trabajo+'</div>'
+      +'<div style="position:absolute;left:345px;top:'+(informe?204:212)+'px">'+atributos(r,p.n,296)+(informe?'<div style="margin-top:4px;height:30px;transform:scale(1,.7);transform-origin:top">'+informe+'</div>':'')+'</div>'
+      +'<div style="position:absolute;left:656px;top:212px;display:flex;flex-direction:column;gap:8px">'+boton('DESPEDIR','data-d="'+r+'"',ROJO,184)+boton('CAMBIAR','data-r="'+r+'"',AZUL,184)+'</div></div>';
   }
   var BILLETE='<svg width="42" height="26" viewBox="0 0 42 26" style="vertical-align:-5px;margin-right:10px"><rect width="42" height="26" rx="3" fill="#8bd01e"/><rect x="4" y="4" width="34" height="18" fill="none" stroke="#2f6b12" stroke-width="2"/><circle cx="21" cy="13" r="7" fill="#2f6b12"/><text x="21" y="17" text-anchor="middle" font-size="11" font-weight="700" fill="#d8ff9a">$</text></svg>';
   /* confirmacion antes de pagar, igual que los modales del juego */
@@ -73,8 +73,8 @@
   function candidato(r,n,i){
     var c=DATOS[n][3],mio=S[r]&&S[r].n===n,clubes=(window.PVD&&(PVD[2]||PVD[1]))||[],t=clubes.length&&clubes[hsh(n)%clubes.length];
     var escudo=t&&window.CR?'<div style="position:absolute;right:-8px;bottom:0;width:56px;height:56px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center">'+CR(t,56)+'</div>':'';
-    return '<div style="position:absolute;left:'+(52+i*384)+'px;top:265px;width:360px;height:520px;background:#80808f;border-radius:5px;display:flex;flex-direction:column;align-items:center;padding-top:20px;box-sizing:border-box;gap:14px">'
-      +nombre(r,n)+circulo(n,escudo)+atributos(r,n,330)
+    return '<div style="position:absolute;left:'+(120+i*356)+'px;top:265px;width:336px;height:520px;background:#80808f;border-radius:5px;display:flex;flex-direction:column;align-items:center;padding-top:20px;box-sizing:border-box;gap:14px">'
+      +nombre(r,n)+circulo(n,escudo)+atributos(r,n,306)
       +(mio?'<b style="height:52px;line-height:52px;font-size:25px">EN TU CLUB</b>':boton(BILLETE+din(c),'data-f="'+i+'"',GRIS,230,window.MONEY>=c))+'</div>';
   }
   function pinta(){
