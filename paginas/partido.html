@@ -2795,6 +2795,33 @@ function mapa(){
   'Hull City':ingles(pizarra,()=>{parque(0,180,345,H-180,120);parque(W-345,180,345,H-180,90);aparca(W-320,300,5,10)}),
   'Coventry City':ingles(pizarra,()=>{via([[0,215],[W,240]],54);for(const b of [300,520,740])nave(W-310,b,270,170);aparca(16,330,6,11)},96)
  });
+ // League One
+ Object.assign(ENTORNOS,{
+  'AFC Wimbledon':ingles(ladrillo,()=>{agua([[W-300,170],[W-250,480],[W-310,H]],40);for(const b of [230,470,710])nave(20,b,300,200,'#963a2a')}),
+  'Barnsley':ingles(pizarra,()=>{parque(0,200,340,300,30);aparca(16,540,6,8);nave(W-320,300,290,220)}),
+  'Blackpool':ingles(ladrillo,()=>{mar(W-360,360,'#4a7a93');caja_(W-380,160,28,H,'#c9c4b8');aparca(16,330,6,11)}),
+  'Bradford City':ingles(pizarra,()=>{nave(20,240,300,180,'#8a7f70');nave(20,460,300,180,'#8a7f70');parque(W-340,200,340,H-200,60)}),
+  'Bromley':ingles(ladrillo,()=>{parque(0,180,340,H-180,120);caja_(W-320,260,290,200,'#3f8f45',4);caja_(W-320,520,290,200,'#3f8f45',4)}),
+  'Burton Albion':ingles(pizarra,()=>{via([[0,215],[W,215]],60);nave(20,330,300,240);aparca(W-320,330,6,9)}),
+  'Cambridge United':ingles(ladrillo,()=>{parque(W-340,180,340,300,50);nave(W-320,540,290,220);agua([[-20,205],[W*.5,230],[W+20,200]],36)}),
+  'Doncaster Rovers':ingles(pizarra,()=>{agua([[-20,330],[180,450],[140,700],[-20,760]],130);aparca(W-320,260,6,12)}),
+  'Huddersfield Town':ingles(pizarra,()=>{agua([[-20,220],[420,240],[W+20,200]],50);parque(0,270,340,H-270,110);nave(W-320,300,290,200);aparca(W-320,540,6,7)}),
+  'Leicester City':ingles(ladrillo,()=>{agua([[-20,220],[400,205],[W+20,235]],80);aparca(16,330,6,11);nave(W-320,300,290,220);nave(W-320,560,290,220)}),
+  'Leyton Orient':ingles(ladrillo,()=>{parque(0,200,340,320,55);for(const b of [560,720])nave(20,b,300,130,'#963a2a')}),
+  'Luton Town':ingles(ladrillo,()=>{for(const b of [230,400,570,740]){nave(20,b,300,140,'#963a2a');nave(W-320,b,300,140,'#8a5a48')}}),
+  'Mansfield Town':ingles(ladrillo,()=>{agua([[-20,215],[500,235],[W+20,210]],34);parque(0,260,340,260,40);nave(W-320,300,290,200);aparca(W-320,540,6,7)}),
+  'MK Dons':ingles(pizarra,()=>{nave(20,250,300,220);nave(20,500,300,220);aparca(W-320,260,6,12)}),
+  'Notts County':ingles(ladrillo,()=>{agua([[W-300,170],[W-270,520],[W-320,H]],60);nave(20,260,300,220);nave(20,520,300,220)}),
+  'Oxford United':ingles(pizarra,()=>{parque(W-340,460,340,H-460,30);nave(W-320,230,290,200);aparca(16,260,6,12)}),
+  'Peterborough United':ingles(ladrillo,()=>{agua([[-20,220],[500,200],[W+20,235]],70);parque(0,270,340,H-270,80);nave(W-320,300,290,220)}),
+  'Plymouth Argyle':ingles(pizarra,()=>{parque(0,180,345,H-180,150);parque(W-345,180,345,H-180,150)}),
+  'Reading':ingles(pizarra,()=>{agua([[-20,300],[170,420],[120,650],[-20,720]],110);nave(W-320,260,290,200);nave(W-320,500,290,200);via([[0,215],[W,215]],60)}),
+  'Sheffield Wednesday':ingles(ladrillo,()=>{agua([[-20,200],[450,230],[W+20,210]],60);parque(W-340,280,340,H-280,70)}),
+  'Stevenage':ingles(pizarra,()=>{via([[0,215],[W,215]],50);nave(W-320,300,290,220);aparca(W-320,560,6,7);parque(0,270,340,H-270,70)}),
+  'Stockport County':ingles(ladrillo,()=>{parque(W-340,460,340,H-460,40);agua([[W-250,600],[W-150,660]],70)}),
+  'Wigan Athletic':ingles(pizarra,()=>{agua([[-20,220],[500,240],[W+20,210]],44);parque(0,280,340,H-280,30);nave(W-320,300,290,220);aparca(W-320,560,6,7)}),
+  'Wycombe Wanderers':ingles(pizarra,()=>{parque(0,180,345,H-180,200);parque(W-345,180,345,H-180,90);nave(W-320,600,290,160)})
+ });
  const entorno=ENTORNOS[EQUIPOS[0].nombre];
  if(entorno)entorno();else{
  // suelo, mar, playa y paseo
@@ -3182,7 +3209,31 @@ function mapa(){
   'Fulham FC':{c:['#14161c','#eef1f6'],f:'r',t:'NSOE',abierto:1,tc:'#e6e9ee',m:'#963a2a'},
   'Ipswich Town':{c:['#0047ab','#eef1f6'],f:'r',t:'NSOE',abierto:1,tc:'#8d949f',rm:'focos'},
   'Hull City':{c:['#f5a12d','#111111'],f:'o',t:'NSOE',tc:'#f6f7f9',m:'#c9c4b8',fx:'arcos'},
-  'Coventry City':{c:['#6ec6ff','#0b1f4a'],f:'r',t:'NSOE',tc:'#aab2bc',m:'#cfd6de'}
+  'Coventry City':{c:['#6ec6ff','#0b1f4a'],f:'r',t:'NSOE',tc:'#aab2bc',m:'#cfd6de'},
+  'AFC Wimbledon':{c:['#0a4fc4','#ffd100'],f:'r',t:'NSOE',tc:'#c9ced6',m:'#a8553f'},
+  'Barnsley':{c:['#d5121f','#ffffff'],f:'r',t:'NSOE',abierto:1,tc:'#8d949f',m:'#963a2a',rm:'focos'},
+  'Blackpool':{c:['#f26a21','#ffffff'],f:'r',t:'NSOE',tc:'#dfe3e8',m:'#f26a21',rm:'focos'},
+  'Bradford City':{c:['#7a1f3d','#f5a12d'],f:'r',t:'NSOE',abierto:1,tc:'#aab2bc',m:'#8a7f70'},
+  'Bromley':{c:['#e8ebf0','#111111'],f:'r',t:'NSOE',abierto:1,tc:'#8d949f',m:'#9a9892',rm:'focos'},
+  'Burton Albion':{c:['#ffd100','#111111'],f:'r',t:'NSOE',tc:'#c9ced6',m:'#8a8d94',rm:'focos'},
+  'Cambridge United':{c:['#f5a12d','#111111'],f:'r',t:'NSOE',abierto:1,tc:'#8d949f',m:'#963a2a',rm:'focos'},
+  'Doncaster Rovers':{c:['#d5121f','#ffffff'],f:'r',t:'NSOE',tc:'#dfe3e8',m:'#c9c4b8'},
+  'Huddersfield Town':{c:['#0a4fc4','#ffffff'],f:'r',t:'NSOE',abierto:1,tc:'#f6f7f9',m:'#c9c4b8'},
+  'Leicester City':{c:['#0a4fc4','#ffffff'],f:'r',t:'NSOE',tc:'#dfe3e8',m:'#0a4fc4'},
+  'Leyton Orient':{c:['#d5121f','#ffffff'],f:'r',t:'NSOE',abierto:1,tc:'#8d949f',m:'#a8553f',rm:'focos'},
+  'Luton Town':{c:['#f26a21','#12225c'],f:'r',t:'NSOE',abierto:1,tc:'#8d949f',m:'#963a2a',rm:'focos'},
+  'Mansfield Town':{c:['#f5a12d','#0a4fc4'],f:'r',t:'NSOE',abierto:1,tc:'#aab2bc',m:'#963a2a',rm:'focos'},
+  'MK Dons':{c:['#e8ebf0','#111111'],f:'r',t:'NSOE',tc:'#8d949f',m:'#c9ced6'},
+  'Notts County':{c:['#e8ebf0','#111111'],f:'r',t:'NSOE',abierto:1,tc:'#c9ced6',m:'#963a2a',rm:'focos'},
+  'Oxford United':{c:['#ffd100','#12225c'],f:'r',t:'NSE',abierto:1,tc:'#c9ced6',m:'#c9c4b8',rm:'focos'},
+  'Peterborough United':{c:['#0a4fc4','#ffffff'],f:'r',t:'NSOE',abierto:1,tc:'#8d949f',m:'#963a2a',rm:'focos'},
+  'Plymouth Argyle':{c:['#0b5d3b','#ffffff'],f:'r',t:'NSOE',tc:'#c9ced6',m:'#8a8d94',rm:'focos'},
+  'Reading':{c:['#0a4fc4','#ffffff'],f:'r',t:'NSOE',tc:'#f6f7f9',m:'#c9c4b8'},
+  'Sheffield Wednesday':{c:['#0a4fc4','#ffffff'],f:'r',t:'NSOE',abierto:1,tc:'#8d949f',m:'#963a2a',rm:'focos'},
+  'Stevenage':{c:['#d5121f','#ffffff'],f:'r',t:'NSOE',abierto:1,tc:'#aab2bc',m:'#8a8d94',rm:'focos'},
+  'Stockport County':{c:['#0a4fc4','#ffffff'],f:'r',t:'NSOE',abierto:1,tc:'#8d949f',m:'#a8553f',rm:'focos'},
+  'Wigan Athletic':{c:['#0a4fc4','#ffffff'],f:'r',t:'NSOE',abierto:1,tc:'#dfe3e8',m:'#c9c4b8'},
+  'Wycombe Wanderers':{c:['#12225c','#6ec6ff'],f:'r',t:'NSOE',abierto:1,tc:'#c9ced6',m:'#8a8d94',rm:'focos'}
  };
  for(const [n,e] of Object.entries({...EURO,...PREM}))recinto[n]=()=>{
   const l=e.l||'NSOE',[c1,c2]=e.c,det=e.fx||'',col=(k,t)=>(t+(k>>1))%2?c1:c2;
