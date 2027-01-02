@@ -531,6 +531,7 @@ window.PERSONAJES={"version":1,"generado":"2026-12-21T16:57:27.940977+00:00","li
     load:function(d){S=d?JSON.parse(JSON.stringify(d)):{};for(var r in S)S[r].q=media(S[r].n)||S[r].q;tarjeta()},
     data:function(){return S},
     q:function(r){return S[r]?S[r].q:0},
+    ficha:function(r){var p=S[r];return p?circulo(p.n)+nombre(r,p.n)+'<div style="font-size:44px;line-height:52px;text-align:center">'+est(p.q)+'</div>':'<div style="padding:90px 20px 110px;text-align:center;font-size:30px">Sin contratar</div>'},
     /* el ojeador tarda menos y trae mas jugadores cuantas mas estrellas tiene */
     encarga:function(f){var o=S.oje;if(!o)return;o.busy={f:f,sem:Math.max(1,6-o.q)};cambia()},
     semana:function(){var o=S.oje;if(!o||!o.busy||--o.busy.sem>0||!window.OJEA)return;o.last=OJEA(o.busy.f,o.q+2);o.busy=null},
