@@ -6744,206 +6744,108 @@ function crestHTML(info){
  return '<div style="width:76px;height:76px;display:flex;align-items:center;justify-content:center">'+CR(info.T,76)+'</div>'
 }
 function flagHTML(p,w){return window.fl?fl(p[1],w):'<span style="display:inline-block;width:'+w+'px;height:'+Math.round(w*2/3)+'px;background:#8d93ad;border-radius:2px"></span>'}
-function starHTML(p){
- return '<svg style="position:absolute;left:203px;top:1px" width="62" height="60" viewBox="0 0 62 60"><path d="M31 2l8 17 19 2-14 13 4 19-17-10-17 10 4-19L4 21l19-2z" fill="#d68e48" stroke="#e29a50" stroke-width="2"/><text x="31" y="38" text-anchor="middle" font-size="24" font-weight="700" fill="#111">'+esc(p[8])+'</text></svg>'
-}
-function posHTML(p){
- var q1=p[10]||p[4],q2=p[9]&&p[9]!==q1?p[9]:'',b1,b2;
- b1='<div style="position:absolute;left:106px;top:'+(q2?'5':'14')+'px;width:46px;height:24px;background:'+pc(q1)+';color:#222;font-weight:700;font-size:20px;text-align:center;line-height:24px">'+esc(q1)+'</div>';
- if(q2)b2='<div style="position:absolute;left:106px;top:31px;width:46px;height:24px;background:'+pc(q2)+';color:#222;font-weight:700;font-size:20px;text-align:center;line-height:24px">'+esc(q2)+'</div>';else b2='';
- return b1+b2
-}
-function avatarHTML(p){
- if(window.PFACE)return '<div style="position:absolute;left:11px;top:2px;width:56px;height:53px">'+PFACE(p,56,'left:0;top:0')+'</div>';
- return '<i style="position:absolute;left:16px;top:10px;width:40px;height:42px;border-radius:50%;background:'+p[5]+';box-shadow:inset 0 8px 0 #2a1a10"></i>'
-}
-function wheelHTML(kind,i,size,left,top){
- var call="ROLES_PICK('"+kind+"'"+(i!=null?','+i:'')+")";
- return '<div class="rwheel go" onclick="'+call+'" title="Cambiar jugador" style="position:absolute;left:'+left+'px;top:'+top+'px;width:'+size+'px;height:'+size+'px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="'+(size-10)+'" height="'+(size-10)+'" viewBox="0 0 32 32" fill="none" stroke="#253c9a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 13a11 11 0 0 1 18-5l2 2"/><path d="M26 19a11 11 0 0 1-18 5l-2-2"/></svg></div>'
-}
-function roleCardHTML(title,kind,p,info,idx){
- if(!p)return '<div class="abs" style="left:'+(36+idx*304)+'px;top:102px;width:280px;height:240px;background:#b0b0b7;color:#111;text-align:center;line-height:240px;font-size:24px">Sin asignar</div>';
- var nm=p[3],fs=nm.length>15?20:(nm.length>12?23:26);
- var statVal=function(i){var v=p[6]&&p[6][i];return v===''||v==null?'–':v};
- function line(y,lab,val){return '<div class="abs" style="left:24px;top:'+y+'px;font-size:17px;font-weight:700;color:#fff;text-shadow:1px 1px 1px rgba(0,0,0,.55);letter-spacing:.3px">'+lab+'</div><div class="abs" style="left:108px;top:'+(y-3)+'px;font-size:23px;font-weight:700;color:#fff;text-shadow:1px 1px 1px rgba(0,0,0,.55)">'+val+'</div>'}
- function lineR(y,lab,val){return '<div class="abs" style="left:154px;top:'+y+'px;font-size:17px;font-weight:700;color:#fff;text-shadow:1px 1px 1px rgba(0,0,0,.55);letter-spacing:.3px">'+lab+'</div><div class="abs" style="left:228px;top:'+(y-3)+'px;font-size:23px;font-weight:700;color:#fff;text-shadow:1px 1px 1px rgba(0,0,0,.55)">'+val+'</div>'}
- var x=36+idx*304;
- return '<div class="rl-card abs" style="left:'+x+'px;top:102px;width:280px;height:240px;background:linear-gradient(180deg,#c6c6cb 0,#b0b0b8 100%);overflow:visible;box-shadow:0 2px 6px rgba(0,0,0,.28)">'
-  +'<div style="position:absolute;left:0;top:0;width:280px;height:44px;background:linear-gradient(180deg,#d6d6d9,#bfbfc4);color:#111;font-size:'+fs+'px;font-weight:700;line-height:44px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 8px;box-sizing:border-box">'+esc(nm)+'</div>'
-  +'<div style="position:absolute;left:0;top:44px;width:280px;height:66px;background:#b1b1b8">'
-  +avatarHTML(p)
-  +'<span style="position:absolute;left:65px;top:15px;font-size:27px;font-weight:400;color:#222;line-height:34px">'+esc(p[0])+'</span>'
-  +posHTML(p)
-  +'<span style="position:absolute;left:158px;top:23px;display:block;line-height:0">'+flagHTML(p,32)+'</span>'
-  +starHTML(p)
-  +'</div>'
-  +'<div style="position:absolute;left:0;top:110px;width:280px;height:130px;background:linear-gradient(180deg,#a5a5ae,#9999a3)">'
-  +line(10,'EDAD',ageFor(p,info.sq.indexOf(p),info))
-  +line(44,'VEL',statVal(0))
-  +line(78,'PAS',statVal(1))
-  +lineR(10,'DISP',statVal(2))
-  +lineR(44,'ENT',statVal(3))
-  +lineR(78,'RES',statVal(4))
-  +'</div>'
-  +wheelHTML(kind,null,38,121,220)
-  +'</div>'
-}
-function takerHTML(i,n,info){
- var p=byName(info.sq,n),x=72+(i<2?0:430),y=80+(i%2)*94;
- if(!p)return '<div class="abs" style="left:'+x+'px;top:'+y+'px;width:386px;height:52px;background:#a3a3ad;color:#fff;line-height:52px;padding-left:70px;font-size:26px">Sin asignar</div>';
- var fs=p[3].length>18?22:28;
- return '<div class="abs" style="left:'+x+'px;top:'+y+'px;width:386px;height:52px;background:linear-gradient(180deg,#bcbcc5,#9999a4);box-shadow:0 2px 5px rgba(0,0,0,.25)">'
-  +'<span style="position:absolute;left:0;top:0;width:58px;height:52px;background:linear-gradient(180deg,#7b7b88,#666674);color:#fff;font-size:22px;font-weight:700;line-height:52px;text-align:center">#'+(i+2)+'</span>'
-  +'<span style="position:absolute;left:66px;width:268px;text-align:center;top:0;line-height:52px;font-size:'+fs+'px;font-weight:700;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.45);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(p[3])+'</span>'
-  +wheelHTML('taker',i,36,342,8)
-  +'</div>'
-}
 var stage=document.getElementById('home').parentNode;
 var scr=null;
 function ensureScreen(){
  if(scr)return scr;
  scr=document.createElement('div');scr.className='scr';scr.id='roles';scr.style.display='none';
  scr.style.background='radial-gradient(ellipse 120% 80% at 50% 115%,#2431a0 0,#070a42 62%,#05062e 100%)';
- stage.appendChild(scr);
+ scr.addEventListener('click',onClick);stage.appendChild(scr);
  return scr
 }
+var RSEL='cap',RSLOT=0;
+var TABS=[['cap','Capitán','C'],['pen','Penaltis','P'],['fk','Tiros libres','TL'],['ck','Córners','CO'],['taker','Tanda','5']];
+function attrOf(kind){return kind==='cap'?[null,'EDAD']:kind==='fk'||kind==='ck'?[1,'PAS']:[2,'DISP']}
+function attrVal(p,kind,info){var a=attrOf(kind)[0];if(a===null)return ageFor(p,info.sq.indexOf(p),info);var v=p[6]&&p[6][a];return v===''||v==null?'–':v}
+function orderOf(st){return [st.pen].concat(st.takers)}
+function setOrder(st,o){st.pen=o[0];st.takers=o.slice(1)}
+function currentOf(st,kind){return kind==='taker'?orderOf(st)[RSLOT]:st[kind]}
+function scoreFor(p,kind){if(kind==='cap')return +p[8];if(kind==='fk')return fkScore(p);if(kind==='ck')return stat(p,1);return shotScore(p)}
+function roleTags(st,p){
+ var t=[];
+ if(p[3]===st.cap)t.push('C');if(p[3]===st.pen)t.push('P');if(p[3]===st.fk)t.push('TL');if(p[3]===st.ck)t.push('CO');
+ return t.map(function(x){return '<span style="display:inline-block;min-width:28px;padding:0 4px;height:26px;line-height:26px;background:#25266e;color:#fff;font-size:16px;font-weight:700;text-align:center;margin-left:4px">'+x+'</span>'}).join('')
+}
+function box(x,y,w,h,extra){return 'position:absolute;left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px;'+(extra||'')}
+function at(x,y,t,extra){return '<div style="position:absolute;left:'+x+'px;top:'+y+'px;white-space:nowrap;'+(extra||'')+'">'+t+'</div>'}
 function drawRoles(){
  ensureScreen();
- var c=getCtx(),info=c.info,st=c.state,sq=info.sq,back=window.ROLES_BACK||'home';
- var cap=byName(sq,st.cap),pen=byName(sq,st.pen),fk=byName(sq,st.fk),ck=byName(sq,st.ck);
- var h=''
+ var c=getCtx(),info=c.info,st=c.state,back=window.ROLES_BACK||'home',list=scr.querySelector('#rlList'),top=list&&list.dataset.k===RSEL?list.scrollTop:0;
+ var cur=byName(info.sq,currentOf(st,RSEL)),lab=attrOf(RSEL)[1],figs=[];
+ function fig(p,x,y,w,h,extra){figs.push(p);return '<img data-rlfig="'+(figs.length-1)+'" alt="" style="'+box(x,y,w,h,'object-fit:contain;'+(extra||''))+'">'}
+ var tabs=TABS.map(function(t,i){
+  var k=t[0],p=byName(info.sq,k==='taker'?st.pen:st[k]),on=k===RSEL;
+  return '<div class="go" data-tab="'+k+'" style="'+box(40,193+i*145,360,137,'cursor:pointer;overflow:hidden;background:'+(on?'#ffd54a':'#e6e6eb')+';color:#25266e')+'">'
+   +at(18,10,t[1].toUpperCase(),'font-size:21px;font-weight:700')+at(18,38,t[2],'font-size:52px;font-weight:700;line-height:58px;opacity:.55')
+   +at(18,102,p?esc(k==='taker'?'Orden de la tanda':p[3]):'Sin asignar','font-size:20px;max-width:230px;overflow:hidden;text-overflow:ellipsis')
+   +(p&&window.PFACE?PFACE(p,142,'left:214px;top:2px'):'')+'</div>'
+ }).join('');
+ var slots=RSEL!=='taker'?'':orderOf(st).map(function(n,i){
+  var p=byName(info.sq,n),on=i===RSLOT;if(!p)return '';
+  function arrow(d,x,ch,off){return '<div class="go" data-move="'+i+'" data-dir="'+d+'" style="'+box(x,14,64,64,'line-height:64px;text-align:center;font-size:28px;cursor:pointer;color:#fff;background:#4a4a88'+(off?';opacity:.25':''))+'">'+ch+'</div>'}
+  return '<div class="go" data-slot="'+i+'" style="'+box(24,110+i*108,512,96,'cursor:pointer;color:#25266e;background:'+(on?'#ffd54a':'#e6e6eb'))+'">'
+   +(window.PFACE?PFACE(p,82,'left:8px;top:9px'):'')
+   +at(104,14,esc(p[3]),'font-size:29px;font-weight:700;width:244px;overflow:hidden;text-overflow:ellipsis')+at(104,54,'GRL '+esc(p[8])+' · DISP '+esc(attrVal(p,'taker',info)),'font-size:20px;opacity:.7')
+   +arrow(-1,364,'▲',i===0)+arrow(1,436,'▼',i===st.takers.length)+'</div>'
+ }).join('');
+ var tanda=RSEL==='taker';
+ var title=TABS.filter(function(t){return t[0]===RSEL})[0][1];
+ function stat3(y,l,v,color){return at(30,y,l,'font-size:22px;opacity:.75')+at(30,y+28,esc(v),'font-size:58px;font-weight:700;line-height:64px;color:'+(color||'#fff'))}
+ var mid='<div style="'+box(420,193,560,717,'background:#25266e')+'">'
+  +at(30,20,tanda?'ORDEN DE LA TANDA':title.toUpperCase(),'font-size:22px;opacity:.75')+at(30,48,tanda?'De arriba abajo':cur?esc(cur[3]):'Sin asignar','font-size:40px;font-weight:700;max-width:500px;overflow:hidden;text-overflow:ellipsis')
+  +slots
+  +(cur&&!tanda?stat3(180,'GRL',cur[8],'#ffd54a')+(lab==='EDAD'?'':stat3(300,'EDAD',attrVal(cur,'cap',info)))+stat3(lab==='EDAD'?300:420,lab,attrVal(cur,RSEL,info))+fig(cur,170,170,370,520):'')
+  +at(30,672,tanda?'Flechas para ordenar. Toca uno para cambiarlo.':'Toca un nombre de la lista para cambiarlo','font-size:19px;opacity:.6')+'</div>';
+ var sq=info.sq.slice().sort(function(a,b){return scoreFor(b,RSEL)-scoreFor(a,RSEL)||(+b[8])-(+a[8])});
+ var rows=sq.map(function(p,n){
+  var on=cur&&p[3]===cur[3],v=attrVal(p,RSEL,info),bar=Math.max(0,Math.min(100,num(RSEL==='cap'?p[8]:v)));
+  return '<div class="go" data-pick="'+esc(p[3])+'" style="position:relative;height:52px;border-bottom:1px solid #c3c3cf;cursor:pointer;color:#25266e;font-size:26px;line-height:52px;background:'+(on?'#ffd54a':'transparent')+'">'
+   +at(14,0,n+1,'font-size:20px;opacity:.6')+at(52,10,esc(p[4]),'width:46px;height:32px;line-height:32px;text-align:center;font-size:21px;font-weight:700;color:#111;background:'+pc(p[4]))
+   +(window.PFACE?PFACE(p,46,'left:112px;top:4px'):'')
+   +at(170,0,esc(p[3]),'width:300px;overflow:hidden;text-overflow:ellipsis;font-weight:700')+at(476,13,roleTags(st,p),'width:130px;overflow:hidden;line-height:0')
+   +'<div style="'+box(616,22,150,8,'background:#c3c3cf')+'"><div style="width:'+bar+'%;height:8px;background:#25266e"></div></div>'
+   +at(784,0,esc(p[8]),'width:70px;text-align:center')+at(864,0,esc(v),'width:70px;text-align:center;font-weight:700')+'</div>'
+ }).join('');
+ var right='<div style="'+box(1000,193,960,717,'background:#e6e6eb')+'"><div style="'+box(0,0,960,52,'background:#4a4a88;font-size:22px;font-weight:700;line-height:52px')+'">'
+  +at(52,0,'MEJORES PARA EL PUESTO')+at(784,0,'GRL','width:70px;text-align:center')+at(864,0,lab,'width:70px;text-align:center')+'</div>'
+  +'<div id="rlList" data-k="'+RSEL+'" style="'+box(0,52,960,665,'overflow-y:auto;overflow-x:hidden;scrollbar-width:none')+'">'+rows+'</div></div>';
+ scr.innerHTML=''
  +'<div class="abs" style="left:0;top:0;width:2000px;height:111px;background:linear-gradient(#0a8a2a 0,#0a8a2a 50%,#067a22 50%,#067a22 100%)"></div>'
  +'<div class="abs go" style="left:114px;top:44px;width:42px;height:26px;border-top:5px solid #fff;border-bottom:5px solid #fff"><i class="abs" style="left:0;top:6px;width:100%;height:5px;background:#fff"></i></div>'
  +'<div class="abs" style="left:189px;top:12px;width:88px;height:88px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center">'+crestHTML(info)+'</div>'
  +'<div class="abs" style="left:308px;top:26px;font-size:44px;font-weight:700;line-height:60px">'+esc(info.name)+'</div>'
  +'<div class="abs go" onclick="show(\''+back+'\')" style="left:1673px;top:22px;width:216px;height:67px;background:#14307a;border-radius:6px;display:flex;align-items:center;justify-content:center;gap:22px;font-size:32px;font-weight:700;box-shadow:0 3px 0 rgba(0,0,0,.25)">ATRÁS <i style="border-right:20px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent"></i></div>'
- +'<div class="abs" style="left:0;top:111px;width:2000px;height:64px;background:#0b0d22"></div>'
- +'<div class="abs" style="left:0;top:111px;width:2000px;height:64px;line-height:64px;text-align:center;font-size:37px;font-weight:700;pointer-events:none">Roles Equipo</div>'
+ +'<div class="abs" style="left:0;top:111px;width:2000px;height:64px;background:#0b0d22;line-height:64px;text-align:center;font-size:37px;font-weight:700">Roles Equipo</div>'
  +'<div class="abs budget-chip" style="left:1590px;top:122px;width:128px;height:42px;background:#1d2250;border-radius:4px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:24px;font-weight:700"><svg width="38" height="24" viewBox="0 0 44 26"><rect width="44" height="26" rx="3" fill="#2f9e2f"/><ellipse cx="22" cy="13" rx="11" ry="9" fill="#8be08b"/><text x="22" y="18" font-size="13" font-weight="700" text-anchor="middle" fill="#145a14">$</text></svg>'+esc(window.fm?fm(window.MONEY):('€'+Math.round((window.MONEY||0)/1e6)+'M'))+'</div>'
  +'<div class="abs" style="left:1730px;top:122px;width:110px;height:42px;background:#1d2250;border-radius:4px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:24px;font-weight:700"><svg width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="12" fill="#f7c400" stroke="#d9a000" stroke-width="2"/></svg>592</div>'
- +'<div class="abs" style="left:368px;top:196px;width:1264px;height:362px;background:linear-gradient(180deg,#343645,#2a2c39);box-shadow:0 8px 22px rgba(0,0,0,.38)">'
- +'<div class="abs" style="left:44px;top:42px;width:264px;height:46px;background:linear-gradient(180deg,#25337f,#101a52);clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 100%,0 100%)"><div style="position:absolute;left:0;top:0;width:100%;line-height:46px;text-align:center;font-size:27px;font-weight:700">Capitán</div></div>'
- +'<div class="abs" style="left:348px;top:42px;width:264px;height:46px;background:linear-gradient(180deg,#25337f,#101a52);clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 100%,0 100%)"><div style="position:absolute;left:0;top:0;width:100%;line-height:46px;text-align:center;font-size:27px;font-weight:700">Penaltis</div></div>'
- +'<div class="abs" style="left:652px;top:42px;width:264px;height:46px;background:linear-gradient(180deg,#25337f,#101a52);clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 100%,0 100%)"><div style="position:absolute;left:0;top:0;width:100%;line-height:46px;text-align:center;font-size:27px;font-weight:700">Tiro Libre</div></div>'
- +'<div class="abs" style="left:956px;top:42px;width:264px;height:46px;background:linear-gradient(180deg,#25337f,#101a52);clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 100%,0 100%)"><div style="position:absolute;left:0;top:0;width:100%;line-height:46px;text-align:center;font-size:27px;font-weight:700">Córners</div></div>'
- +roleCardHTML('Capitán','cap',cap,info,0)
- +roleCardHTML('Penaltis','pen',pen,info,1)
- +roleCardHTML('Tiro Libre','fk',fk,info,2)
- +roleCardHTML('Córners','ck',ck,info,3)
- +'</div>'
- +'<div class="abs" style="left:520px;top:590px;width:960px;height:306px;background:linear-gradient(180deg,#343645,#2a2c39);box-shadow:0 8px 22px rgba(0,0,0,.38)">'
- +'<div class="abs" style="left:20px;top:18px;width:920px;height:42px;background:#20222e;border-bottom:1px solid rgba(255,255,255,.06);box-sizing:border-box;line-height:42px;font-size:23px;font-weight:700;text-align:center">Lanzadores en tanda de Penaltis</div>'
- +st.takers.map(function(n,i){return takerHTML(i,n,info)}).join('')
- +'</div>'
- +'<div class="abs" style="left:520px;top:901px;font-size:18px;color:#9aa0d8">Toca la rueda de cada rol para elegir otro jugador de la plantilla.</div>';
- scr.innerHTML=h;
-}
-/* ---- selector de jugador ---- */
-var PK=null,ROLES_CTX=null;
-function roleLabel(ctx){
- if(ctx.kind==='cap')return 'Elegir Capitán';
- if(ctx.kind==='pen')return 'Elegir Lanzador de Penaltis';
- if(ctx.kind==='fk')return 'Elegir Lanzador de Tiros Libres';
- if(ctx.kind==='ck')return 'Elegir Lanzador de Córners';
- return 'Elegir Lanzador #'+(ctx.i+2);
-}
-function currentOf(st,ctx){
- if(ctx.kind==='cap')return st.cap;if(ctx.kind==='pen')return st.pen;if(ctx.kind==='fk')return st.fk;if(ctx.kind==='ck')return st.ck;return st.takers[ctx.i]
-}
-function scoreFor(p,kind){
- if(kind==='cap')return +p[8];
- if(kind==='fk')return fkScore(p);
- if(kind==='ck')return stat(p,1);
- return shotScore(p)
-}
-function statLabel(kind){return kind==='cap'?'GRL':kind==='fk'||kind==='ck'?'PAS':'DISP'}
-function roleTags(st,p){
- var t=[],i;
- if(p[3]===st.cap)t.push(['C','#f7d400','#111']);
- if(p[3]===st.pen)t.push(['P','#14e014','#111']);
- if(p[3]===st.fk)t.push(['TL','#5b8cff','#fff']);
- if(p[3]===st.ck)t.push(['CO','#ff8a1f','#111']);
- i=st.takers.indexOf(p[3]);if(i>=0)t.push(['#'+(i+2),'#5b8cff','#fff']);
- return t.map(function(x){return '<span style="display:inline-block;min-width:22px;padding:0 5px;height:22px;line-height:22px;border-radius:3px;background:'+x[1]+';color:'+x[2]+';font-size:15px;font-weight:700;text-align:center;margin-left:4px">'+x[0]+'</span>'}).join('')
-}
-/* estrellas de valoración (74: 3 y media, 82: 4 y media, 84+: 5); la media estrella va en pequeño */
-function estrellas(m){var n=Math.max(1,Math.min(10,Math.round((m-46)/4))),C=['#6e0c10','#c01818','#f78c10','#ffd000','#f2f2f2'],h='';
- for(var i=0;i<Math.ceil(n/2);i++){var g=i*2+1<n?26:18;h+='<svg width="'+(i*2+1<n?22:18)+'" height="26" viewBox="0 0 '+(i*2+1<n?22:18)+' 26"><path transform="translate('+(i*2+1<n?11:9)+' 13) scale('+g/26+')" d="M0-12L3.4-4.2 12-3.6 5.4 2 7.6 10.4 0 5.8-7.6 10.4-5.4 2-12-3.6-3.4-4.2z" fill="'+C[i]+'" stroke="rgba(0,0,0,.3)"/></svg>'}
- return h}
-function closePicker(){if(PK){PK.remove();PK=null}ROLES_CTX=null}
-function openPicker(){
- var c=getCtx(),info=c.info,st=c.state,ctx=ROLES_CTX;
- if(!ctx||!info.sq.length)return;
- closePicker();ROLES_CTX=ctx;
- var current=currentOf(st,ctx),sq=info.sq.slice().sort(function(a,b){return scoreFor(b,ctx.kind)-scoreFor(a,ctx.kind)||(+b[8])-(+a[8])});
- var o=document.createElement('div');o.id='rolePicker';o.className='abs';o.style.cssText='left:0;top:0;width:2000px;height:924px;background:rgba(0,0,8,.68);z-index:80';
- var attr=ctx.kind==='cap'?null:ctx.kind==='fk'||ctx.kind==='ck'?[1,'PASE']:[2,'DISPARO'];
- var W=attr?940:836,CUT='clip-path:polygon(0 0,100% 0,100% 100%,38px 100%);';
- function col(x,t,extra){return '<span style="position:absolute;left:'+x+'px;top:0;white-space:nowrap;'+(extra||'')+'">'+t+'</span>'}
- function mid(x,t,extra){return col(x-60,t,'width:120px;text-align:center;'+(extra||''))}
- var rows=sq.map(function(p,n){
-  var isCur=p[3]===current,v=attr&&p[6]?p[6][attr[0]]:'';if(v===''||v==null)v='–';
-  return '<div data-pick="'+esc(p[3])+'" class="go" style="position:relative;height:44px;margin-bottom:7px;box-shadow:0 7px 0 #4b4b6c;color:#111;font-size:29px;line-height:44px;cursor:pointer;background:'+(isCur?'#fff':n%2?'#dadade':'#c3c3c6')+';'+CUT+'">'
-   +col(54,esc(p[4]),'top:6px;width:44px;height:32px;line-height:32px;border-radius:3px;text-align:center;font-size:23px;font-weight:700;background:'+pc(p[4]))
-   +col(114,window.PFACE?PFACE(p,40,'left:0;top:0'):'','top:2px;width:40px;height:40px')
-   +col(160,esc(p[3]),'width:262px;overflow:hidden;text-overflow:ellipsis;font-weight:700')
-   +col(424,roleTags(st,p),'top:9px;line-height:0;width:56px;overflow:hidden')
-   +col(486,estrellas(+p[8]),'top:9px;line-height:0')
-   +mid(647,esc(p[8]))+mid(737,esc(ageFor(p,info.sq.indexOf(p),info)))
-   +(attr?mid(866,esc(v),'font-weight:700'):'')+'</div>'
- }).join('');
- var titulo=ctx.kind==='cap'?'Capitán':ctx.kind==='fk'?'Tiros libres':ctx.kind==='ck'?'Córners':'Penaltis #'+(ctx.kind==='pen'?1:ctx.i+2),x0=(2000-W)/2;
- o.style.background='radial-gradient(ellipse 120% 40% at 50% 112%,#242a8e 0,#10125a 45%,#0a0b38 80%)';
- o.innerHTML='<div id="rpDlg" class="abs" style="left:0;top:0;width:2000px;height:924px">'
-  +'<div style="position:absolute;left:0;top:0;width:2000px;height:111px;background:linear-gradient(#0a8a2a 0,#0a8a2a 50%,#067a22 50%,#067a22 100%)"></div>'
-  +'<div style="position:absolute;left:114px;top:44px;width:42px;height:26px;border-top:5px solid #fff;border-bottom:5px solid #fff"><i style="position:absolute;left:0;top:6px;width:100%;height:5px;background:#fff"></i></div>'
-  +'<div style="position:absolute;left:189px;top:12px;width:88px;height:88px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center">'+crestHTML(info)+'</div>'
-  +'<div style="position:absolute;left:308px;top:26px;font-size:44px;font-weight:700;line-height:60px">'+esc(info.name)+'</div>'
-  +'<div class="go" id="rpClose" style="position:absolute;left:1673px;top:22px;width:216px;height:67px;background:#14307a;border-radius:6px;display:flex;align-items:center;justify-content:center;gap:22px;font-size:32px;font-weight:700;box-shadow:0 3px 0 rgba(0,0,0,.25);cursor:pointer">ATRÁS <i style="border-right:20px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent"></i></div>'
-  +'<div style="position:absolute;left:0;top:111px;width:2000px;height:64px;line-height:64px;text-align:center;font-size:37px;font-weight:700;background:#0b0d22">'+titulo+'</div>'
-  +'<div style="position:absolute;left:'+x0+'px;top:189px;width:'+W+'px;height:45px;line-height:45px;background:#45476e;font-size:29px;font-weight:700;'+CUT+'">'
-   +col(160,'JUGADOR')+col(486,'VALORACIÓN')+mid(737,'EDAD')+(attr?mid(866,attr[1]):'')+'</div>'
-  +'<div id="rpList" style="position:absolute;left:'+x0+'px;top:237px;width:'+W+'px;height:676px;overflow-y:auto;overflow-x:hidden;scrollbar-width:none">'+rows+'</div>'
-  +'</div>';
- stage.appendChild(o);
- PK=o;
- if(o.animate)o.animate([{opacity:0},{opacity:1}],{duration:180});
- var dlg=o.querySelector('#rpDlg');if(dlg&&dlg.animate)dlg.animate([{opacity:0,transform:'translateY(22px) scale(.97)'},{opacity:1,transform:'none'}],{duration:260,easing:'cubic-bezier(.22,.8,.3,1)'});
- o.addEventListener('click',function(e){if(e.target===o)closePicker()});
- o.querySelector('#rpClose').onclick=closePicker;
- o.querySelector('#rpList').addEventListener('click',function(e){var r=e.target.closest&&e.target.closest('[data-pick]');if(r)window.ROLES_CHOOSE(r.getAttribute('data-pick'))});
+ +tabs+mid+right;
+ scr.querySelector('#rlList').scrollTop=top;
+ [].forEach.call(scr.querySelectorAll('img[data-rlfig]'),function(img){
+  var p=figs[+img.dataset.rlfig];if(window.TOTFIG)window.TOTFIG({team:info.name,name:p[3],nat:p[1],num:p[0],pos:p[4]},'roles',img,'menu')
+ });
 }
 function applyChoice(name){
- var c=getCtx(),info=c.info,st=c.state,ctx=ROLES_CTX;
- if(!ctx||!byName(info.sq,name))return false;
- if(ctx.kind==='cap')st.cap=name;
- else if(ctx.kind==='fk')st.fk=name;
- else if(ctx.kind==='ck')st.ck=name;
- else if(ctx.kind==='pen'){
-  var old=st.pen,ti=st.takers.indexOf(name);
-  if(ti>=0)st.takers[ti]=old;
-  st.pen=name;
- }else{
-  if(st.takers[ctx.i]==null)return false;
-  var cur=st.takers[ctx.i];
-  if(name===st.pen){st.pen=cur;st.takers[ctx.i]=name}
-  else{var j=st.takers.indexOf(name);if(j>=0)st.takers[j]=cur;st.takers[ctx.i]=name}
- }
+ var c=getCtx(),info=c.info,st=c.state;
+ if(!byName(info.sq,name))return false;
+ if(RSEL==='pen'){var ti=st.takers.indexOf(name);if(ti>=0)st.takers[ti]=st.pen;st.pen=name}
+ else if(RSEL==='taker'){
+  var o=orderOf(st),j=o.indexOf(name);if(o[RSLOT]==null)return false;
+  if(j>=0)o[j]=o[RSLOT];o[RSLOT]=name;setOrder(st,o)
+ }else st[RSEL]=name;
  stateFor(info);saveRoles();return true
 }
-window.ROLES_OPEN=function(back){window.ROLES_BACK=back||'home';closePicker();if(typeof show==='function')show('roles')};
-window.ROLES_PICK=function(kind,i){ROLES_CTX={kind:kind,i:i};openPicker()};
-window.ROLES_CHOOSE=function(name){
- if(!ROLES_CTX)return;
- if(applyChoice(name)){
-  drawRoles();
-  try{if(window.CTEAM&&window.HUDFILL)window.HUDFILL(window.CTEAM)}catch(e){}
+function onClick(e){
+ var t=e.target.closest&&e.target.closest('[data-move],[data-tab],[data-slot],[data-pick]');if(!t)return;
+ if(t.dataset.move){
+  var c=getCtx(),o=orderOf(c.state),i=+t.dataset.move,j=i+(+t.dataset.dir);if(j<0||j>=o.length)return;
+  var x=o[i];o[i]=o[j];o[j]=x;setOrder(c.state,o);RSLOT=j;stateFor(c.info);saveRoles()
  }
- closePicker()
-};
-window.ROLES_CLOSE=closePicker;
-/* Estilos de interacción */
-var stl=document.createElement('style');stl.textContent='#roles .rwheel{transition:transform .08s ease,box-shadow .08s ease}#roles .rwheel:hover{transform:scale(1.1);box-shadow:0 5px 12px rgba(0,0,0,.5)}#roles .rwheel:active{transform:scale(.92)}#rpList [data-pick]:hover{filter:brightness(1.08)}#rpList [data-pick]{transition:filter .06s ease}';document.head.appendChild(stl);
+ else if(t.dataset.tab){RSEL=t.dataset.tab;RSLOT=0}
+ else if(t.dataset.slot)RSLOT=+t.dataset.slot;
+ else if(applyChoice(t.dataset.pick)){try{if(window.CTEAM&&window.HUDFILL)window.HUDFILL(window.CTEAM)}catch(err){}}
+ drawRoles()
+}
+window.ROLES_OPEN=function(back){window.ROLES_BACK=back||'home';RSEL='cap';RSLOT=0;if(typeof show==='function')show('roles')};
 window.ENTER=window.ENTER||{};window.ENTER.cal=function(){window.CALBASE&&window.CALNEW&&CALNEW(CALBASE)};window.ENTER.roles=function(){drawRoles()};
 ensureScreen();
 })();
@@ -8243,11 +8145,12 @@ window.fichajeDatos=function(club,p){
  function fila(t,sub){return '<div class="go" data-a="'+t+'" style="flex:1;display:flex;align-items:center;gap:30px;padding:0 30px;background:#e6e6eb"><span style="width:96px;height:96px;flex:none;background:#fff;display:flex;align-items:center;justify-content:center"><svg width="60" height="60" viewBox="0 0 56 56" fill="none" stroke="#4a2fd0" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">'+ICO[t]+'</svg></span><span style="flex:1"><b style="display:block;font-size:36px">'+t+'</b><span style="font-size:23px;color:#5a5a86">'+sub+'</span></span><span style="font-size:40px;color:#4a2fd0">›</span></div>'}
  /* estantería de copas: la usan el club y tu carrera */
  function estante(el,G,logo,nombre,sub,vacia){var V=(window.PALORD||[]).filter(function(x){return G[x[0]]>0}),tot=V.reduce(function(a,x){return a+G[x[0]]},0);
+  /* hasta 4 copas, una fila; a partir de 5, dos filas que caben sin desplazar */
+  var filas=V.length>4?2:1,cols=Math.ceil(V.length/filas),medida='flex:none;width:calc((100% - '+(cols-1)*16+'px)/'+cols+');height:'+(filas>1?'calc(50% - 8px)':'100%')+';max-width:520px';
   el.innerHTML='<div style="display:flex;align-items:center;gap:28px;margin:0 30px;height:150px;border-bottom:3px solid #c4c4d4">'+logo+'<span style="flex:1"><b style="display:block;font-size:44px">'+nombre+'</b><span style="font-size:24px;color:#5a5a86">'+sub+'</span></span><span style="text-align:center;font-size:24px"><b style="display:block;font-size:66px;color:#4a2fd0">'+tot+'</b>'+(tot===1?'título':'títulos')+'</span></div>'
-   +'<div class="trE" style="position:absolute;left:0;right:0;top:142px;bottom:0;background:#10125a;display:flex;gap:24px;align-items:center;justify-content:safe center;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;padding:0 20px">'
-   +(V.length?V.map(function(x){var n=G[x[0]];return vitrina([x[0],x[1],'',n+(n>1?' títulos':' título'),'',x[3]],520)}).join('')
-    :'<div style="color:#fff;text-align:center;font-size:30px">'+vacia+'</div>')+'</div>';
-  var E=el.querySelector('.trE');if(E)E.onwheel=function(e){if(!e.deltaX){E.scrollLeft+=e.deltaY;e.preventDefault()}}}
+   +'<div class="trE" style="position:absolute;left:0;right:0;top:142px;bottom:0;background:#10125a;display:flex;flex-wrap:wrap;gap:16px;align-content:center;align-items:center;justify-content:center;overflow:hidden;padding:12px 20px;box-sizing:border-box">'
+   +(V.length?V.map(function(x){var n=G[x[0]];return vitrina([x[0],x[1],'',n+(n>1?' títulos':' título'),'',x[3]],520).replace('style="flex:none"','style="'+medida+'"')}).join('')
+    :'<div style="color:#fff;text-align:center;font-size:30px">'+vacia+'</div>')+'</div>';}
  function escudo(){return window.CR&&window.FIND?CR(FIND(CTEAM[0])||[CTEAM[0]],96):''}
  /* trofeos de cualquier club (rivales): la misma estantería de vitrinas */
  window.RENDERTRO=function(team){var d=document.getElementById('tro'),el=d.querySelector('#trR');
