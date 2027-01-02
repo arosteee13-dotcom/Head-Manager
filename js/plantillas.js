@@ -350,6 +350,9 @@ window.DIVN=function(){var c=window.CTEAM,P=window.PVD||{};return c&&c.eng&&c.lo
 window.LIGAKEY=function(){return 'li'+DIVN()};
 window.LIGASLUG=function(){return ['liga-portugal','liga-portugal2','premier','championship','league_one'][DIVN()-1]};
 window.FINSEM=function(){return DIVN()>=4?51:DIVN()==3?45:37};
+/* semanas europeas según las fechas UEFA 2026/27; en Portugal la temporada acaba en la 37 y las eliminatorias se comprimen */
+window.EUSEMANAS=function(k){var pt=DIVN()<=2;return {lg:{cl:[7,12,13,15,18,20,26,27],eu:[8,12,13,15,18,20,26,27],cf:[12,13,15,18,20,21]}[k],
+ po:pt?[29,30]:[30,31],r16:pt?[31,32]:[33,34],qf:pt?[33,34]:[37,38],sf:pt?[35,36]:[40,41],f:[pt?37:k=='eu'?44:45]}};
 
 /* ---- la Premier como liga jugable: PVD[3] (solo liga, sin descensos) ---- */
 window.montaPremier=function(){
