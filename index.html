@@ -14,7 +14,7 @@
 <script>(function(){var F=[],E=[];function ver(){var t=(F.length?'No se han podido cargar: '+F.join(', ')+'. Deben estar en la misma carpeta que este archivo. ':'')+(E.length?'Detalle: '+E.join(' | '):'');if(!t||!document.body)return;var d=document.getElementById('diag');if(!d){d=document.createElement('div');d.id='diag';d.style.cssText='position:fixed;left:0;right:0;top:0;z-index:99999;background:#7a0d1c;color:#fff;font:14px sans-serif;padding:10px;max-height:45%;overflow:auto';d.onclick=function(){d.remove()};document.body.appendChild(d)}d.textContent=t+' (toca para cerrar)'}
 window.FALTA=function(n){F.push(n);ver()};window.addEventListener('error',function(e){/* sin línea por web = script ajeno al juego (extensión o bloqueador del navegador) */if(e.message==='Script error.'&&!e.lineno&&location.protocol!='file:')return;if(E.length<4){E.push((e.message||'error')+(e.lineno?' (línea '+e.lineno+')':''));ver()}});window.addEventListener('DOMContentLoaded',ver)})();</script>
 <script src="js/banderas.js" onerror="FALTA('banderas.js')"></script>
-<script src="js/aspecto.js?v=4"></script>
+<script src="js/personajes.js?v=2"></script>
 <script src="js/clima.js?v=5"></script>
 <script src="js/editor_datos.js?v=2" onerror="FALTA('editor_datos.js')"></script>
 <script>
@@ -36,10 +36,8 @@ window.MODALPARTIDO=function(donde){
     o.style.pointerEvents='none';a.onfinish=function(){o.remove()}};
 };
 </script>
-<script src="js/plantillas_premier.js?v=7"></script>
-<script src="js/plantillas_championship.js?v=1"></script>
-<script src="js/plantillas_leagueone.js?v=1"></script>
-<script src="js/championship.js?v=3"></script><script src="js/historial.js?v=7"></script>
+<script src="js/plantillas.js?v=1"></script>
+<script src="js/historial.js?v=7"></script>
 <script>/* dorsales: actualiza el editor guardado */(function(){try{var r=localStorage.getItem('cm_editor');if(!r)return;var O=JSON.parse(r),U={"Club Brujas|Yann Sommer":["10","1"],"SSC Napoli|Alex Meret":["10","1"],"RB Leipzig|Leopold Zingerle":["10","25"],"Chelsea FC|G. Slonina":["10","44"],"FC Porto|Martim Fernandes":["14","52"],"FC Barcelona|Andreas Christensen":["9","15"],"FC Barcelona|A. Christensen":["9","15"],"FC Barcelona|Xavi Espart":["3","12"],"FC Barcelona|Joan García":["21","1"],"FC Barcelona|Jules Koundé":["14","23"],"FC Barcelona|J. Koundé":["14","23"],"FC Barcelona|Pedri":["20","8"],"FC Barcelona|Gavi":["23","6"],"FC Barcelona|Brian Fariñas":["6","4"],"FC Barcelona|Fermín":["25","7"],"FC Barcelona|Dani Olmo":["17","20"],"FC Barcelona|Karim Adeyemi":["19","14"],"FC Barcelona|K. Adeyemi":["19","14"],"FC Barcelona|Lamine Yamal":["26","10"],"FC Barcelona|Roony Bardghji":["24","19"],"FC Barcelona|R. Bardghji":["24","19"],"FC Barcelona|Hamza Abdelkarim":["4","29"],"FC Barcelona|H. Abdelkarim":["4","29"],"FC Barcelona|Wojciech Szczęsny":["7","13"],"FC Barcelona|W. Szczęsny":["7","13"],"Paris Saint-Germain|M. Safonov":["13","39"],"Paris Saint-Germain|Nuno Mendes":["17","25"],"Paris Saint-Germain|Marquinhos":["8","5"],"Real Madrid|Thibaut Courtois":["10","1"],"Real Madrid|T. Courtois":["10","1"],"Arsenal FC|David Raya":["2","1"],"Arsenal FC|D. Rice":["8","41"],"Arsenal FC|Mikel Merino":["4","23"],"Chelsea FC|E. Martínez":["6","1"],"Manchester City|G. Donnarumma":["9","1"],"FC Barcelona|Alejandro Balde":["22","3"],"FC Barcelona|Balde":["22","3"],"FC Barcelona|Frenkie de Jong":["10","21"],"FC Barcelona|F. de Jong":["10","21"],"FC Barcelona|Jesse Bisiwu":["5","27"],"FC Barcelona|J. Bisiwu":["5","27"],"Real Madrid|Andriy Lunin":["25","13"],"Real Madrid|A. Lunin":["25","13"],"Real Madrid|Álvaro Carreras":["29","18"],"Real Madrid|Ferland Mendy":["13","23"],"Real Madrid|F. Mendy":["13","23"],"Real Madrid|Marc Cucurella":["21","17"],"Real Madrid|Cucurella":["21","17"],"Real Madrid|Ibrahima Konaté":["18","16"],"Real Madrid|I. Konaté":["18","16"],"Real Madrid|Éder Militão":["22","3"],"Real Madrid|A. Rüdiger":["11","22"],"Real Madrid|D. Huijsen":["32","4"],"Real Madrid|Raúl Asencio":["3","2"],"Real Madrid|Asencio":["3","2"],"Real Madrid|Jesús Fortea":["2","32"],"Real Madrid|Fortea":["2","32"],"Real Madrid|A. Tchouaméni":["23","14"],"Real Madrid|Fede Valverde":["20","8"],"Real Madrid|F. Valverde":["20","8"],"Real Madrid|E. Camavinga":["26","6"],"Real Madrid|Thiago Pitarch":["7","27"],"Real Madrid|Jorge Cestero":["8","29"],"Real Madrid|Cestero":["8","29"],"Real Madrid|Arda Güler":["28","15"],"Real Madrid|A. Güler":["28","15"],"Real Madrid|Brahim":["15","21"],"FC Barcelona|Dominik Livaković":["15","25"],"FC Barcelona|D. Livaković":["15","25"],"FC Barcelona|Anthony Gordon":["16","17"],"FC Barcelona|A. Gordon":["16","17"]},c=0;Object.keys(O).forEach(function(k){var o=O[k];if(!o||!o.data)return;var i=k.indexOf('|'),t=i<0?'':k.slice(0,i),s=i<0?k:k.slice(i+1),u=U[t+'|'+(o.data.name||s)]||U[t+'|'+s];if(u&&String(o.data.num)===String(u[0])){o.data.num=String(u[1]);c++}});if(c)localStorage.setItem('cm_editor',JSON.stringify(O))}catch(e){}})()</script>
 <script>/* al recargar, volver siempre al menú principal */try{localStorage.removeItem('cm_screen')}catch(e){}</script>
 <style>
@@ -6078,18 +6076,6 @@ window.OPENCOMPMENU=function(i,from,d){CI=i;DV=d!=null?d:DIVDE(from);KR=-1;back.
  window.PSTMATCH=PSTMATCH;
  window.PLAYWEEK=function(l){op_(l);if(l==2)return;PSTMATCH(l)};
  /* tictac semanal */
- /* tipos de lesión: [nombre, semanas mín, máx, muscular]; leve 60%, media 30%, grave 10% */
- var LES=[[['Sobrecarga muscular',1,1,1],['Golpe en el gemelo',1,1],['Contusión en la rodilla',1,1],['Molestias en el aductor',1,1,1]],
-  [['Esguince de tobillo',2,3],['Rotura fibrilar',2,3,1],['Microrrotura en el isquiotibial',2,3,1],['Lesión en el cuádriceps',2,3,1]],
-  [['Rotura del ligamento cruzado',30,40],['Fractura de peroné',10,14],['Rotura de menisco',8,12],['Fractura de metatarso',6,10]]];
- /* recaída: solo sale otra lesión muscular */
- window.SORTEALES=function(recaida){var x=Math.random(),L=LES[x<.6?0:x<.9?1:2];if(recaida)L=LES[x<.6?0:1].filter(function(t){return t[3]});
-  var t=L[Math.floor(Math.random()*L.length)];return [t[0],t[1]+Math.floor(Math.random()*(t[2]-t[1]+1))]};
- /* ligamentos con 33 años o más: 10% de dejarlo al final de temporada (25% si es la segunda) */
- window.ANUNCIARET=function(p){var L=TEMP.lig||(TEMP.lig={}),n=p[3];L[n]=(L[n]||0)+1;
-  if(playerAge(p)<33||Math.random()>=(L[n]>1?.25:.1))return;(TEMP.lesret||(TEMP.lesret=[])).push(CTEAM[0]+'|'+n);PMSG.push({k:'adios',n:n})};
- window.INJTICK=function(){var R=window.TEMP&&TEMP.rec||{};Object.keys(R).forEach(function(n){if(--R[n]<=0)delete R[n]});
-  Object.keys(INJ).forEach(function(n){var o=INJ[n];if(o.k=='v')return;if(o.f){delete o.f;return}o.w--;if(o.w<=0){if(o.k=='l'&&LES.some(function(g){return g.some(function(t){return t[3]&&t[0]==o.t})}))(TEMP.rec||(TEMP.rec={}))[n]=4;delete INJ[n];PMSG.push({k:o.k=='s'?'fsan':'rec',n:n})}})};
  /* ventana de aviso */
  var IC={band:'<svg width="110" height="110" viewBox="0 0 100 100"><g transform="rotate(45 50 50)"><rect x="6" y="34" width="88" height="32" rx="14" fill="#f2b27a"/><rect x="38" y="34" width="24" height="32" fill="#f7cfa5"/></g><g transform="rotate(-45 50 50)"><rect x="6" y="34" width="88" height="32" rx="14" fill="#f2b27a"/><rect x="38" y="34" width="24" height="32" fill="#f7cfa5"/></g></svg>',
   thumb:'<svg width="110" height="110" viewBox="0 0 100 100"><rect x="62" y="38" width="14" height="46" rx="3" fill="#4e6670"/><path d="M14 46h32l6-26c1-5 8-5 9 1 1 8-2 16-5 22h20v34H22c-5 0-8-3-8-7z" fill="#f2b27a"/></svg>',
@@ -8237,6 +8223,7 @@ window.fichajeDatos=function(club,p){
  var medalla='<path d="M17 5h22v12L28 28 17 17zM24 5v18M32 5v18"/><circle cx="28" cy="40" r="12"/>',
   copa='<path d="M16 10h24v12a12 14 0 0 1-24 0zM16 14H8c0 9 4 12 9 12M40 14h8c0 9-4 12-9 12M28 36v10M18 50h20M22 10a6 4 0 0 1 12 0"/>';
  function boton(id,y,ico,txt){return '<div class="abs go" id="'+id+'" style="left:760px;top:'+y+'px;width:480px;height:73px;border-radius:8px;overflow:hidden;display:flex;align-items:center;background:linear-gradient(90deg,#c6c6c8,#ececec);color:#1d1650;font-size:32px;font-weight:800"><span style="width:84px;height:73px;background:#fff;display:flex;align-items:center;justify-content:center;margin-right:35px"><svg width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="#4a2fd0" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">'+ico+'</svg></span>'+txt+'</div>'}
+ window.pantalla=pantalla;
  var sala=pantalla('sala','home','Salón de la Fama'),carr=pantalla('carr','sala','Trofeos de tu carrera'),lista=document.createElement('div');lista.className='abs';lista.style.cssText='left:130px;top:205px;width:1740px;height:720px;background:#e6e6eb;border-top:8px solid #ffd54a;box-sizing:border-box;font-family:Roboto,sans-serif;color:#25266e';carr.appendChild(lista);
  /* Trofeos: a la izquierda la estantería del club, a la derecha los apartados */
  sala.insertAdjacentHTML('beforeend','<div id="trI" class="abs" style="left:60px;top:205px;width:1140px;height:720px;background:#e6e6eb;border-top:8px solid #ffd54a;box-sizing:border-box;font-family:Roboto,sans-serif;color:#25266e"></div><div id="trD" class="abs" style="left:1230px;top:205px;width:710px;height:720px;display:flex;flex-direction:column;gap:6px;font-family:Roboto,sans-serif;color:#25266e"></div>');
@@ -8265,37 +8252,6 @@ window.fichajeDatos=function(club,p){
  function premios(){var I=historico().ind;prj.querySelector('#prL').innerHTML=I.length?I.map(function(o){return '<div style="display:flex;align-items:center;gap:30px;background:#e6e6eb;margin-bottom:3px;height:90px;padding:0 30px;font-size:30px;font-weight:700"><span style="width:360px;color:#4a2fd0">'+PIND[o.k]+'</span><span style="flex:1">'+o.n+'</span><span style="font-size:24px">'+o.t.map(temporada).join(' · ')+'</span></div>'}).join(''):'<div style="color:#fff;text-align:center;font-size:30px;margin-top:120px">Ningún jugador ha ganado premios todavía</div>'}
  sala.querySelector('#trD').onclick=function(e){var o=e.target.closest('[data-a]');if(!o)return;var a=o.dataset.a;
   if(a==='Carrera'){pintaCarr();show('carr')}else if(a==='Leyendas'||a==='Récords'){pest=a;pintaSalon();show('salon')}else{premios();show('premj')}};
- /* Centro médico: cifras, enfermería en fichas, en riesgo y fisio */
- var TLES=[['Sobrecarga muscular','Golpe en el gemelo','Contusión en la rodilla','Molestias en el aductor'],['Esguince de tobillo','Rotura fibrilar','Microrrotura en el isquiotibial','Lesión en el cuádriceps'],['Rotura del ligamento cruzado','Fractura de peroné','Rotura de menisco','Fractura de metatarso']];
- window.TIPOLES=function(w,n){var L=TLES[w<2?0:w<4?1:2],h=0;if(n==null)return L[Math.floor(Math.random()*L.length)];for(var i=0;i<n.length;i++)h=(h*31+n.charCodeAt(i))>>>0;return L[h%L.length]};
- var md=pantalla('medico','home','Centro médico'),mc=document.createElement('div');md.appendChild(mc);
- function plant(){var t=window.CTEAM&&window.SQUADS&&SQUADS[CTEAM[0]];return t?t.sq:[]}
- function lesion(p){var o=(window.INJ||{})[p[3]];return o&&o.k=='l'?o:null}
- function cara(p,d){var f=window.FACEOF&&FACEOF(p);return '<div style="flex:none;width:'+d+'px;height:'+d+'px;border-radius:50%;background:#fff;overflow:hidden;display:flex;align-items:flex-end;justify-content:center">'+(f&&window.AVATARHTML?AVATARHTML(f,d-6):'')+'</div>'}
- var NAVY='#25266e',CLARO='background:#e6e6eb;color:#25266e;border-radius:2px';
- function caja(x,y,w,h,st,c){return '<div style="position:absolute;left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px;box-sizing:border-box;'+st+'">'+c+'</div>'}
- function titulo(x,y,t){return caja(x,y,800,36,'font-size:30px;line-height:36px;font-weight:700;color:#ffd54a',t)}
- function camilla(p){var o=lesion(p);if(!o.t)o.t=TIPOLES(o.w,p[3]);if(!o.d||o.d<o.w)o.d=o.w;
-  return '<div style="flex:none;width:431px;'+CLARO+';display:flex;flex-direction:column;align-items:center;overflow:hidden">'
-   +'<div style="align-self:stretch;height:56px;line-height:56px;background:'+NAVY+';color:#fff;text-align:center;font-size:27px;font-weight:700;white-space:nowrap">'+p[4]+' · '+APE(p[3])+'</div>'
-   +'<div style="position:relative;margin-top:14px">'+cara(p,136)+'<svg style="position:absolute;right:-16px;bottom:-4px" width="54" height="54" viewBox="0 0 44 44"><circle cx="22" cy="22" r="22" fill="#d22"/><path d="M18 10h8v8h8v8h-8v8h-8v-8h-8v-8h8z" fill="#fff"/></svg></div>'
-   +'<div style="font-size:60px;line-height:64px;font-weight:700;margin-top:6px">'+o.w+'</div><div style="font-size:24px">'+(o.w==1?'semana':'semanas')+' de baja</div>'
-   +'<div style="font-size:23px;font-weight:700;color:#c8102e;margin-top:6px;white-space:nowrap">'+o.t+'</div>'
-   +'<div style="align-self:stretch;height:14px;margin:10px 24px 0;background:#25266e33"><i style="display:block;height:100%;width:'+Math.max(4,Math.round((o.d-o.w)/o.d*100))+'%;background:#3dbb6a"></i></div></div>'}
- function pintaMed(){var S=plant(),q=window.CT?CT.q('fis'):0,
-  L=S.filter(lesion).sort(function(a,b){return lesion(b).w-lesion(a).w}),R=S.filter(function(p){return !(window.INJ||{})[p[3]]&&ENERG(p[3])<75}).sort(function(a,b){return ENERG(a[3])-ENERG(b[3])}),D=S.filter(function(p){return !(window.INJ||{})[p[3]]}).length;
-  var cifra=function(x,n,col,t){return caja(x,190,614,100,CLARO+';display:flex;align-items:center;gap:24px;padding:0 28px','<b style="font-size:58px;color:'+col+'">'+n+'</b><span style="font-size:30px">'+t+'</span>')},
-   efecto=function(a,b){return '<div style="'+CLARO+';display:flex;justify-content:space-between;align-items:center;height:64px;margin-top:10px;padding:0 22px;font-size:27px;white-space:nowrap"><span>'+a+'</span><b>'+b+'</b></div>'},
-   libres='';for(var k=L.length;k<3;k++)libres+='<div style="flex:none;width:431px;box-sizing:border-box;border:2px dashed #fff6;border-radius:2px;display:flex;align-items:center;justify-content:center;font-size:28px;color:#fff9">Camilla libre</div>';
-  mc.innerHTML=cifra(60,L.length,'#d22','Lesionados')+cifra(693,R.length,'#d99a00','En riesgo')+cifra(1326,D,'#1b7a3a','Disponibles')
-   +titulo(60,312,'ENFERMERÍA')+caja(60,356,1332,366,'display:flex;gap:19px;overflow-x:auto;overflow-y:hidden',L.map(camilla).join('')+libres).replace('<div ','<div data-sc ')
-   +titulo(60,742,'EN RIESGO')+caja(60,786,1332,140,'overflow-y:auto',R.map(function(p){var e=ENERG(p[3]);return '<div style="'+CLARO+';height:66px;margin-bottom:8px;display:flex;align-items:center;gap:20px;padding:0 24px;font-size:28px"><b style="width:80px">'+p[4]+'</b><span style="width:260px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+APE(p[3])+'</span><span style="flex:1;height:14px;background:#25266e33"><i style="display:block;height:100%;width:'+e+'%;background:'+(e>=50?'#d99a00':'#d33')+'"></i></span><b style="width:80px;text-align:right">'+e+'%</b></div>'}).join('')||'<div style="'+CLARO+';height:66px;line-height:66px;padding:0 24px;font-size:28px">Toda la plantilla está fresca</div>')
-   +caja(1414,312,526,614,'padding:16px 24px;background:#4a4a88;border-radius:2px;display:flex;flex-direction:column','<div style="text-align:center;font-size:30px;font-weight:700;color:#ffd54a;margin-bottom:10px">FISIOTERAPEUTA</div>'+(window.CT?CT.ficha('fis'):'')+efecto('Riesgo de lesión',q?'−'+Math.round(q*9)+'%':'—')+efecto('Bajas largas',q>=5?'−1 o −2 sem.':q>=3?'−1 sem.':'—')+'<div class="go" data-ct="1" style="margin-top:auto;height:60px;line-height:60px;border-radius:5px;background:#14307a;font-size:27px;font-weight:700;text-align:center">CUERPO TÉCNICO ▸</div>');
-  mc.querySelectorAll('div[style*="border-radius:50%"]>*').forEach(function(e){e.style.transform='translateY(-9%)'});
-  var sc=mc.querySelector('[data-sc]');sc.onwheel=function(e){sc.scrollLeft+=e.deltaY||e.deltaX;e.preventDefault()}}
- mc.onclick=function(e){if(e.target.closest('[data-ct]')&&window.CT)CT.abrir()};
- window.MEDCARD=function(){var c=document.querySelector('#medCard [data-n]');if(!c)return;var n=plant().filter(lesion).length;c.textContent=n?n+(n==1?' lesionado':' lesionados'):'Sin lesionados'};
- ENTER.medico=pintaMed;
  ENTER.sala=pintaSala;ENTER.carr=function(){if(window.CTEAM)pintaCarr()};
  /* ===== Museo (menú principal): trofeos de las competiciones jugables, ganados en cualquier partida ===== */
  var MUS=[['cl','Champions League','Europa'],['el','Europa League','Europa'],['conf','Conference League','Europa'],['supeu','Supercopa de Europa','Europa'],['liga','Primeira Liga','Portugal'],['liga2','Segunda Liga','Portugal'],['copa','Taça de Portugal','Portugal'],['copaliga','Taça da Liga','Portugal'],['super','Supertaça Cândido de Oliveira','Portugal'],['pl','Premier League','Inglaterra'],['eng2','Championship','Inglaterra'],['eng3','League One','Inglaterra'],['facup','FA Cup','Inglaterra'],['eflcup','EFL Cup','Inglaterra'],['shield','Community Shield','Inglaterra']];
@@ -8386,6 +8342,7 @@ window.fichajeDatos=function(club,p){
  if(c){c.classList.add('go');c.onclick=function(){show('sala')}}
 })();
 </script>
+<script src="js/medico.js?v=2"></script>
 <script>
 /* ===== Clasificación continental de clubes ===== */
 (function(){
@@ -8784,9 +8741,7 @@ window.fichajeDatos=function(club,p){
  tarjeta();
 })();
 </script>
-<script src="js/competiciones.js?v=1"></script><script src="js/estad.js?v=3"></script>
-<script src="js/gala.js?v=2"></script>
-<script src="js/anim.js?v=5"></script>
+<script src="js/competiciones.js?v=2"></script>
 <script>/* tarjeta del entrenador bajo los títulos del club (tu equipo = tu manager) */(function(){
 function pon(tblId,cont,left,w,nombreEq){
  var tb=document.getElementById(tblId),p=document.getElementById(cont);if(!tb||!p)return;
@@ -8821,6 +8776,6 @@ fichas();
 })();</script>
 <script>/* la tarjeta de cada club sale de su once titular ya definitivo */
 [1,2,3].forEach(function(d){(PVD[d]||[]).forEach(function(t){var S=window.SQUADS&&SQUADS[t[0]];if(!S)return;var v=teamStats(S.sq);t[2]=v[0];t[3]=v[1];t[4]=v[2];t[5]=STR((v[0]+v[1]+v[2])/3)})});</script>
-<script src="js/menu.js?v=7"></script>
+<script src="js/interfaz.js?v=1"></script>
 </body>
 </html>

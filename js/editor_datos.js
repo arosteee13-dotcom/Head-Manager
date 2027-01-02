@@ -1513,5 +1513,30 @@ window.EDITOR_DATOS={
    ],
    "grl": 91
   }
+ },
+ "Liverpool FC|Víctor Muñoz": {
+  "face": {
+   "piel": "melocoton_claro",
+   "pelo": "rizadopuntas",
+   "peloColor": "pelirrojo_intenso",
+   "barba": "ninguna",
+   "barbaColor": "castano_oscuro",
+   "colorUser": 1
+  },
+  "data": {
+   "num": "23",
+   "name": "Víctor Muñoz",
+   "pos": "MI",
+   "pos2": "EI",
+   "at": [
+    "94",
+    "75",
+    "71",
+    "50",
+    "67",
+    ""
+   ],
+   "grl": 80
+  }
  }
 };
