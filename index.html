@@ -8279,22 +8279,25 @@ window.fichajeDatos=function(club,p){
  ENTER.museo=museo;
  /* ===== Salón de la Fama (Trofeos > Club): leyendas, récords y trofeos de mi club en esta carrera ===== */
  function plantilla(){var S=window.SQUADS&&SQUADS[CTEAM[0]];return ((S&&S.sq)||[]).filter(Boolean)}
- function ficha(L,n){var o=L[n]||(L[n]={pj:0,g:0,a:0,t:0,s:0,y:0});if(!o.p){var p=plantilla().filter(function(q){return q[3]===n})[0];if(p)o.p=p.slice(0,6)}return o}
- function acumula(L,r){if(!window.CTEAM||!r||r.team!==CTEAM[0]||!r.pj)return;var o=ficha(L,r.name);o.pj+=r.pj;o.g+=r.g||0;o.a+=r.a||0;o.nat=r.nat||o.nat;if(o.y!==TEMP.y){o.y=TEMP.y;o.s++}}
+ function ficha(L,n){var o=L[n]||(L[n]={pj:0,g:0,a:0,t:0,s:0,y:0});if(!o.p){var p=plantilla().filter(function(q){return q[3]===n})[0];if(p)o.p=p.slice(0,6)}if((window.CPN||[]).some(function(c){return c.t===CTEAM[0]&&c.p[3]===n}))o.c=1;return o}
+ function acumula(L,r){if(!window.CTEAM||!r||r.team!==CTEAM[0]||!r.pj)return;var o=ficha(L,r.name);o.pj+=r.pj;o.g+=r.g||0;o.a+=r.a||0;o.cs=(o.cs||0)+(r.cs||0);o.pos=r.pos||o.pos;o.nat=r.nat||o.nat;if(o.y!==TEMP.y){o.y=TEMP.y;o.s++}}
  function filasT(f){var S=(window.TEMP&&TEMP.sst)||{};Object.keys(S).forEach(function(c){var P=S[c].players||{};Object.keys(P).forEach(function(n){f(P[n])})})}
  window.LEGSUMA=function(r){if(window.TEMP)acumula(TEMP.leg||(TEMP.leg={}),r)};
  window.LEGCIERRA=function(){filasT(window.LEGSUMA)};
  window.LEGTITULO=function(){var L=TEMP.leg||(TEMP.leg={});plantilla().forEach(function(p){ficha(L,p[3]).t++})};
  function leyendas(){var L=JSON.parse(JSON.stringify(TEMP.leg||{}));filasT(function(r){acumula(L,r)});
   return Object.keys(L).map(function(n){L[n].n=n;return L[n]}).filter(function(o){return o.pj>0}).sort(function(a,b){return b.pj-a.pj||b.g-a.g})}
+ /* Leyenda: 250 puntos y 3 temporadas. [gol, asistencia, portería a cero] según posición */
+ function puntos(o){var x=o.pos||(o.p&&o.p[4])||'',v=x==='PO'?[10,5,4]:/^(DF|DFC|LI|LD)$/.test(x)?[5,3,2]:/^(EI|ED|DC)$/.test(x)?[2,2,0]:[3,3,0];
+  return o.pj+o.g*v[0]+o.a*v[1]+(o.cs||0)*v[2]+(o.t||0)*20+(o.s||0)*10}
  var salon=pantalla('salon','sala','Salón de la Fama'),pest='Leyendas';
  salon.insertAdjacentHTML('beforeend','<div id="saN" class="abs" style="left:0;right:0;top:200px;display:flex;gap:7px;justify-content:center"></div><div id="saC" class="abs" style="left:150px;right:150px;top:285px;height:650px;overflow:auto;scrollbar-width:none;font-family:Roboto,sans-serif;color:#25266e"></div>');
  function carita(o,h){var f=o.p&&window.FACEOF&&FACEOF(o.p);return '<div style="height:'+h+'px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden">'+(f&&window.AVATARHTML?AVATARHTML(f,h):'')+'</div>'}
  function vacio(t){return '<div style="color:#fff;text-align:center;font-size:30px;margin-top:120px">'+t+'</div>'}
- var COL='display:grid;grid-template-columns:70px 100px 80px 1fr 200px 200px 200px 200px;align-items:center;text-align:center;';
- function tLey(){var L=leyendas();if(!L.length)return vacio('Aún no hay leyendas: juega partidos con tu club');
-  return '<div style="'+COL+'color:#fff;font-size:20px;font-weight:700;height:40px"><span></span><span></span><span></span><span></span><span>PARTIDOS</span><span>GOLES</span><span>ASISTENCIAS</span><span>TÍTULOS</span></div>'+L.slice(0,30).map(function(o,i){
-   return '<div style="'+COL+'background:#e6e6eb;margin-bottom:3px;height:92px;font-size:32px;font-weight:700"><span style="color:#e9ae00;font-size:40px">'+(i?'':'★')+'</span>'+carita(o,86)+'<span style="line-height:0">'+(o.nat&&window.fl?fl(o.nat,50):'')+'</span><span style="text-align:left;padding-left:20px">'+o.n+'</span><span>'+o.pj+'</span><span>'+o.g+'</span><span>'+o.a+'</span><span>'+o.t+'</span></div>'}).join('')}
+ var COL='display:grid;grid-template-columns:70px 100px 80px 1fr 170px 170px 170px 170px 170px;align-items:center;text-align:center;';
+ function tLey(){var L=leyendas().filter(function(o){o.pts=puntos(o);return o.pts>=250&&o.s>=3}).sort(function(a,b){return b.pts-a.pts});if(!L.length)return vacio('Aún no hay leyendas: hacen falta 250 puntos y 3 temporadas en el club');
+  return '<div style="'+COL+'color:#fff;font-size:20px;font-weight:700;height:40px"><span></span><span></span><span></span><span></span><span>PARTIDOS</span><span>GOLES</span><span>ASISTENCIAS</span><span>TÍTULOS</span><span>PUNTOS</span></div>'+L.slice(0,30).map(function(o,i){
+   return '<div style="'+COL+'background:#e6e6eb;margin-bottom:3px;height:92px;font-size:32px;font-weight:700"><span style="color:#e9ae00;font-size:40px">'+(i?'':'★')+'</span>'+carita(o,86)+'<span style="line-height:0">'+(o.nat&&window.fl?fl(o.nat,50):'')+'</span><span style="text-align:left;padding-left:20px">'+o.n+(o.c?' <small style="font-size:18px;background:#ffd54a;padding:3px 10px;vertical-align:middle">CANTERANO</small>':'')+'</span><span>'+o.pj+'</span><span>'+o.g+'</span><span>'+o.a+'</span><span>'+o.t+'</span><span style="color:#4a2fd0">'+o.pts+'</span></div>'}).join('')}
  function tRec(){var L=leyendas(),E=TEMP.ent||{},R=E.rec||{};if(!L.length)return vacio('Aún no hay récords');
   function podio(tit,k){var T=L.filter(function(o){return o[k]>0}).sort(function(a,b){return b[k]-a[k]});
    return '<div style="flex:1"><div style="color:#fff;text-align:center;font-size:26px;font-weight:800;border-top:5px solid #e6e6eb;padding-top:10px">'+tit+'</div><div style="display:flex;align-items:flex-end;gap:10px;height:360px">'+[[1,150,'#d9dbe2'],[0,200,'#ffd54a'],[2,115,'#dd9a64']].map(function(q){var o=T[q[0]];
