@@ -427,12 +427,11 @@ window.EDITOR_DATOS={
  },
  "Real Madrid|T. Courtois": {
   "face": {
-   "piel": "muy_claro",
-   "pelo": "crew",
-   "peloColor": "negro",
+   "piel": "melocoton_claro",
+   "pelo": "tupe_lado",
+   "peloColor": "castano_oscuro",
    "barba": "barba",
-   "barbaColor": "negro",
-   "colorUser": 1
+   "barbaColor": "castano_oscuro"
   },
   "data": {
    "num": "1",
@@ -641,22 +640,14 @@ window.EDITOR_DATOS={
    "grl": 80
   },
   "face": {
-   "piel": "muy_claro",
-   "pelo": "rapado",
-   "peloColor": "castano_medio",
+   "piel": "melocoton_claro",
+   "pelo": "tupe",
+   "peloColor": "rubio_oscuro_sucio",
    "barba": "ninguna",
-   "barbaColor": "castano_medio"
+   "barbaColor": "rubio_oscuro_sucio"
   }
  },
  "Real Madrid|Álvaro Carreras": {
-  "face": {
-   "piel": "melocoton_claro",
-   "pelo": "ondulado",
-   "peloColor": "moreno_oscuro",
-   "barba": "ninguna",
-   "barbaColor": "negro",
-   "colorUser": 1
-  },
   "data": {
    "num": "18",
    "name": "Álvaro Carreras",
@@ -679,8 +670,7 @@ window.EDITOR_DATOS={
    "pelo": "rapado",
    "peloColor": "negro",
    "barba": "ninguna",
-   "barbaColor": "castano_oscuro",
-   "colorUser": 1
+   "barbaColor": "negro"
   },
   "data": {
    "num": "23",
@@ -713,24 +703,15 @@ window.EDITOR_DATOS={
     ""
    ],
    "grl": 86
-  },
-  "face": {
-   "piel": "melocoton_claro",
-   "pelo": "melena",
-   "peloColor": "negro",
-   "barba": "ninguna",
-   "barbaColor": "castano_oscuro",
-   "colorUser": 1
   }
  },
  "Real Madrid|I. Konaté": {
   "face": {
    "piel": "oscuro",
-   "pelo": "rapado_texturado",
+   "pelo": "rapado",
    "peloColor": "negro",
-   "barba": "ninguna",
-   "barbaColor": "rubio_oscuro_sucio",
-   "colorUser": 1
+   "barba": "perilla",
+   "barbaColor": "negro"
   },
   "data": {
    "num": "16",
@@ -749,14 +730,6 @@ window.EDITOR_DATOS={
   }
  },
  "Real Madrid|Éder Militão": {
-  "face": {
-   "piel": "moreno",
-   "pelo": "hightop",
-   "peloColor": "negro",
-   "barba": "ninguna",
-   "barbaColor": "rubio_medio",
-   "colorUser": 1
-  },
   "data": {
    "num": "3",
    "name": "Éder Militão",
@@ -779,8 +752,7 @@ window.EDITOR_DATOS={
    "pelo": "rapado",
    "peloColor": "negro",
    "barba": "barba_espesa",
-   "barbaColor": "negro",
-   "colorUser": 1
+   "barbaColor": "negro"
   },
   "data": {
    "num": "22",
@@ -800,12 +772,11 @@ window.EDITOR_DATOS={
  },
  "Real Madrid|D. Huijsen": {
   "face": {
-   "piel": "muy_claro",
+   "piel": "melocoton_claro",
    "pelo": "tupe",
-   "peloColor": "rubio_medio",
+   "peloColor": "castano_claro",
    "barba": "ninguna",
-   "barbaColor": "castano_medio",
-   "colorUser": 1
+   "barbaColor": "castano_claro"
   },
   "data": {
    "num": "4",
@@ -824,13 +795,6 @@ window.EDITOR_DATOS={
   }
  },
  "Real Madrid|Asencio": {
-  "face": {
-   "pelo": "flequillo",
-   "barba": "ninguna",
-   "piel": "medio_calido",
-   "peloColor": "castano_oscuro",
-   "barbaColor": "castano_oscuro"
-  },
   "data": {
    "num": "2",
    "name": "Raúl Asencio",
@@ -867,11 +831,10 @@ window.EDITOR_DATOS={
  "Real Madrid|A. Tchouaméni": {
   "face": {
    "piel": "oscuro",
-   "pelo": "hightop",
+   "pelo": "afrofade",
    "peloColor": "negro",
-   "barba": "ninguna",
-   "barbaColor": "rubio_oscuro_sucio",
-   "colorUser": 1
+   "barba": "perilla",
+   "barbaColor": "negro"
   },
   "data": {
    "num": "14",
@@ -907,19 +870,19 @@ window.EDITOR_DATOS={
   },
   "face": {
    "piel": "melocoton_claro",
-   "pelo": "crew",
-   "peloColor": "castano_oscuro",
-   "barba": "ninguna",
-   "barbaColor": "negro"
+   "pelo": "tupe_lado",
+   "peloColor": "castano_medio",
+   "barba": "barba",
+   "barbaColor": "castano_medio"
   }
  },
  "Real Madrid|E. Camavinga": {
   "face": {
    "piel": "oscuro",
-   "pelo": "rastas_largas",
-   "peloColor": "moreno_oscuro",
+   "pelo": "afrofade",
+   "peloColor": "negro",
    "barba": "ninguna",
-   "barbaColor": "rubio_medio"
+   "barbaColor": "negro"
   },
   "data": {
    "num": "6",
@@ -938,13 +901,6 @@ window.EDITOR_DATOS={
   }
  },
  "Real Madrid|Thiago Pitarch": {
-  "face": {
-   "pelo": "flequillo",
-   "barba": "ninguna",
-   "piel": "melocoton_claro",
-   "peloColor": "castano_medio",
-   "barbaColor": "castano_medio"
-  },
   "data": {
    "num": "27",
    "name": "Thiago Pitarch",
@@ -976,13 +932,6 @@ window.EDITOR_DATOS={
     ""
    ],
    "grl": 64
-  },
-  "face": {
-   "pelo": "tupe",
-   "barba": "perilla",
-   "piel": "melocoton_claro",
-   "peloColor": "castano_oscuro",
-   "barbaColor": "castano_oscuro"
   }
  },
  "Real Madrid|A. Güler": {
@@ -1003,22 +952,13 @@ window.EDITOR_DATOS={
   },
   "face": {
    "piel": "melocoton_claro",
-   "pelo": "crew",
-   "peloColor": "moreno_oscuro",
+   "pelo": "tupe_lado",
+   "peloColor": "castano_medio",
    "barba": "ninguna",
-   "barbaColor": "castano_oscuro",
-   "colorUser": 1
+   "barbaColor": "castano_medio"
   }
  },
  "Real Madrid|Brahim": {
-  "face": {
-   "piel": "medio_calido",
-   "pelo": "crew",
-   "peloColor": "negro",
-   "barba": "perilla",
-   "barbaColor": "negro",
-   "colorUser": 1
-  },
   "data": {
    "num": "21",
    "name": "Brahim",
@@ -1067,6 +1007,511 @@ window.EDITOR_DATOS={
     ""
    ],
    "grl": "82"
+  }
+ },
+ "FC Barcelona|Andreas Christensen": {
+  "face": {
+   "piel": "muy_claro",
+   "pelo": "mota",
+   "peloColor": "castano_medio",
+   "barba": "barba",
+   "barbaColor": "castano_medio"
+  },
+  "data": {
+   "num": "15",
+   "name": "Andreas Christensen",
+   "pos": "DF",
+   "pos2": "MC",
+   "at": [
+    "72",
+    "32",
+    "67",
+    "81",
+    "71",
+    ""
+   ],
+   "grl": "79"
+  }
+ },
+ "FC Barcelona|Jules Koundé": {
+  "face": {
+   "piel": "oscuro",
+   "pelo": "rastas_largas",
+   "peloColor": "negro",
+   "barba": "barba",
+   "barbaColor": "negro",
+   "colorUser": 1
+  },
+  "data": {
+   "num": "23",
+   "name": "Jules Koundé",
+   "pos": "LD",
+   "pos2": "DF",
+   "at": [
+    "79",
+    "53",
+    "74",
+    "83",
+    "83",
+    ""
+   ],
+   "grl": "85"
+  }
+ },
+ "FC Barcelona|Karim Adeyemi": {
+  "face": {
+   "piel": "moreno",
+   "pelo": "afro_grande",
+   "peloColor": "negro",
+   "barba": "perilla",
+   "barbaColor": "negro"
+  },
+  "data": {
+   "num": "14",
+   "name": "Karim Adeyemi",
+   "pos": "EI",
+   "pos2": "ED",
+   "at": [
+    "95",
+    "80",
+    "72",
+    "36",
+    "69",
+    ""
+   ],
+   "grl": "82"
+  }
+ },
+ "FC Barcelona|Roony Bardghji": {
+  "face": {
+   "piel": "medio_calido",
+   "pelo": "tupe",
+   "peloColor": "negro",
+   "barba": "ninguna",
+   "barbaColor": "castano_oscuro"
+  },
+  "data": {
+   "num": "19",
+   "name": "Roony Bardghji",
+   "pos": "ED",
+   "pos2": "MD",
+   "at": [
+    "76",
+    "71",
+    "70",
+    "27",
+    "58",
+    ""
+   ],
+   "grl": "74"
+  }
+ },
+ "FC Barcelona|Hamza Abdelkarim": {
+  "face": {
+   "piel": "melocoton_claro",
+   "pelo": "mota",
+   "peloColor": "castano_oscuro",
+   "barba": "ninguna",
+   "barbaColor": "negro"
+  },
+  "data": {
+   "num": "29",
+   "name": "Hamza Abdelkarim",
+   "pos": "DC",
+   "pos2": "",
+   "at": [
+    "75",
+    "62",
+    "52",
+    "23",
+    "69",
+    ""
+   ],
+   "grl": "65"
+  }
+ },
+ "FC Barcelona|Wojciech Szczęsny": {
+  "face": {
+   "piel": "melocoton_claro",
+   "pelo": "hacia_atras",
+   "peloColor": "castano_medio",
+   "barba": "barba",
+   "barbaColor": "castano_medio"
+  },
+  "data": {
+   "num": "13",
+   "name": "Wojciech Szczęsny",
+   "pos": "PO",
+   "pos2": "",
+   "at": [
+    "78",
+    "77",
+    "",
+    "",
+    "36",
+    "80"
+   ],
+   "grl": "79"
+  }
+ },
+ "Paris Saint-Germain|Matvey Safonov": {
+  "face": {
+   "piel": "melocoton_claro",
+   "pelo": "recogido_mono",
+   "peloColor": "castano_claro",
+   "barba": "barba",
+   "barbaColor": "castano_claro"
+  },
+  "data": {
+   "num": "39",
+   "name": "Matvey Safonov",
+   "pos": "PO",
+   "pos2": "",
+   "at": [
+    "85",
+    "76",
+    "",
+    "",
+    "50",
+    "83"
+   ],
+   "grl": "84"
+  }
+ },
+ "Real Madrid|Thibaut Courtois": {
+  "data": {
+   "num": "1",
+   "name": "Thibaut Courtois",
+   "pos": "PO",
+   "pos2": "",
+   "at": [
+    "87",
+    "89",
+    "",
+    "",
+    "46",
+    "90"
+   ],
+   "grl": "90"
+  }
+ },
+ "Arsenal FC|Declan Rice": {
+  "face": {
+   "piel": "melocoton_claro",
+   "pelo": "rubio_cortina",
+   "peloColor": "castano_medio",
+   "barba": "barba",
+   "barbaColor": "castano_medio"
+  },
+  "data": {
+   "num": "41",
+   "name": "Declan Rice",
+   "pos": "MCD",
+   "pos2": "MC",
+   "at": [
+    "72",
+    "75",
+    "87",
+    "85",
+    "84",
+    ""
+   ],
+   "grl": "88"
+  }
+ },
+ "Chelsea FC|Emiliano Martínez": {
+  "face": {
+   "pelo": "tupe",
+   "barba": "barba",
+   "piel": "medio_calido",
+   "peloColor": "moreno_oscuro",
+   "barbaColor": "castano_oscuro",
+   "colorUser": 1
+  },
+  "data": {
+   "num": "1",
+   "name": "Emiliano Martínez",
+   "pos": "PO",
+   "pos2": "",
+   "at": [
+    "83",
+    "81",
+    "",
+    "",
+    "50",
+    "84"
+   ],
+   "grl": 84
+  }
+ },
+ "Manchester City|Gianluigi Donnarumma": {
+  "face": {
+   "piel": "melocoton_claro",
+   "pelo": "rapado",
+   "peloColor": "moreno_oscuro",
+   "barba": "barba",
+   "barbaColor": "negro",
+   "colorUser": 1
+  },
+  "data": {
+   "num": "1",
+   "name": "Gianluigi Donnarumma",
+   "pos": "PO",
+   "pos2": "",
+   "at": [
+    "89",
+    "83",
+    "",
+    "",
+    "46",
+    "88"
+   ],
+   "grl": 88
+  }
+ },
+ "FC Barcelona|Frenkie de Jong": {
+  "data": {
+   "num": "21",
+   "name": "Frenkie de Jong",
+   "pos": "MC",
+   "pos2": "MCD",
+   "at": [
+    "77",
+    "70",
+    "85",
+    "77",
+    "77",
+    ""
+   ],
+   "grl": "86"
+  }
+ },
+ "FC Barcelona|Jesse Bisiwu": {
+  "data": {
+   "num": "27",
+   "name": "Jesse Bisiwu",
+   "pos": "EI",
+   "pos2": "ED",
+   "at": [
+    "86",
+    "62",
+    "59",
+    "32",
+    "59",
+    ""
+   ],
+   "grl": "67"
+  }
+ },
+ "Real Madrid|Andriy Lunin": {
+  "data": {
+   "num": "13",
+   "name": "Andriy Lunin",
+   "pos": "PO",
+   "pos2": "",
+   "at": [
+    "80",
+    "78",
+    "",
+    "",
+    "37",
+    "79"
+   ],
+   "grl": 80
+  }
+ },
+ "Real Madrid|Ferland Mendy": {
+  "data": {
+   "num": "23",
+   "name": "Ferland Mendy",
+   "pos": "LI",
+   "pos2": "",
+   "at": [
+    "77",
+    "62",
+    "74",
+    "77",
+    "79",
+    ""
+   ],
+   "grl": 79
+  }
+ },
+ "Real Madrid|Ibrahima Konaté": {
+  "data": {
+   "num": "16",
+   "name": "Ibrahima Konaté",
+   "pos": "DF",
+   "pos2": "",
+   "at": [
+    "77",
+    "34",
+    "65",
+    "84",
+    "85",
+    ""
+   ],
+   "grl": 84
+  }
+ },
+ "Real Madrid|Antonio Rüdiger": {
+  "data": {
+   "num": "22",
+   "name": "Antonio Rüdiger",
+   "pos": "DF",
+   "pos2": "",
+   "at": [
+    "73",
+    "54",
+    "70",
+    "83",
+    "85",
+    ""
+   ],
+   "grl": 83
+  }
+ },
+ "Real Madrid|Dean Huijsen": {
+  "data": {
+   "num": "4",
+   "name": "Dean Huijsen",
+   "pos": "DF",
+   "pos2": "",
+   "at": [
+    "72",
+    "55",
+    "73",
+    "82",
+    "77",
+    ""
+   ],
+   "grl": 82
+  }
+ },
+ "Real Madrid|Aurélien Tchouaméni": {
+  "data": {
+   "num": "14",
+   "name": "Aurélien Tchouaméni",
+   "pos": "MCD",
+   "pos2": "MC",
+   "at": [
+    "74",
+    "70",
+    "79",
+    "83",
+    "82",
+    ""
+   ],
+   "grl": 84
+  }
+ },
+ "Real Madrid|Federico Valverde": {
+  "data": {
+   "num": "8",
+   "name": "Fede Valverde",
+   "pos": "MC",
+   "pos2": "LD",
+   "at": [
+    "90",
+    "85",
+    "84",
+    "81",
+    "85",
+    ""
+   ],
+   "grl": 87
+  }
+ },
+ "Real Madrid|Eduardo Camavinga": {
+  "data": {
+   "num": "6",
+   "name": "Eduardo Camavinga",
+   "pos": "MC",
+   "pos2": "MCD",
+   "at": [
+    "79",
+    "67",
+    "80",
+    "78",
+    "80",
+    ""
+   ],
+   "grl": 81
+  }
+ },
+ "Real Madrid|Arda Güler": {
+  "data": {
+   "num": "15",
+   "name": "Arda Güler",
+   "pos": "MD",
+   "pos2": "MC",
+   "at": [
+    "77",
+    "79",
+    "87",
+    "56",
+    "58",
+    ""
+   ],
+   "grl": 85
+  }
+ },
+ "FC Barcelona|Dominik Livaković": {
+  "data": {
+   "num": "25",
+   "name": "Dominik Livaković",
+   "pos": "PO",
+   "pos2": "",
+   "at": [
+    "78",
+    "75",
+    "",
+    "",
+    "56",
+    "78"
+   ],
+   "grl": "78"
+  }
+ },
+ "FC Barcelona|Anthony Gordon": {
+  "data": {
+   "num": "17",
+   "name": "Anthony Gordon",
+   "pos": "EI",
+   "pos2": "DC",
+   "at": [
+    "91",
+    "78",
+    "77",
+    "50",
+    "71",
+    ""
+   ],
+   "grl": "82"
+  }
+ },
+ "Manchester City|Erling Haaland": {
+  "face": {
+   "piel": "muy_claro",
+   "pelo": "recogido_mono",
+   "peloColor": "rubio_claro",
+   "barba": "ninguna",
+   "barbaColor": "rubio_claro"
+  },
+  "data": {
+   "num": "9",
+   "name": "Erling Haaland",
+   "pos": "DC",
+   "pos2": "",
+   "at": [
+    "87",
+    "92",
+    "71",
+    "47",
+    "89",
+    ""
+   ],
+   "grl": 91
   }
  }
 };

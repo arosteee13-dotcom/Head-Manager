@@ -11,6 +11,7 @@ html,body{touch-action:manipulation;-webkit-user-select:none;user-select:none;-w
 </style></head><body>
 <div id="caja"><canvas id="c" width="2056" height="1036"></canvas><div id="mandos"><button id="menos" aria-label="Más lento">−</button><span id="vel">1x</span><button id="mas" aria-label="Más rápido">+</button><button id="aj" aria-label="Opciones" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M10.3 2h3.4l.5 2.6 1.6.7 2.2-1.5 2.4 2.4-1.5 2.2.7 1.6 2.4.5v3.4l-2.6.5-.7 1.6 1.5 2.2-2.4 2.4-2.2-1.5-1.6.7-.5 2.6h-3.4l-.5-2.6-1.6-.7-2.2 1.5-2.4-2.4 1.5-2.2-.7-1.6L2 13.700v-3.400l2.600-.5.7-1.600L3.800 6l2.400-2.400 2.200 1.500 1.600-.7z"/></svg></button><div id="menu" hidden><button id="p" aria-label="Pausa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g class="a"><path d="M8 5v14M16 5v14"/></g><path class="b" d="M7 4l12 8-12 8z"/></svg></button><button id="t" aria-label="Táctica"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8l3 3M11 8l-3 3M13 16l2-2 2 2M9.5 17h.1M15 8h.1"/></svg></button><button id="n" aria-label="Ver nombres" aria-pressed="false"><b style="font:800 .85em system-ui">Aa</b></button><button id="e" aria-label="Energía" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="8" width="18" height="8" rx="2"/><path d="M22 11v2M6 11v2M10 11v2M14 11v2"/></svg></button></div></div><div id="carga"></div></div>
 <script src="../js/clima.js?v=5"></script>
+<script>window.ESPALDAS={};window.PERFILES={}</script><script src="../js/espaldas_img.js?v=5"></script><script src="../js/perfiles_img.js?v=5"></script>
 <script>
 
 const PIELES=["#fee1cd", "#ffc2a2", "#e4a079", "#ba835b", "#84533d"];
@@ -759,9 +760,42 @@ function diagAtrasRef(){ // espalda, mirando hacia la derecha
  return {pelo,oreja:ref(543,77,`<path d="M762,626 C780,598 826,596 828,628 C826,664 806,690 815,730 C823,768 848,792 832,820 C816,846 780,836 766,808 C726,798 702,752 706,702 C710,652 736,628 762,626 Z" fill="${s}" stroke="${ln}" stroke-width="14"/><path d="M756,646 C732,660 716,690 718,720 C722,752 740,776 764,782 C752,740 750,690 756,646 Z" fill="${so}"/>`)};
 }
 const peloDiagFrente=()=>`<clipPath id="cf"><path d="${CRANEO}"/></clipPath><g clip-path="url(#cf)">${ref(639,125,peloRef('pf','M0,0 H1400 V640 L1085,560 C1050,522 1046,452 1036,390 C1026,330 996,298 930,297 C860,298 800,318 715,318 C620,316 560,298 490,300 C420,304 378,335 372,400 L368,510 C360,562 300,590 296,660 L292,740 L0,760 Z',125,800))}</g><path d="${CRANEO}" fill="none" stroke="${colores().ln}" stroke-width="9"/>`;
-function cabezaLado(){
+// perfil, ajuste por peinado: [ancho de cabeza (encoge por la nuca), tamaño del pelo, mover x, mover y]
+const AJUSTE_LADO={
+ rapado:[.96,1,-30,0], crew:[.93,1.02,-30,0], haciaAtras:[.93,1,-30,0], tupe:[.93,1,-30,0], tupeLado:[.93,1,-30,0],
+ cortinas:[.93,1,-34,0], ondulado:[.93,1,-34,0], trenzas:[.94,.92,-28,0], trenzasLargas:[.95,.88,-26,0], texturado:[.94,1.02,-30,0], cortoDespeinado:[.93,1.02,-30,0],
+ afroCorto:[.95,.96,-28,0], afroFade:[.95,.96,-28,0], rizado:[.95,.96,-28,0], rizosReflejos:[.95,.94,-28,0],
+ afroGrande:[.95,.89,-26,0], highTop:[.94,.9,-26,0], mota:[.95,.92,-30,0], onduladoMedio:[.95,.94,-30,0], librito:[.94,.95,-34,0],
+ melena:[.95,.92,-14,0], rastasLargas:[.95,.93,-16,0], rastas:[.95,.96,-12,0]};
+// barbas de lado (coordenadas de PERFIL_REF, mirando a la derecha)
+function barbaLado(id,c){
+ const linea=tono(c,.55), luz=tono(c,1.35);
+ const forma=d=>`<path d="${d}" fill="${c}" stroke="${linea}" stroke-width="12" stroke-linejoin="round"/>`;
+ const trazos=d=>`<path d="${d}" fill="none" stroke="${luz}" stroke-width="12" stroke-linecap="round" opacity=".6"/>`;
+ const bigote=forma('M960,805 C928,786 876,788 842,808 C810,828 782,852 730,844 C742,896 808,906 860,866 C892,852 924,856 952,850 C968,840 972,818 960,805 Z');
+ const menton=forma('M798,946 C845,966 900,950 938,906 C946,945 930,988 910,1012 C885,1055 845,1082 808,1070 C788,1040 782,990 798,946 Z');
+ // patilla que se funde con el pelo
+ const k='bl'+c.slice(1), deg=(n,col)=>`<linearGradient id="${k}${n}" gradientUnits="userSpaceOnUse" x1="0" y1="500" x2="0" y2="690"><stop offset="0" stop-color="${col}" stop-opacity=".15"/><stop offset="1" stop-color="${col}"/></linearGradient>`;
+ const patilla=p=>deg('f',c)+deg('s',linea)+`<path d="${p}" fill="url(#${k}f)" stroke="url(#${k}s)" stroke-width="12" stroke-linejoin="round"/>`;
+ const completa=patilla('M478,500 L556,500 C556,640 575,735 640,800 C690,842 745,858 790,872 C810,930 880,962 938,905 C945,950 925,1000 880,1040 C830,1075 760,1078 700,1072 C600,1080 510,1055 450,990 C440,920 478,850 484,780 C490,690 478,590 478,500 Z');
+ const d={
+  perilla:menton+bigote,
+  menton,
+  bigote,
+  candado:forma('M790,925 C830,955 900,952 940,900 C950,960 920,1030 860,1068 C790,1095 690,1075 620,1030 C690,1035 760,1015 798,975 Z')+bigote,
+  barba:completa+trazos('M560,960 L590,990 M660,1000 L685,1030 M760,1000 L775,1030 M850,990 L875,1005')+bigote,
+  espesa:patilla('M478,500 L560,500 C560,640 580,720 645,775 C700,815 770,815 850,805 L945,850 C990,900 985,960 950,990 C970,1050 925,1095 875,1095 C870,1150 800,1175 750,1145 C710,1185 630,1170 610,1120 C550,1130 500,1090 500,1050 C450,1040 425,990 440,940 C430,860 478,830 484,760 C490,680 478,590 478,500 Z')
+   +trazos('M520,900 C530,960 560,1000 590,1030 M640,920 C660,990 690,1050 730,1090 M760,920 C780,990 800,1040 830,1080 M880,930 C890,970 900,1000 915,1020')
+   +forma('M962,800 C925,770 862,775 825,800 C790,825 752,860 690,850 C710,915 800,930 870,885 C900,872 932,878 958,866 C980,852 980,815 962,800 Z')
+ };
+ return d[id]?ref(513,66,d[id],.638):'';
+}
+function cabezaLado(){return `<g transform="translate(376,0) scale(1.04,1) translate(-376,0)">${cabezaLadoBase()}</g>`}
+function cabezaLadoBase(){
  const {s,ln,so,c,l,r,luz}=colores();
- let h=trazo('M318,610 L434,610 L436,706 Q376,722 316,706 Z',s,ln)+ladoRef();
+ let h=trazo('M318,610 L434,610 L436,706 Q376,722 316,706 Z',s,ln)+ladoRef()+barbaLado(E.barba,E.colorBarba);
+ if(PERFILES[E.peinado]){const [cab,tam,dx,dy]=AJUSTE_LADO[E.peinado]||[.95,1,-30,0];
+  return `<g transform="translate(600,0) scale(${cab},1) translate(-600,0)">${h}</g>`+oreja(308,436,.9)+`<g transform="translate(${308+dx},${436+dy}) scale(${tam}) translate(-308,-436)">${PERFILES[E.peinado](E.pelo)}</g>`}
  const q=PV[E.peinado];
  if(q){h+=peloLado(q);if(q.f)h+=oreja(302,432,.95);else h+=oreja(318,436,.9);}
  if(E.peinado==='cortinas')h+=`<g transform="translate(376,560) scale(1.06,1.07) translate(-368,-560)">`+trazo('M606,196 C566,84 470,40 372,48 C206,38 92,150 86,330 C80,430 92,500 76,552 C110,548 128,540 142,524 C142,556 152,580 168,596 C196,560 208,520 210,480 C236,400 262,356 300,344 C318,360 330,384 334,412 C352,380 362,340 366,306 C430,330 512,320 560,276 C582,300 598,336 604,380 C634,348 660,300 646,252 C640,226 624,206 606,196 Z',c,l,10)
@@ -780,6 +814,8 @@ function cabezaEspaldaBase(media){ // media: en diagonal (mirando hacia atras y 
  const orejas=media?'':oreja(100,440)+esp(oreja(100,440));
  const q=PV[E.peinado];
  if(E.peinado==='calvo')return cuello+piel+(media?oreja(600,450,-.85):orejas);
+ // peinados dibujados por el usuario
+ if(ESPALDAS[E.peinado]){const h=ESPALDAS[E.peinado](E.pelo);return media?piel+'<!--pelo--><g transform="translate(-24,0)">'+h+'</g>'+oreja(600,450,-.85):piel+orejas+'<!--pelo-->'+h}
  if(q){
   if(!q.f)return cuello+piel+orejas+'<!--pelo-->'+peloEspalda(q,media)+(media?oreja(600,450,-.85):'');
   const dg=diagAtrasRef(), base=media?oreja(128,446,.8)+piel+dg.pelo+`<path d="${CRANEO}" fill="none" stroke="${ln}" stroke-width="9"/>`+dg.oreja
@@ -2270,10 +2306,16 @@ document.getElementById('n').onclick=e=>{verNombres=!verNombres;e.currentTarget.
 document.getElementById('e').onclick=e=>{verEnergia=!verEnergia;e.currentTarget.classList.toggle('si',verEnergia);e.currentTarget.setAttribute('aria-pressed',verEnergia)};
 document.getElementById('aj').onclick=e=>{const m=document.getElementById('menu');m.hidden=!m.hidden;e.currentTarget.setAttribute('aria-expanded',!m.hidden)};
 // gestion del equipo: la abre Head Manager; al volver llega el once nuevo (el resultado ya esta decidido)
-let MIO=0, antesPausa=false;
-document.getElementById('t').onclick=()=>{antesPausa=parado;parado=true;parent.postMessage({partido:'gestion'},'*')};
+let MIO=0, antesPausa=false, NCAMBIO=0;
+// ocasion en marcha: el cambio no se hace hasta que acabe
+const enPeligro=()=>!!(jugada||tirando||cartel||(EXT&&GOLES&&GOLES[0]&&minuto>=GOLES[0].m-5));
+document.getElementById('t').onclick=()=>{antesPausa=parado;parado=true;
+ const g=GOLES&&GOLES[0],m=enPeligro()?Math.ceil(Math.max(minuto+2,jugada&&jugada.g?jugada.g.m:0,g&&minuto>=g.m-5?g.m:0)):minuto; // el cambio cuenta desde que acaba la jugada
+ parent.postMessage({partido:'gestion',minuto:m},'*')};
 async function cambiarOnce(d){
  const t=MIO, previo={};
+ // tras un cambio, los goles pendientes llegan ya repartidos y el que se ha ido no ve mas tarjetas
+ if(d.goles&&GOLES){const L=d.goles.slice();GOLES.forEach(g=>{const i=L.findIndex(x=>x.m===g.m&&x.s===g.s);if(i>=0){const n=L.splice(i,1)[0];g.p=n.p;g.a=n.a}})}
  if(d.lanz)LANZ[t]=d.lanz;
  if(d.plan){if(d.f!==FORM[t]||['m','p','e'].some(k=>d.plan[k]!==PLAN[t][k]))TOCADO=true;PLAN[t]=d.plan}XI[t].forEach((f,i)=>previo[f.nombre+(i===0)]=PLANTILLA[t][i]);
  const nuevos=[];
@@ -2283,11 +2325,14 @@ async function cambiarOnce(d){
    v.cabeza=await gesto('cabeza',3);
    v.celebrar=await gesto('celebrar',4);v.caida=await gesto('caida',2)}
   nuevos[i]=v}
+ parado=antesPausa;const turno=++NCAMBIO;
+ while(enPeligro())await new Promise(r=>setTimeout(r,150));
+ if(turno!==NCAMBIO)return;
+ const sigue=c=>c.s!==t||d.once.some(f=>f.idx===c.p);if(d.goles){AMAR=AMAR.filter(sigue);ROJAS=ROJAS.filter(sigue)}
  nuevos.forEach((v,i)=>PLANTILLA[t][i]=v);XI[t]=d.once;FORM[t]=d.f;
- forma(t).forEach(([u,v],i)=>{const j=J.find(o=>o.t===t&&o.i===i);j.bu=j.u0b=t?1-u:u;j.bv=j.v0b=EXT&&t?1-v:v;j.rol=rol(t,i)});recolocar(t);
- parado=antesPausa}
+ forma(t).forEach(([u,v],i)=>{const j=J.find(o=>o.t===t&&o.i===i);j.bu=j.u0b=t?1-u:u;j.bv=j.v0b=EXT&&t?1-v:v;j.rol=rol(t,i)});recolocar(t)}
 addEventListener('message',ev=>{const d=ev.data&&ev.data.tactica;if(d&&ev.source===parent)cambiarOnce(d)});
-function velocidad(d){const v=[1,2,4];rapido=v[Math.max(0,Math.min(2,v.indexOf(rapido)+d))];document.getElementById('vel').textContent=rapido+'x'}
+function velocidad(d){const v=[1,2,4,8,16];rapido=v[Math.max(0,Math.min(v.length-1,v.indexOf(rapido)+d))];document.getElementById('vel').textContent=rapido+'x'}
 document.getElementById('menos').onclick=()=>velocidad(-1);document.getElementById('mas').onclick=()=>velocidad(1);
 document.getElementById('p').onclick=e=>{parado=!parado;e.currentTarget.classList.toggle('si',parado);e.currentTarget.setAttribute('aria-label',parado?'Seguir':'Pausa')};
 function bucle(ms){const dt=Math.min(.05,(ms-antes)/1000||0);antes=ms;
@@ -2326,21 +2371,19 @@ function celebracion(){
   const lista=c.jugadores.filter((j,i)=>i!==c.cap);
   const porteros=lista.filter(j=>j.por), resto=lista.filter(j=>!j.por);
   const BRAZOS=[[1,1],[0,1],[1,1],[1,0],[0,0],[1,1]], CARAS=[['5',0],['4',2],['4',1],['5',0],['4',0],['4',2],['5',0],['4',1]];
-  // tres filas intercaladas: la de en medio va en los huecos de la de atras y la de delante, para que no se tapen las caras
-  const n=lista.length, huecos=[], alas=[Math.ceil(n/2),Math.floor(n/2)].map(w=>{const medio=Math.floor((w-1)/3), atras=Math.ceil((w-medio)/2);return [atras,medio,w-medio-atras]}), laterales=[];
-  const paso=alas[0][0]>1?670/(alas[0][0]-1):0, X=j=>paso?100+paso*j:435; // ala izquierda de 100 a 770; la derecha es el espejo
-  [[715,.8],[855,.9],[1030,1]].forEach(([y,k],f)=>{const ini=huecos.length;
-   alas.forEach((ala,lado)=>{const q=ala[f], libres=f===1?alas[0][0]-1:alas[0][0];
-    for(let h=0;h<q;h++){const j=(q>1?Math.round(h*(libres-1)/(q-1)):(libres-1)>>1)+(f===1?.5:0), px=X(j);huecos.push({x:lado?W-px:px,y,k})}});
-   // extremos de la fila: el mas a la izquierda y el mas a la derecha
-   if(f){const fila=huecos.map((h,i)=>i).slice(ini).sort((a,b)=>huecos[a].x-huecos[b].x);if(fila.length)laterales.unshift(...new Set([fila[0],fila[fila.length-1]]))}
-  });
-  // porteros en los extremos de las filas de delante y de en medio
-  const puesto=[];laterales.slice(0,porteros.length).forEach((h,i)=>puesto[h]=porteros[i]);
-  const otros=[...resto,...porteros.slice(laterales.length)], figuras=[];
-  for(let i=0;i<n;i++){const [cara,boca]=CARAS[i%CARAS.length];
-   figuras.push({...huecos[i],d:(i*.37)%1,im:await hacer(puesto[i]||otros.shift(),BRAZOS[i%BRAZOS.length],cara,boca)})}
-  const capi=await hacer(c.jugadores[c.cap],[1,1],'4',2,true), pielCapi=PIELES[E.piel];
+  // tres filas (cuatro si hay muchos) repartidas a lo ancho de su grada; porteros en los extremos
+  const n=lista.length, filas=n>33?4:3, GRADAS=filas===4?[[690,500],[790,580],[895,630],[1005,660]]:[[730,540],[865,620],[1005,660]];
+  const huecos=[], figuras=[];
+  GRADAS.forEach(([y,m],f)=>{const q=Math.floor(n/filas)+(f<n%filas?1:0), delante=f===filas-1;
+   // la fila de delante deja libre el centro para el capitan
+   for(let h=0;h<q;h++){let px;if(delante){const izq=Math.ceil(q/2), lado=h<izq?-1:1, i=h<izq?h:q-1-h, c=h<izq?izq:q-izq;px=W/2+lado*(m-(c>1?i*(m-150)/(c-1):0))}
+    else px=W/2-m+(q>1?h*2*m/(q-1):m);
+    huecos.push({x:px,y,k:.5+f*.015,fila:f,ext:h===0||h===q-1})}});
+  const orden=huecos.map((h,i)=>i).sort((a,b)=>(huecos[b].ext-huecos[a].ext)||(huecos[b].fila-huecos[a].fila)), puesto=[];
+  [...porteros,...resto].forEach((j,i)=>puesto[orden[i]]=j);
+  for(let i=0;i<n;i++){const [cara,boca]=CARAS[i%CARAS.length], h=huecos[i], f=puesto[i];
+   figuras.push({x:h.x,y:h.y,k:h.k,d:(i*.37)%1,quieto:await hacer(f,[0,0],'4',0),im:await hacer(f,BRAZOS[i%BRAZOS.length],cara,boca)})}
+  const capi=await hacer(c.jugadores[c.cap],[1,1],'4',2,true), pielCapi=PIELES[E.piel], capiAnda=await hacer(c.jugadores[c.cap],[0,0],'4',0);
   // grada de frente
   const azar=(n=>()=>(n=(n*16807)%2147483647)/2147483647)(11), de=l=>l[azar()*l.length|0];
   const c1=c.c1, c2=c.c2, publico=[];
@@ -2349,7 +2392,7 @@ function celebracion(){
    munecos[k]??=[muneco(color,piel,pel,false),muneco(color,piel,pel,true)];
    publico.push({x:x+azar()*4,y:178+fila*52,s:munecos[k],f:azar()*7,v:.8+azar()*.5})}
   const papel=Array.from({length:170},()=>({x:azar()*W,y:azar()*H,v:90+azar()*130,c:de([c1,c2,'#fff','#ffd84a']),g:azar()*7}));
-  const x=document.getElementById('c').getContext('2d');let t0=null, antes=0;
+  const x=document.getElementById('c').getContext('2d');let t0=null, antes=0, fiesta=null;
   const bloque=(a,y,w,h,col)=>{x.fillStyle=col;x.fillRect(a,y,w,h)};
   function pinta(ms){t0??=ms;const t=(ms-t0)/1000, dt=Math.min(.05,t-antes);antes=t;
    const cielo=x.createLinearGradient(0,0,0,200);cielo.addColorStop(0,'#5db2ee');cielo.addColorStop(1,'#bfe4fa');x.fillStyle=cielo;x.fillRect(0,0,W,H);
@@ -2368,24 +2411,41 @@ function celebracion(){
    x.strokeStyle='#fffc';x.lineWidth=5;x.beginPath();x.moveTo(0,770);x.lineTo(W,770);x.stroke();
    const figura=(im,px,py,esc,salto)=>{x.fillStyle='#0004';x.beginPath();x.ellipse(px,py,80*esc*(1-salto/300),14*esc,0,0,7);x.fill();
     x.drawImage(im,px-(CX-VB[0])*ESC*esc,py-salto-(PIE-VB[1])*ESC*esc,im.width*esc,im.height*esc)};
-   for(const f of figuras)figura(f.im,f.x,f.y,f.k*.82,Math.max(0,Math.sin((t*1.3+f.d)*Math.PI*2))*40*f.k);
-   // capitan y copa: sube y baja a la vez. La copa va de lado, en la mano derecha de la foto (690,611 del muñeco)
-   const sube=Math.max(0,Math.sin(t*3))*22, cx=W/2, cy=995, esc=1.12;
-   figura(capi,cx,cy,esc,sube);
-   if(trofeo){const alto=330, ancho=alto*trofeo.width/trofeo.height, u=ESC*esc, mx=cx+(690-CX)*u, my=cy-sube-(PIE-611)*u;
-    x.save();x.translate(mx,my);x.rotate(.25);x.drawImage(trofeo,-ancho/2,30-alto,ancho,alto);x.restore();
+   // tiempos: el capitan va a por la copa (2,2 s), la coge (hasta 2,8) y la lleva al centro (hasta 4,8): ahi estalla
+   if(fiesta===null&&t>=4.8)estalla(t);
+   const fx=fiesta===null?-1:t-fiesta, mezcla=(a,b,u)=>a+(b-a)*Math.max(0,Math.min(1,u));
+   // arco de campeones con las gradas; todo el escenario se ve algo mas lejos
+   x.save();x.translate(W/2,H);x.scale(.88,.88);x.translate(-W/2,-H);
+   const arco=(r,col)=>{x.fillStyle=col;x.beginPath();x.arc(W/2,1015,r,Math.PI,0);x.lineTo(W/2+r,H);x.lineTo(W/2-r,H);x.fill()};
+   arco(872,'#ffd84a');arco(860,oscuro(c1,.45));arco(732,'#ffd84a');arco(720,oscuro(c1,.25));
+   GRADAS.forEach(([y,m])=>{bloque(W/2-m-55,y-6,m*2+110,H-y,oscuro(c1,.6));bloque(W/2-m-55,y-6,m*2+110,7,'#ffd84a')});
+   x.textAlign='center';x.fillStyle='#fff';x.font='900 52px system-ui';x.fillText('CAMPEONES',W/2,232,400);
+   x.fillStyle='#ffd84a';x.font='700 28px system-ui';x.fillText(c.titulo,W/2,274,420);
+   for(const f of figuras)figura(fiesta===null?f.quieto:f.im,f.x,f.y,f.k,fiesta===null?0:Math.max(0,Math.sin((fx*1.3+f.d)*Math.PI*2))*40*f.k);
+   // pedestal, capitan y copa
+   const px=W/2-790, py=1040, esc=fiesta===null?.66:.9;
+   bloque(px-70,py-120,140,120,'#f4f4f4');bloque(px-82,py-132,164,18,'#ffd84a');
+   const copaEn=(mx,my,giro,alto)=>{if(!trofeo)return;const ancho=alto*trofeo.width/trofeo.height;x.save();x.translate(mx,my);x.rotate(giro);x.drawImage(trofeo,-ancho/2,30-alto,ancho,alto);x.restore()};
+   const lleva=t>=2.8, ir=t/2.2, volver=(t-2.8)/2;
+   const cx=fiesta!==null?W/2:lleva?mezcla(px+100,W/2,volver):mezcla(-40,px+100,ir), cy=H-10;
+   const sube=fiesta!==null?Math.max(0,Math.sin(fx*3))*22:(t<2.2||t>=2.8)?Math.abs(Math.sin(t*10))*14:0;
+   if(!lleva){copaEn(px,py-160,0,180);figura(capiAnda,cx,cy,esc,sube);
+    }
+   else{figura(capi,cx,cy,esc,sube);const u=ESC*esc, mx=cx+(690-CX)*u, my=cy-sube-(PIE-611)*u;
+    copaEn(mx,my,.25,fiesta===null?180:240);
     x.beginPath();x.arc(mx,my,40*u,0,7);x.fillStyle=pielCapi;x.fill();x.lineWidth=9*u;x.strokeStyle=oscuro(pielCapi,.48);x.stroke()}
-   for(const p of papel){p.y+=p.v*dt;p.g+=dt*4;if(p.y>H){p.y=-20;p.x=azar()*W}
+   x.restore();
+   if(fiesta!==null)for(const p of papel){p.y+=p.v*dt;p.g+=dt*4;if(p.y>H){p.y=-20;p.x=azar()*W}
     x.save();x.translate(p.x+Math.sin(p.g)*14,p.y);x.rotate(p.g);bloque(-9,-6,18,12*Math.abs(Math.cos(p.g*1.3))+2,p.c);x.restore()}
-   x.fillStyle='#000a';x.fillRect(24,14,720,104);x.textAlign='center';x.fillStyle='#ffd84a';x.font='900 52px system-ui';x.fillText(c.titulo,384,66,690);
-   x.fillStyle='#fff';x.font='700 32px system-ui';x.fillText(c.nombre+' campeón',384,104,690);
+   x.textAlign='center';x.fillStyle='#000a';x.fillRect(24,14,520,64);x.fillStyle='#fff';x.font='700 32px system-ui';x.fillText(c.nombre+' campeón',284,56,490);
      x.font='600 26px system-ui';x.fillStyle='#fffc';x.fillText('Toca para continuar',W/2,H-18);
    requestAnimationFrame(pinta)}
+  // la grada suena al llegar la copa al centro; un toque salta hasta ahi y otro cierra
+  let fin=false;
+  const gol=new Audio('../audio/gol.m4a'), cierra=()=>{if(fin)return;fin=true;gol.pause();parent.postMessage({partido:'copaFin'},'*')};
+  function estalla(t){fiesta=t;gol.onended=cierra;setTimeout(cierra,6500);if(!mudo())gol.play().catch(()=>{})}
   requestAnimationFrame(pinta);
-  // solo suena la grada celebrando; al acabar el audio la celebración se cierra sola
-  const cierra=()=>{gol.pause();parent.postMessage({partido:'copaFin'},'*')};
-  const gol=new Audio('../audio/gol.m4a');gol.onended=cierra;setTimeout(cierra,6500);if(!mudo())gol.play().catch(()=>{});
-  setTimeout(()=>addEventListener('pointerdown',cierra,{once:true}),1200);
+  setTimeout(()=>addEventListener('pointerdown',()=>{if(fiesta===null)t0-=(4.8-antes)*1000;else if(antes-fiesta>1)cierra()}),600);
  });
  parent.postMessage({partido:'copaLista'},'*');
 }
@@ -3451,11 +3511,11 @@ function presentacion(dt){
  if(XI&&I.s>SALIDA)formaciones(ctx,I.s-SALIDA);
  ctx.textAlign='center';ctx.font='600 26px system-ui';ctx.fillStyle='#fffc';ctx.fillText('Toca para saltar',W/2,H-24);
 }
-function acabar(){var completed=minuto>=FIN-.5;listo=false;gastar(FIN-minuto);minuto=FIN; // al saltar el partido tambien se cansan
+function acabar(){var completed=minuto>=FIN-.5,desde=minuto;listo=false;gastar(FIN-minuto);minuto=FIN; // al saltar el partido tambien se cansan
  // al saltar, la tanda que falte se resuelve igual, con los mismos atributos
  if(TANDA){if(!TS)TS=nuevaTanda();while(!decidida()){const t=TS.t;TS.hist[t].push(resolverPenalti(turnoDe(t),J[(1-t)*11]).gol);TS.t=1-t}}
  const en={};for(const f of Object.values(ENERGIA))if(f.t===MIO&&f.nombre)en[f.nombre]=Math.round(f.energia);
- parent.postMessage({partido:'fin',energia:en,pen:TANDA?[golesTanda(0),golesTanda(1)]:null,stats:_finStats(),golazos:GOLAZOS,minuto:minuto,complete:completed},'*')}
+ parent.postMessage({partido:'fin',energia:en,pen:TANDA?[golesTanda(0),golesTanda(1)]:null,stats:_finStats(),golazos:GOLAZOS,minuto:minuto,desde:desde,complete:completed},'*')}
 // colores del club -> equipacion; el visitante cambia si se parece al local
 function vestir(t,e,otro){let [a,b]=[e.c1,e.c2];const rgb=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)),luz=c=>{const [r,g,z]=rgb(c);return r*.3+g*.6+z*.1};
  if(otro&&Math.hypot(...rgb(a).map((v,i)=>v-rgb(otro)[i]))<110){[a,b]=[b,a];if(Math.hypot(...rgb(a).map((v,i)=>v-rgb(otro)[i]))<110){a=luz(otro)>128?'#23252b':'#f4f5f8';b=e.c1}}
@@ -3467,7 +3527,7 @@ function vestir(t,e,otro){let [a,b]=[e.c1,e.c2];const rgb=c=>[1,3,5].map(i=>pars
  if(dis){q.kit=ropa(dis);if(K.gk)q.gk=ropa(K.gk)}
  if(e.escudo){q.img=new Image();q.img.src=e.escudo}return a}
 if(EXT){
- const s=document.createElement('button');s.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5l8 7-8 7zM13 5l8 7-8 7z" fill="currentColor"/></svg>';s.setAttribute('aria-label','Saltar partido');s.onclick=acabar;document.getElementById('menu').appendChild(s);
+ const s=document.createElement('button');s.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5l8 7-8 7zM13 5l8 7-8 7z" fill="currentColor"/></svg>';s.id='saltar';s.setAttribute('aria-label','Saltar partido');s.onclick=acabar;document.getElementById('mandos').insertBefore(s,document.getElementById('aj'));
  addEventListener('message',ev=>{const c=ev.data&&ev.data.config;if(!c||ev.source!==parent||GOLES)return;
   PART_STATS=[{},{}];PASE=null;GOLAZOS=[];
   vestir(1,c.visitante,vestir(0,c.local));XI=[c.local.once,c.visitante.once];[c.local,c.visitante].forEach((e,k)=>{FORM[k]=e.tactica;LANZ[k]=e.lanz||{};if(e.plan)PLAN[k]=e.plan});MIO=c.mio||0;document.getElementById('t').hidden=!c.gestion;GOLES=c.goles;TANDA=!!c.tanda;ROJAS=c.rojas||[];ROJAS_TOTAL=ROJAS.slice();AMAR=(c.amarillas||[]).slice().sort((a,b)=>a.m-b.m);FIN=c.fin;ET=c.et||0;ESTADIO=c.estadio;TORNEO=c.torneo||'';ARBITRO=c.arbitro||'';RECINTO=c.local.nombre==='Casa Pía'&&!c.neutral?'Estádio Municipal de Rio Maior':c.recinto||'';CLI=c.clima||null;SUELO=null;if(FOTO)foto();else arrancar()});
@@ -3697,7 +3757,7 @@ if(!FOTO&&!COPA)requestAnimationFrame(bucle);
  function launch(key){
   const sc=SCENES[key];if(!sc)return;
   lab.current=key;reset();
-  var skip=document.querySelector('#menu button[aria-label="Saltar partido"]');if(skip)skip.remove();
+  var skip=document.getElementById('saltar');if(skip)skip.remove();
   ARBITRO=sc.label;ESTADIO='Laboratorio de escenas';minuto=sc.min||30;
   sc.setup();setPaused(false);
   parent.postMessage({partido:'escena',nombre:key,label:sc.label},'*');
