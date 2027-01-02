@@ -32,7 +32,7 @@
  window.CLIMA=function(local,visitante,semana,comp){
   var f=window.FIND&&FIND(local),pais=f&&f.ext?f.ext.liga.split(' - ')[0]:'Portugal';
   var sede=SEDE(comp);if(sede)pais=sede.p;
-  var z=CLIMAZONA(pais)||'Atlantica',w=semana||window.CWEEK||1,i,m=Math.min(9,Math.floor((w-1)*10/37));
+  var z=CLIMAZONA(pais)||'Atlantica',w=semana??window.CWEEK??1,i,m=Math.max(0,Math.min(9,Math.floor((w-1)*10/37)));
   var s=2166136261,k=[(window.TEMP&&TEMP.y)||0,w,local,visitante].join('|');
   for(i=0;i<k.length;i++)s=Math.imul(s^k.charCodeAt(i),16777619)>>>0;
   function azar(){s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296}
