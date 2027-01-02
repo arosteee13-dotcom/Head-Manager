@@ -4242,6 +4242,7 @@ function teamStats(st){var g=[[],[],[]];st.slice(0,11).forEach(function(p){var c
  var tw=document.createElement('div');tw.id='trw';tw.className='abs';tw.style.cssText='left:0;top:175px;width:2000px;height:749px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none';d.appendChild(tw);
  /* Orden: continentales -> ligas -> copas -> supercopas (ya está en ORD) */
  window.FUND={"Benfica": 1904, "FC Porto": 1893, "Sporting": 1906, "Sporting Braga": 1921, "Estoril": 1939, "Arouca": 1951, "Guimarães": 1922, "Famalicão": 1931, "Rio Ave": 1939, "Gil Vicente": 1924, "Alverca": 1939, "Académico Viseu": 1914, "Santa Clara": 1927, "Casa Pía": 1920, "Estrela": 1932, "Moreirense": 1938, "Nacional": 1910, "Marítimo": 1910, "Torreense": 1917, "Lusitânia FC": 1924, "Benfica B": 1904, "Sporting CP B": 1906, "Penafiel": 1951, "Académica": 1887, "Tondela": 1933, "Farense": 1910, "UD Leiria": 1966, "AVS": 2023, "Leixões": 1907, "Vizela": 1939, "Portimonense": 1921, "Chaves": 1949, "Amarante": 1923, "Felgueiras": 2006, "FC Porto B": 1893, "Feirense": 1918, "Arsenal FC": 1886, "Aston Villa": 1874, "Paris Saint-Germain": 1970, "FC Barcelona": 1899, "Real Madrid": 1902, "Real Betis": 1907, "Chelsea FC": 1905, "Liverpool FC": 1892, "Manchester City": 1880, "Manchester United": 1878, "Borussia Dortmund": 1909, "Inter de Milán": 1908, "Galatasaray SK": 1905, "Como 1907": 1907, "FC Bayern Múnich": 1900, "Club Brujas": 1891, "Fenerbahçe": 1907, "Villarreal CF": 1923, "VfB Stuttgart": 1893, "Atlético de Madrid": 1903, "LASK": 1908, "Shakhtar Donetsk": 1936, "SSC Napoli": 1926, "LOSC Lille": 1944, "Viking FK": 1899, "RB Leipzig": 2009, "RC Lens": 1906, "PSV Eindhoven": 1913, "FK Bodø/Glimt": 1916, "AS Roma": 1927, "Feyenoord": 1908, "Slavia Praga": 1892, "AEK Atenas": 1924, "Sabah FK": 2017, "Slovan Bratislava": 1919};
+window.PALORD=ORD;
 window.RENDERTRO=function(team,cnt,dest){var T=cnt||TITLES[team]||{},L=ORD.filter(function(x){return T[x[0]]>0}),n=L.length,W=Math.max(2000,n*419+100),x0=(W-n*419)/2+209;
   if(dest)dest.style.cssText=tw.style.cssText;(dest||tw).innerHTML='<div style="position:relative;width:'+W+'px;height:749px">'+(n?L.map(function(x,i){return it(x0+i*419,x[3],T[x[0]],x[1],x[2])}).join(''):'<div class="abs" style="left:0;width:100%;top:260px;text-align:center;font-size:33px;color:#aab">Aún sin títulos</div>')+'</div>'};
  RENDERTRO('Sporting Braga');
@@ -6977,7 +6978,7 @@ ensureScreen();
  function filas(sst,fn){var o={};Object.keys(sst||{}).forEach(function(k){var P={},c=sst[k];Object.keys(c.players||{}).forEach(function(n){P[n]=fn(c.players[n])});o[k]={teamMatches:c.teamMatches,players:P}});return o}
  window.TEMPPACK=function(q){
   /* las estadísticas de jugadores de una competición ya cerrada están en el palmarés (toth); se quitan para que la partida quepa en el almacenamiento */
-  if(TEMP.sst)Object.keys(TEMP.sst).forEach(function(k){if(k!=='se'&&TEMP.awd&&TEMP.awd[k]===TEMP.y){var P=TEMP.sst[k].players||{};Object.keys(P).forEach(function(n){var r=P[n];if(!r.g&&!r.a)delete P[n]})}});/* la Supercopa de Europa se queda: sus goleadores salen de aquí y ocupa muy poco */
+  if(TEMP.sst)Object.keys(TEMP.sst).forEach(function(k){if(k!=='se'&&TEMP.awd&&TEMP.awd[k]===TEMP.y){var P=TEMP.sst[k].players||{};Object.keys(P).forEach(function(n){var r=P[n];if(!r.g&&!r.a){window.LEGSUMA&&LEGSUMA(r);delete P[n]}})}});/* la Supercopa de Europa se queda: sus goleadores salen de aquí y ocupa muy poco */
   q.y=TEMP.y;q.t=SEASONLBL();q.s=window.CWEEK||1;if(window.CTEAM){q.team=CTEAM[0];q.n=CTEAM[0]}
   return Object.assign({},TEMP,{sst:filas(TEMP.sst,function(r){return Array.isArray(r)?r:CAMPOS.map(function(f){return typeof r[f]=='number'?Math.round(r[f]*100)/100:r[f]})})})};
  var as0=window.AUTOSAVE;window.AUTOSAVE=function(){window.CARGADA=window.CURSLOT;as0()};
@@ -7177,7 +7178,7 @@ function gala(){var w=window.INDIV&&INDIV.historial().filter(function(x){return 
   [].forEach.call(O.querySelectorAll('[data-i]'),function(e){e.onclick=function(){fundido(function(){temporadaNueva(L[+e.dataset.i])})}})}
  function estrellas(v){var o='';for(var i=1;i<=5;i++){var f=v>=i?1:v>=i-.5?.5:0;o+='<svg width="32" height="32" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7-6.2-3.6-6.2 3.6 1.4-7L2 9.3l7-.8z" fill="#4a5578"/>'+(f?'<path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7-6.2-3.6-6.2 3.6 1.4-7L2 9.3l7-.8z" fill="#f7c400" style="clip-path:inset(0 '+(f==1?0:50)+'% 0 0)"/>':'')+'</svg>'}return o}
  function temporadaNueva(club){var d=datos(),z=d.z;CIERRAENG();try{window.AWARDS&&AWARDS.sealAll(true)}catch(e){}
-  var C=campeonesDe(),camp={};C.pt.concat(C.eu).forEach(function(c){camp[c[0]]=c[2][0]});TEMP.h.push({camp:camp,y:TEMP.y,club:CTEAM[0],pos:d.pos,pt:z.pt,ok:d.ok});TEMP.sk=d.ok||club?0:TEMP.sk+1;TEMP.y++;TEMP.sst={};TEMP.awd={};TEMP.log=[];APLICADIV(TEMP.div);window.ENDLOANS&&ENDLOANS();
+  var C=campeonesDe(),camp={};C.pt.concat(C.eu).forEach(function(c){camp[c[0]]=c[2][0]});TEMP.h.push({camp:camp,y:TEMP.y,club:CTEAM[0],pos:d.pos,pt:z.pt,ok:d.ok});TEMP.sk=d.ok||club?0:TEMP.sk+1;window.LEGCIERRA&&LEGCIERRA();TEMP.y++;TEMP.sst={};TEMP.awd={};TEMP.log=[];APLICADIV(TEMP.div);window.ENDLOANS&&ENDLOANS();
   var vend={};Object.keys(window.INJ||{}).forEach(function(n){if(INJ[n].k=='v')vend[n]=INJ[n]});
   var cant={};(window.CANT||[]).forEach(function(y){if(y.p)cant[y.p[3]]=1});
   (window.CPN||[]).forEach(function(o){if(!cant[o.p[3]])o.p[11]=(+o.p[11]||18)+1});(window.BGT||[]).forEach(function(o){o.p[11]=playerAge(o.p)+1});
@@ -8211,7 +8212,7 @@ window.fichajeDatos=function(club,p){
 (function(){
  var stage=document.getElementById('home').parentNode;
  function mios(){var T=window.TEMP||{};return T.mine||(T.hon&&window.CTEAM&&T.hon[CTEAM[0]])||{}}
- window.GANA=function(n,k){if(!window.TEMP||!window.CTEAM||n!==CTEAM[0])return;if(!TEMP.mine)TEMP.mine=Object.assign({},mios());TEMP.mine[k]=(TEMP.mine[k]||0)+1;var h=TEMP.temps||(TEMP.temps={});(h[k]||(h[k]=[])).push(TEMP.y)};
+ window.GANA=function(n,k){if(!window.TEMP||!window.CTEAM||n!==CTEAM[0])return;if(!TEMP.mine)TEMP.mine=Object.assign({},mios());TEMP.mine[k]=(TEMP.mine[k]||0)+1;var h=TEMP.temps||(TEMP.temps={});(h[k]||(h[k]=[])).push(TEMP.y);window.LEGTITULO&&LEGTITULO()};
  function pantalla(id,atras,titulo){var d=document.createElement('div');d.className='scr';d.id=id;d.style.display='none';
   d.style.background='radial-gradient(ellipse 120% 40% at 50% 112%,#242a8e 0,#10125a 70%)';
   d.innerHTML=window.HDR.replace("show('mainmenu')","show('"+atras+"')")+'<div class="abs" style="left:0;top:111px;width:2000px;height:64px;line-height:64px;text-align:center;font-size:37px;font-weight:700;background:#0b0d22">'+titulo+'</div>';
@@ -8222,7 +8223,7 @@ window.fichajeDatos=function(club,p){
  var sala=pantalla('sala','home','Trofeos'),carr=pantalla('carr','sala','Trofeos de tu carrera'),lista=document.createElement('div');lista.className='abs';carr.appendChild(lista);
  sala.insertAdjacentHTML('beforeend',boton('salaCarr',454,medalla,'CARRERA')+boton('salaClub',572,copa,'CLUB'));
  sala.querySelector('#salaCarr').onclick=function(){show('carr');RENDERTRO(null,mios(),lista)};
- sala.querySelector('#salaClub').onclick=function(){if(!window.CTEAM)return;PV.t=CTEAM;PV.on=true;PV.own=1;PV.back='sala';PV.apply();show('tro')};
+ sala.querySelector('#salaClub').onclick=function(){if(!window.CTEAM||!window.TEMP)return;pest='Leyendas';pintaSalon();show('salon')};
  /* ===== Museo (menú principal): trofeos de las competiciones jugables, ganados en cualquier partida ===== */
  var MUS=[['cl','Champions League','Europa'],['el','Europa League','Europa'],['conf','Conference League','Europa'],['supeu','Supercopa de Europa','Europa'],['liga','Primeira Liga','Portugal'],['liga2','Segunda Liga','Portugal'],['copa','Taça de Portugal','Portugal'],['copaliga','Taça da Liga','Portugal'],['super','Supertaça Cândido de Oliveira','Portugal'],['pl','Premier League','Inglaterra'],['eng2','Championship','Inglaterra'],['eng3','League One','Inglaterra'],['facup','FA Cup','Inglaterra'],['eflcup','EFL Cup','Inglaterra'],['shield','Community Shield','Inglaterra']];
  var SYM={eng2:'t-eng2',eng3:'t-eng3',copa:'t-taca',copaliga:'t-tacaliga'},CONT={Europa:'Europa',Portugal:'Europa',Inglaterra:'Europa'},BAN={Europa:'🇪🇺',Portugal:'🇵🇹',Inglaterra:'🏴󠁧󠁢󠁥󠁮󠁧󠁿'},fp='',fc='';
@@ -8239,7 +8240,8 @@ window.fichajeDatos=function(club,p){
  var mus=pantalla('museo','mainmenu','Museo de trofeos');
  function uniq(a){return a.filter(function(x,i){return a.indexOf(x)==i})}
  var GLOBO='<svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="#7fa6ff" stroke-width="2"><circle cx="18" cy="18" r="15"/><ellipse cx="18" cy="18" rx="7" ry="15"/><path d="M3 18h30M5 10h26M5 26h26"/></svg>',FLECHA='<svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l8 8 8-8"/></svg>';
- mus.insertAdjacentHTML('beforeend','<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="vluz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dbe8ff" stop-opacity=".5"/><stop offset="1" stop-color="#dbe8ff" stop-opacity="0"/></linearGradient><linearGradient id="voro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe35c"/><stop offset="1" stop-color="#e9ae00"/></linearGradient></defs></svg>'
+ document.body.insertAdjacentHTML('beforeend','<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="vluz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dbe8ff" stop-opacity=".5"/><stop offset="1" stop-color="#dbe8ff" stop-opacity="0"/></linearGradient><linearGradient id="voro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe35c"/><stop offset="1" stop-color="#e9ae00"/></linearGradient></defs></svg>');
+ mus.insertAdjacentHTML('beforeend',''
   +'<div id="musN" class="abs" style="left:100px;right:100px;top:230px;text-align:center;font:700 30px Roboto,sans-serif;color:#fff"></div><div id="musL" class="abs" style="left:60px;right:60px;top:320px;height:520px;display:flex;gap:28px;justify-content:safe center;align-items:center;overflow-x:auto;overflow-y:hidden;scrollbar-width:none"></div>'
   +'<div id="musZ" class="abs" style="left:0;top:0;right:0;bottom:0;display:none;align-items:center;justify-content:center;gap:60px;background:rgba(2,11,43,.93);z-index:30"></div>');
  function ganados(){var G={},suma=function(o){for(var k in o||{})if(o[k]>(G[k]||0))G[k]=o[k]};
@@ -8258,8 +8260,8 @@ window.fichajeDatos=function(club,p){
  // vitrina de cristal con la copa y su nombre en la placa
  function vitrina(m,w){var t=m[1],j=m[3],k=m[4],f=Math.min(23,196/(t.length*.55)),br=function(x,y,k){return '<path transform="translate('+x+','+y+') scale('+k+')" d="M0,-22 5,-5 22,0 5,5 0,22 -5,5 -22,0 -5,-5Z" fill="#fff"/>'};
   return '<svg data-id="'+m[0]+'" class="go" width="'+w+'" height="'+Math.round(w*.925)+'" viewBox="0 0 400 370" style="flex:none"><path d="M150 0H250L385 335H15Z" fill="url(#vluz)"/><path d="M52 50H348L372 32H28Z" fill="#9dbdff" opacity=".28"/>'
-   +(k==='bal'?balon():k?TROFEOS.svg(k,220).replace('<svg ','<svg x="90" y="45" ').replace('height="220"','height="222"'):'<use href="#'+(SYM[m[0]]||'t-'+m[0])+'" x="130" y="40" width="140" height="228"/>')+br(140,80,.8)+br(262,130,.7)
-   +'<path d="M90 262H310L322 336H78Z" fill="#24242f" stroke="#101018" stroke-width="3"/><rect x="96" y="265" width="208" height="68" rx="2" fill="url(#voro)" stroke="#8a6500" stroke-width="2"/><g text-anchor="middle" font-family="Roboto,sans-serif" font-weight="800" fill="#1a1a2e"><text x="200" y="'+(j?294:307)+'" font-size="'+f+'">'+t+'</text>'+(j?'<text x="200" y="320" font-size="'+Math.min(19,196/(j.length*.55))+'">'+j+'</text>':'')+'</g>'
+   +(k==='bal'?balon():k?TROFEOS.svg(k,220).replace('<svg ','<svg x="90" y="45" ').replace('height="220"','height="222"'):'<use href="#'+(m[5]||SYM[m[0]]||'t-'+m[0])+'" x="130" y="40" width="140" height="228"/>')+br(140,80,.8)+br(262,130,.7)
+   +'<rect x="72" y="262" width="256" height="72" rx="3" fill="#e6e6eb"/><rect x="72" y="262" width="256" height="7" fill="#ffd54a"/><g text-anchor="middle" font-family="Roboto,sans-serif" font-weight="800" fill="#25266e"><text x="200" y="'+(j?297:309)+'" font-size="'+f+'">'+t+'</text>'+(j?'<text x="200" y="323" fill="#4a2fd0" font-size="'+Math.min(19,196/(j.length*.55))+'">'+j+'</text>':'')+'</g>'
    +'<rect x="28" y="32" width="344" height="314" fill="#aecbff" fill-opacity=".07" stroke="#b9d2ff" stroke-width="3"/><path d="M52 50V320M348 50V320M52 320H348M28 32 52 50M372 32 348 50M28 346 52 320M372 346 348 320" fill="none" stroke="#b9d2ff" stroke-width="2" opacity=".5"/><path d="M40 190 120 50H140L40 225ZM300 300 360 190V225L320 300Z" fill="#fff" opacity=".13"/><path d="M16 346H384V368H16Z" fill="#1c3266" stroke="#3a5aa8" stroke-width="2"/></svg>'}
  var GAN={},VIT=[];
  function museo(){GAN=ganados();var H=historico();
@@ -8267,13 +8269,48 @@ window.fichajeDatos=function(club,p){
    .concat(H.ind.map(function(o){return {m:[o.id,PIND[o.k],'',o.n,o.k],n:o.t.length,t:o.t}}));
   mus.querySelector('#musZ').style.display='none';
   mus.querySelector('#musN').textContent=VIT.length?'':'Las vitrinas están vacías: gana tu primer título';
-  mus.querySelector('#musL').innerHTML=VIT.map(function(v){return vitrina(v.m,440)}).join('')}
+  mus.querySelector('#musL').innerHTML=VIT.map(function(v){return vitrina(v.m,540)}).join('')}
  var lis=mus.querySelector('#musL'),det=mus.querySelector('#musZ');
+ lis.onwheel=function(e){if(!e.deltaX){lis.scrollLeft+=e.deltaY;e.preventDefault()}};
  lis.onwheel=function(e){if(!e.deltaX)lis.scrollLeft+=e.deltaY};
  lis.onclick=function(e){var o=e.target.closest('[data-id]');if(!o)return;var v=VIT.filter(function(x){return x.m[0]==o.dataset.id})[0],m=v.m,n=v.n;
   det.innerHTML=vitrina(m,860)+'<div style="background:#e6e6eb;color:#25266e;border-radius:4px;padding:36px 30px;width:440px;text-align:center;font:800 34px Roboto,sans-serif;max-height:600px;overflow-y:auto">'+m[1]+(m[3]?'<br>'+m[3]:'')+'<div style="font-size:110px;line-height:1.2">'+n+'</div>'+(n>1?'veces ganado':'vez ganado')+v.t.slice().sort().map(function(y){return '<div style="background:#fff;margin-top:8px;padding:8px;font-size:28px">Temporada '+temporada(y)+'</div>'}).join('')+'</div>';det.style.display='flex'};
  det.onclick=function(){det.style.display='none'};
  ENTER.museo=museo;
+ /* ===== Salón de la Fama (Trofeos > Club): leyendas, récords y trofeos de mi club en esta carrera ===== */
+ function plantilla(){var S=window.SQUADS&&SQUADS[CTEAM[0]];return ((S&&S.sq)||[]).filter(Boolean)}
+ function ficha(L,n){var o=L[n]||(L[n]={pj:0,g:0,a:0,t:0,s:0,y:0});if(!o.p){var p=plantilla().filter(function(q){return q[3]===n})[0];if(p)o.p=p.slice(0,6)}return o}
+ function acumula(L,r){if(!window.CTEAM||!r||r.team!==CTEAM[0]||!r.pj)return;var o=ficha(L,r.name);o.pj+=r.pj;o.g+=r.g||0;o.a+=r.a||0;o.nat=r.nat||o.nat;if(o.y!==TEMP.y){o.y=TEMP.y;o.s++}}
+ function filasT(f){var S=(window.TEMP&&TEMP.sst)||{};Object.keys(S).forEach(function(c){var P=S[c].players||{};Object.keys(P).forEach(function(n){f(P[n])})})}
+ window.LEGSUMA=function(r){if(window.TEMP)acumula(TEMP.leg||(TEMP.leg={}),r)};
+ window.LEGCIERRA=function(){filasT(window.LEGSUMA)};
+ window.LEGTITULO=function(){var L=TEMP.leg||(TEMP.leg={});plantilla().forEach(function(p){ficha(L,p[3]).t++})};
+ function leyendas(){var L=JSON.parse(JSON.stringify(TEMP.leg||{}));filasT(function(r){acumula(L,r)});
+  return Object.keys(L).map(function(n){L[n].n=n;return L[n]}).filter(function(o){return o.pj>0}).sort(function(a,b){return b.pj-a.pj||b.g-a.g})}
+ var salon=pantalla('salon','sala','Salón de la Fama'),pest='Leyendas';
+ salon.insertAdjacentHTML('beforeend','<div id="saN" class="abs" style="left:0;right:0;top:200px;display:flex;gap:7px;justify-content:center"></div><div id="saC" class="abs" style="left:150px;right:150px;top:285px;height:650px;overflow:auto;scrollbar-width:none;font-family:Roboto,sans-serif;color:#25266e"></div>');
+ function carita(o,h){var f=o.p&&window.FACEOF&&FACEOF(o.p);return '<div style="height:'+h+'px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden">'+(f&&window.AVATARHTML?AVATARHTML(f,h):'')+'</div>'}
+ function vacio(t){return '<div style="color:#fff;text-align:center;font-size:30px;margin-top:120px">'+t+'</div>'}
+ var COL='display:grid;grid-template-columns:70px 100px 80px 1fr 200px 200px 200px 200px;align-items:center;text-align:center;';
+ function tLey(){var L=leyendas();if(!L.length)return vacio('Aún no hay leyendas: juega partidos con tu club');
+  return '<div style="'+COL+'color:#fff;font-size:20px;font-weight:700;height:40px"><span></span><span></span><span></span><span></span><span>PARTIDOS</span><span>GOLES</span><span>ASISTENCIAS</span><span>TÍTULOS</span></div>'+L.slice(0,30).map(function(o,i){
+   return '<div style="'+COL+'background:#e6e6eb;margin-bottom:3px;height:92px;font-size:32px;font-weight:700"><span style="color:#e9ae00;font-size:40px">'+(i?'':'★')+'</span>'+carita(o,86)+'<span style="line-height:0">'+(o.nat&&window.fl?fl(o.nat,50):'')+'</span><span style="text-align:left;padding-left:20px">'+o.n+'</span><span>'+o.pj+'</span><span>'+o.g+'</span><span>'+o.a+'</span><span>'+o.t+'</span></div>'}).join('')}
+ function tRec(){var L=leyendas(),E=TEMP.ent||{},R=E.rec||{};if(!L.length)return vacio('Aún no hay récords');
+  function podio(tit,k){var T=L.filter(function(o){return o[k]>0}).sort(function(a,b){return b[k]-a[k]});
+   return '<div style="flex:1"><div style="color:#fff;text-align:center;font-size:26px;font-weight:800;border-top:5px solid #e6e6eb;padding-top:10px">'+tit+'</div><div style="display:flex;align-items:flex-end;gap:10px;height:360px">'+[[1,150,'#d9dbe2'],[0,200,'#ffd54a'],[2,115,'#dd9a64']].map(function(q){var o=T[q[0]];
+     return '<div style="flex:1;text-align:center">'+(o?carita(o,120)+'<div style="height:'+q[1]+'px;background:'+q[2]+';display:flex;flex-direction:column;justify-content:center;font-size:44px;font-weight:800">'+o[k]+'<div style="font-size:19px">'+o.n+'</div></div>':'')+'</div>'}).join('')+'</div></div>'}
+  var vet=L.slice().sort(function(a,b){return b.s-a.s})[0],mv=R.mv,racha=(E.car||{}).mr||0;
+  var rec=[['MÁS GOLES EN UNA TEMPORADA',R.g?R.g.v:'-',R.g?R.g.n+', '+R.g.t:''],['MÁS TEMPORADAS EN EL CLUB',vet.s,vet.n],['MAYOR VICTORIA',mv?mv.gf+'-'+mv.gc:'-',mv?mv.riv+', '+mv.t:''],['MÁS PARTIDOS SIN PERDER',racha||'-','']];
+  return '<div style="display:flex;gap:50px">'+podio('GOLEADORES','g')+podio('MÁS PARTIDOS','pj')+podio('ASISTENCIAS','a')+'</div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:30px">'+rec.map(function(r){return '<div style="background:#e6e6eb;padding:16px 22px;font-size:19px;font-weight:700;min-height:120px">'+r[0]+'<div style="font-size:44px;color:#4a2fd0;font-weight:800">'+r[1]+'</div>'+r[2]+'</div>'}).join('')+'</div>'}
+ /* palmarés completo del club: el histórico más lo ganado en la partida */
+ function tTro(){window.PALMARES&&PALMARES();var G=(window.TITLES&&TITLES[CTEAM[0]])||{},V=(window.PALORD||[]).filter(function(x){return G[x[0]]>0});
+  if(!V.length)return vacio('Las vitrinas están vacías: gana tu primer título');
+  return '<div id="saF" style="display:flex;gap:30px;justify-content:safe center;overflow-x:auto;padding:30px 0 14px">'+V.map(function(x){var n=G[x[0]];return vitrina([x[0],x[1],'',n+(n>1?' títulos':' título'),'',x[3]],560)}).join('')+'</div>'}
+ var PEST={Leyendas:tLey,'Récords':tRec,Trofeos:tTro};
+ function pintaSalon(){salon.querySelector('#saN').innerHTML=Object.keys(PEST).map(function(k){return '<div class="go" data-p="'+k+'" style="width:326px;height:58px;line-height:58px;text-align:center;font-size:28px;font-weight:700;font-family:Roboto,sans-serif;background:'+(k===pest?'#fff;color:#1a1450':'#4a4a88;color:#fff')+'">'+k+'</div>'}).join('');
+  salon.querySelector('#saC').innerHTML=PEST[pest]();salon.querySelector('#saC').scrollTop=0}
+ salon.querySelector('#saC').onwheel=function(e){var f=salon.querySelector('#saF');if(f&&!e.deltaX){f.scrollLeft+=e.deltaY;e.preventDefault()}};
+ salon.querySelector('#saN').onclick=function(e){var o=e.target.closest('[data-p]');if(o){pest=o.dataset.p;pintaSalon()}};
  var c=[].slice.call(document.querySelectorAll('#hin .card')).filter(function(c){return /Sala de trofeos/.test(c.textContent)})[0];
  if(c){c.classList.add('go');c.onclick=function(){show('sala')}}
 })();
