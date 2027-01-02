@@ -554,21 +554,27 @@ window.PERSONAJES={"version":1,"generado":"2026-12-21T16:57:27.940977+00:00","li
   var VERDE='#06b476,#1b7a3a',ROJO='#f01010,#8a0030',AZUL='#14307a,#0a1a4a',GRIS='#55555f,#77777f';
   function cinta(t){return '<div style="margin:0 auto 6px;width:230px;height:42px;line-height:42px;background:#14174a;font-size:23px;font-weight:700;text-align:center;clip-path:polygon(0 0,100% 0,94% 50%,100% 100%,0 100%,6% 50%)">'+t+'</div>'}
   function hueco(i){return 'position:absolute;left:'+(110+(i%2)*920)+'px;top:'+(190+Math.floor(i/2)*366)+'px;width:860px;height:350px;background:#80808f;border-radius:5px'}
+  /* fichas con la misma estructura que el Centro médico */
+  var CLARO='background:#e6e6eb;color:#25266e;border-radius:2px';
+  function cifras(){
+    var h=Object.keys(ROLES),hay=h.filter(function(r){return S[r]}),m=hay.reduce(function(a,r){return a+S[r].q},0)/(hay.length||1);
+    return [[hay.length+'/'+h.length,'#25266e','Contratados'],[hay.length?String(Math.round(m*10)/10).replace('.',',')+'★':'—','#b8860b','Nivel medio'],[h.length-hay.length,'#1b7a3a','Vacantes']].map(function(c,k){
+      return '<div style="position:absolute;left:'+(60+k*633)+'px;top:190px;width:614px;height:100px;box-sizing:border-box;'+CLARO+';display:flex;align-items:center;gap:24px;padding:0 28px"><b style="font-size:58px;color:'+c[1]+'">'+c[0]+'</b><span style="font-size:30px">'+c[2]+'</span></div>'}).join('');
+  }
   function puesto(r,i){
-    var p=S[r],titulo=ROLES[r][0];
-    var h='<div style="'+hueco(i)+'">';
-    var linea='<div style="position:absolute;left:320px;top:18px;width:2px;height:314px;background:#fff8"></div>';
-    if(!p)return h+linea+'<div style="position:absolute;left:0;width:320px;top:100px">'+cinta(titulo)+'<div style="margin-top:30px;display:flex;justify-content:center">'+boton('CONTRATAR ▸','data-r="'+r+'"',VERDE,220)+'</div></div><div style="position:absolute;left:345px;top:40px;width:495px;height:270px;background:#5a5a68;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px"><div style="font-size:30px;font-weight:700">Posición Disponible</div><div style="font-size:22px;opacity:.85">'+ROLES[r][1]+'</div></div></div>';
-    var estado='', informe='';
-    if(r==='oje'){
-      estado=p.busy?'Buscando jugadores':'Ojeador disponible';
-      informe=p.last?boton(p.last.length?'ÚLTIMO INFORME':'INFORME SIN RESULTADOS','data-inf="1"',GRIS,350,p.last.length>0):'';
-    }
-    var trabajo=r==='oje'?(p.busy?'<div style="font-size:23px">Informe en '+p.busy.sem+(p.busy.sem>1?' semanas':' semana')+'</div>'+boton('✕ CANCELAR','data-cancela="1"',ROJO,230):boton('ASIGNAR ▸','data-asigna="1"',VERDE,260)):r==='ent'?boton('SUGERIR ONCE ▸','data-once="1"',VERDE,260):'<div style="font-size:23px;text-align:center;padding:0 16px">'+ROLES[r][1]+'</div>';
-    return h+linea+'<div style="position:absolute;left:0;width:320px;top:18px">'+cinta(titulo)+nombre(r,p.n)+'<div style="margin-top:8px">'+circulo(p.n)+'</div></div>'
-      +'<div style="position:absolute;left:345px;top:22px;width:495px;height:170px;background:#5a5a68;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px"><div style="font-size:26px;font-weight:700">'+(r==='ent'?'2º ENTRENADOR DISPONIBLE':r==='oje'?estado.toUpperCase():titulo.toUpperCase()+' TRABAJANDO')+'</div>'+trabajo+'</div>'
-      +'<div style="position:absolute;left:345px;top:'+(informe?204:212)+'px">'+atributos(r,p.n,296)+(informe?'<div style="margin-top:4px;height:30px;transform:scale(1,.7);transform-origin:top">'+informe+'</div>':'')+'</div>'
-      +'<div style="position:absolute;left:656px;top:212px;display:flex;flex-direction:column;gap:8px">'+boton('DESPEDIR','data-d="'+r+'"',ROJO,184)+boton('CAMBIAR','data-r="'+r+'"',AZUL,184)+'</div></div>';
+    var p=S[r],titulo=ROLES[r][0],pos='position:absolute;left:'+(60+i*475)+'px;top:310px;width:455px;height:572px;box-sizing:border-box;';
+    if(!p)return '<div style="'+pos+'border:2px dashed #fff6;border-radius:2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;text-align:center;padding:0 30px"><div style="font-size:32px;font-weight:700">'+titulo.toUpperCase()+'</div><div style="font-size:25px;opacity:.85">'+ROLES[r][1]+'</div>'+boton('CONTRATAR ▸','data-r="'+r+'"',VERDE,260)+'</div>';
+    var accion=r==='ent'?boton('SUGERIR ONCE ▸','data-once="1"',VERDE,399)
+      :r==='oje'?(p.busy?boton('✕ CANCELAR ('+p.busy.sem+(p.busy.sem>1?' semanas)':' semana)'),'data-cancela="1"',ROJO,399):boton('ASIGNAR ▸','data-asigna="1"',VERDE,399))
+        +(p.last?boton(p.last.length?'ÚLTIMO INFORME':'INFORME SIN RESULTADOS','data-inf="1"',GRIS,399,p.last.length>0):'')
+      :'<div style="font-size:23px;line-height:30px;color:#25266e;text-align:center">'+ROLES[r][1]+'</div>';
+    return '<div style="'+pos+CLARO+';display:flex;flex-direction:column;align-items:center;overflow:hidden">'
+      +'<div style="align-self:stretch;height:56px;line-height:56px;background:#25266e;color:#fff;text-align:center;font-size:27px;font-weight:700">'+titulo.toUpperCase()+'</div>'
+      +'<div style="width:146px;height:146px;flex:none;margin-top:12px;border-radius:50%;background:#fff;overflow:hidden;display:flex;align-items:flex-end;justify-content:center"><div style="line-height:0;transform:translateY(-9%)">'+cara(p.n,138)+'</div></div>'
+      +nombre(r,p.n)+'<div style="font-size:34px;line-height:38px">'+est(p.q)+'</div>'
+      +'<div style="align-self:stretch;margin:6px 28px 0">'+ATT[r].map(function(a,k){return '<div style="display:flex;justify-content:space-between;font-size:23px;line-height:36px;border-top:1px solid #25266e22"><span>'+a+'</span><span>'+est(DATOS[p.n]?DATOS[p.n][k]:0)+'</span></div>'}).join('')+'</div>'
+      +'<div style="flex:1;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px">'+accion+'</div>'
+      +'<div style="display:flex;gap:11px;margin-bottom:14px;color:#fff">'+boton('CAMBIAR','data-r="'+r+'"',AZUL,194)+boton('DESPEDIR','data-d="'+r+'"',ROJO,194)+'</div></div>';
   }
   var BILLETE='<svg width="42" height="26" viewBox="0 0 42 26" style="vertical-align:-5px;margin-right:10px"><rect width="42" height="26" rx="3" fill="#8bd01e"/><rect x="4" y="4" width="34" height="18" fill="none" stroke="#2f6b12" stroke-width="2"/><circle cx="21" cy="13" r="7" fill="#2f6b12"/><text x="21" y="17" text-anchor="middle" font-size="11" font-weight="700" fill="#d8ff9a">$</text></svg>';
   /* confirmacion antes de pagar, igual que los modales del juego */
@@ -592,7 +598,7 @@ window.PERSONAJES={"version":1,"generado":"2026-12-21T16:57:27.940977+00:00","li
     if(!ver)return;
     var h=ver.cab+'<div style="position:absolute;left:0;top:111px;width:2000px;text-align:center;font-size:40px;font-weight:700;line-height:64px">Cuerpo técnico'+(ver.rol?' · '+ROLES[ver.rol][0]:'')+'</div>'
       +'<div class="go" data-x="1" style="position:absolute;left:1668px;top:22px;width:220px;height:67px;line-height:67px;border-radius:6px;background:linear-gradient(90deg,'+AZUL+');text-align:center;font-size:32px;font-weight:700;z-index:2">ATRÁS ◂</div>';
-    h+=ver.rol?POOL[ver.rol].map(function(n,i){return candidato(ver.rol,n,i)}).join(''):Object.keys(ROLES).map(puesto).join('');
+    h+=ver.rol?POOL[ver.rol].map(function(n,i){return candidato(ver.rol,n,i)}).join(''):cifras()+Object.keys(ROLES).map(puesto).join('');
     ver.el.innerHTML=h+(ver.sel!=null?confirma():'')+(ver.msg?'<div style="position:absolute;left:0;top:885px;width:2000px;text-align:center;font-size:26px;font-weight:700">'+ver.msg+'</div>':'');
     window.MONEYSET&&MONEYSET();
   }
