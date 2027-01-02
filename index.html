@@ -14,7 +14,7 @@
 <script>(function(){var F=[],E=[];function ver(){var t=(F.length?'No se han podido cargar: '+F.join(', ')+'. Deben estar en la misma carpeta que este archivo. ':'')+(E.length?'Detalle: '+E.join(' | '):'');if(!t||!document.body)return;var d=document.getElementById('diag');if(!d){d=document.createElement('div');d.id='diag';d.style.cssText='position:fixed;left:0;right:0;top:0;z-index:99999;background:#7a0d1c;color:#fff;font:14px sans-serif;padding:10px;max-height:45%;overflow:auto';d.onclick=function(){d.remove()};document.body.appendChild(d)}d.textContent=t+' (toca para cerrar)'}
 window.FALTA=function(n){F.push(n);ver()};window.addEventListener('error',function(e){/* sin línea por web = script ajeno al juego (extensión o bloqueador del navegador) */if(e.message==='Script error.'&&!e.lineno&&location.protocol!='file:')return;if(E.length<4){E.push((e.message||'error')+(e.lineno?' (línea '+e.lineno+')':''));ver()}});window.addEventListener('DOMContentLoaded',ver)})();</script>
 <script src="js/banderas.js" onerror="FALTA('banderas.js')"></script>
-<script src="js/aspecto.js?v=3"></script>
+<script src="js/aspecto.js?v=4"></script>
 <script src="js/clima.js?v=5"></script>
 <script src="js/editor_datos.js?v=2" onerror="FALTA('editor_datos.js')"></script>
 <script>
