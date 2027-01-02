@@ -399,24 +399,20 @@ html,body{width:100%;height:100%;height:100dvh;background:radial-gradient(ellips
   <div class="abs" style="left:0;top:111px;width:2000px;height:64px;line-height:64px;text-align:center;font-size:37px;font-weight:700;pointer-events:none">Gestión del Equipo</div>
   <div id="gchips"></div>
   <div class="abs" style="right:0;top:111px;width:0;height:0;border-top:36px solid #b8862b;border-left:32px solid transparent"></div>
-  <svg class="abs" style="left:0;top:0;pointer-events:none" width="2000" height="924" viewBox="0 0 2000 924">
-    <defs><clipPath id="pc"><path d="M300 218H1030L1122 800H178Z"/></clipPath></defs>
-    <g clip-path="url(#pc)"><rect x="170" y="215" width="960" height="590" fill="#1c7f27"/>
-      <rect x="170" y="305" width="960" height="95" fill="#237f2c"/><rect x="170" y="490" width="960" height="95" fill="#237f2c"/><rect x="170" y="680" width="960" height="95" fill="#237f2c"/></g>
-    <path d="M178 800L1122 800L1122 806L178 806Z" fill="#6b4a12"/>
-    <g fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="5">
-      <path d="M303 222H1005L1090 760H225Z"/>
-      <path d="M420 582H880L890 757H410Z"/><path d="M535 683H767V757H535Z"/>
-      <path d="M540 582C560 520 740 520 762 582"/>
-      <path d="M493 222C520 335 780 335 808 222"/></g>
-  </svg>
+  <svg class="abs" style="left:0;top:0;pointer-events:none" width="2000" height="924" viewBox="0 0 2000 924"><rect x="40" y="190" width="1200" height="620" fill="#1c7f27"/><rect x="40" y="190" width="1200" height="62" fill="#237f2c"/><rect x="40" y="314" width="1200" height="62" fill="#237f2c"/><rect x="40" y="438" width="1200" height="62" fill="#237f2c"/><rect x="40" y="562" width="1200" height="62" fill="#237f2c"/><rect x="40" y="686" width="1200" height="62" fill="#237f2c"/><g fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="5"><rect x="60" y="205" width="1160" height="590"/><path d="M60 500H1220"/><circle cx="640" cy="500" r="90"/><path d="M420 205v130h440v-130M420 795v-130h440v130"/></g></svg>
   <div id="pcards" class="abs" style="left:0;top:0;z-index:3"></div>
   <div id="tokens"></div>
-  <div id="resbox" class="abs" style="left:1695px;top:548px;width:262px;height:346px;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:#6d6d88 transparent;z-index:2"></div>
-  <div class="abs" style="left:1302px;top:508px;width:379px;height:386px;background:#a6a6b9"></div>
-  <div class="abs" style="left:1302px;top:508px;width:379px;height:40px;background:#dcdce4;text-align:center;line-height:40px;font-size:29px;font-weight:700;color:#1c1c40">SUPLENTES</div>
-  <div class="abs" style="left:1695px;top:508px;width:262px;height:386px;background:#a6a6b9"></div>
-  <div class="abs" style="left:1695px;top:508px;width:262px;height:40px;background:#dcdce4;text-align:center;line-height:40px;font-size:29px;font-weight:700;color:#1c1c40">RESERVAS</div>
+  <div id="resbox" class="abs" style="left:1665px;top:510px;width:295px;height:390px;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:#6d6d88 transparent;z-index:2"></div>
+  <div class="abs" style="left:1265px;top:465px;width:385px;height:435px;background:#a6a6b9"></div>
+  <div class="abs gph" style="left:1265px;top:465px;width:385px">SUPLENTES</div>
+  <div class="abs" style="left:1665px;top:465px;width:295px;height:435px;background:#a6a6b9"></div>
+  <div class="abs gph" style="left:1665px;top:465px;width:295px">RESERVAS</div>
+  <div class="abs" style="left:1265px;top:190px;width:385px;height:260px;background:#e6e6eb"></div>
+  <div class="abs gph" style="left:1265px;top:190px;height:68px;line-height:72px;width:385px">FUERZA DEL EQUIPO <b id="gfT"></b></div>
+  <div id="gfB" class="abs" style="left:1265px;top:266px;width:385px"></div>
+  <div class="abs" style="left:1665px;top:190px;width:295px;height:260px;background:#e6e6eb"></div>
+  <div class="abs gph" style="left:1665px;top:190px;height:68px;line-height:72px;width:295px">ALINEACIONES</div>
+  <div id="gfA" class="abs" style="left:1665px;top:262px;width:295px"></div>
   <div class="abs go" style="left:310px;top:825px;width:80px;height:63px;background:#14307a;border-radius:4px 0 0 4px"><i class="abs" style="left:32px;top:20px;border-right:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent"></i></div>
   <div class="abs" style="left:390px;top:835px;width:245px;height:44px;background:#e8e8ee;text-align:center;line-height:44px;font-size:29px;font-weight:700;color:#1c1c40">3-5-2</div>
   <div class="abs go" style="left:636px;top:825px;width:79px;height:63px;background:#14307a;border-radius:0 4px 4px 0"><i class="abs" style="left:30px;top:20px;border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent"></i></div>
@@ -4060,9 +4056,9 @@ var BC=function(p){return p=='PO'?'#f0a840':/^(LI|LD|DF)$/.test(p)?'#f0d870':/^(
 var TKS=[];
 window.APE=function(n){var w=String(n).replace(/^[A-Z]\.\s+/,'').split(' ');var k=w.length-1,r=w[k];while(k>0&&/^(el|al|de|da|do|dos|del|di|van|von|der|den|la|le|ben|bin|ibn|le|y)$/i.test(w[k-1]))r=w[--k]+' '+r;while(k>0&&/^[a-zà-ÿ]/.test(w[k-1])){r=w[--k]+' '+r}return r};
 function tk(x,y,p,n,nm,small,cap,pl){var t=document.createElement('div');t.className='tk';t._p=pl;t.style.left=x+'px';t.style.top=y+'px';
- t.innerHTML='<div class="c">'+n+'</div><div class="b'+(p.length>2?' l3':'')+'" style="left:43px;top:-17px;background:'+BC(p)+'">'+p+'</div><div class="g"></div><div class="n'+(small?' s':'')+'">'+nm+'</div>'+(cap?'<div class="cp">C</div>':'');
+ t.innerHTML='<div class="c">'+n+'</div><div class="b'+(p.length>2?' l3':'')+'" style="background:'+BC(p)+'">'+p+'</div><div class="g"></div><div class="n'+(small?' s':'')+'">'+nm+'</div>'+(cap?'<div class="cp">C</div>':'');
  TKS.push(t);document.getElementById('tokens').appendChild(t);window.TKFACES&&TKFACES()}
-window.TKFACES=function(){if(!window.PFACE)return;TKS.forEach(function(t){var o=t.querySelector('.fc');if(!t._p){return}if(o)o.remove();t.classList.add('hf');t.insertAdjacentHTML('afterbegin','<div class="fc">'+PFACE(t._p,62,'left:-6px;top:-3px')+'</div>')})};
+window.TKFACES=function(){if(!window.PFACE)return;TKS.forEach(function(t){var o=t.querySelector('.fc');if(!t._p){return}if(o)o.remove();t.classList.add('hf');t.insertAdjacentHTML('afterbegin','<div class="fc">'+PFACE(t._p,82,'left:0;top:0')+'</div>')})};
 [[533,268,'DC',81,'Ribeiro'],[783,268,'DC',81,'Santos'],[314,439,'EI',82,'Augusto'],[525,415,'MCO',82,'Amaral'],[792,415,'MCO',82,'Luís'],[988,439,'ED',78,'Gomes'],[651,482,'MCD',74,'Castanheira',1],[443,631,'LI',82,'da Silva'],[651,630,'DF',79,'Carlos',0,1],[859,631,'DF',84,'Goncalves',1],[651,746,'PO',73,'Faye Ly'],
 [1360,605,'LD',74,'Viegas'],[1491,605,'MCD',73,'António'],[1623,605,'DC',75,'Rocha'],[1360,713,'MCO',68,'Sousa'],[1491,713,'MCD',71,'Moreira'],[1623,713,'DF',70,'Pereira'],[1360,821,'PO',69,'Barreto'],[1491,821,'DF',65,'Nogueira'],[1623,821,'LI',70,'Nunes'],[1757,605,'MCO',81,'Sousa']].forEach(function(a){tk.apply(null,a)});
 (function(){var rb=document.getElementById('resbox'),r=document.querySelectorAll('#tokens .tk');var t=r[r.length-1];t.style.left='62px';t.style.top='57px';rb.appendChild(t)})();
@@ -4092,7 +4088,7 @@ function card(i,x){var p=SQ[i],v=p[6],gk=p[4]=='PO',a=gk?['VEL','PAS','-','DEF',
 function renderSel(){document.querySelectorAll('.tk .n').forEach(function(n){n.classList.remove('h0','h1')});
  sel.forEach(function(e,k){e.t.querySelector('.n').classList.add('h'+k)});
  var h='';sel.forEach(function(e,k){h+=card(e.i,[1302,1568][k])});
- if(sel.length==2)h+='<div onclick="swapSel()" style="cursor:pointer;position:absolute;left:1536px;top:211px;width:50px;height:50px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#2a8de0" stroke-width="4"><path d="M6 14a12 12 0 0 1 21-5M28 20a12 12 0 0 1-21 5"/></svg></div>';
+ if(sel.length==2)h+='<div onclick="swapSel()" style="cursor:pointer;position:absolute;left:1536px;top:177px;width:50px;height:50px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#2a8de0" stroke-width="4"><path d="M6 14a12 12 0 0 1 21-5M28 20a12 12 0 0 1-21 5"/></svg></div>';
  document.getElementById('pcards').innerHTML=h}
 function swapSel(){if(sel.length<2)return;var a=sel[0].t,b=sel[1].t,l=a.style.left,t=a.style.top,pa=a.parentNode,pb=b.parentNode;if(pa!==pb){pb.appendChild(a);pa.appendChild(b)}a.style.left=b.style.left;a.style.top=b.style.top;b.style.left=l;b.style.top=t;GSTATS();window.AUTOSAVE&&AUTOSAVE()}
 function pick(i,t){var k=sel.findIndex(function(e){return e.t===t});
@@ -6729,7 +6725,7 @@ function normalize(info,cur){
 }
 function stateFor(info){var st=normalize(info,ROLES[info.name]);ROLES[info.name]=st;return st}
 // lanzadores de un equipo para el partido: los de Roles; sin ellos, los de por defecto
-window.LANZADORES=function(name,sq){var st=normalize({name:name,sq:sq},ROLES[name]?JSON.parse(JSON.stringify(ROLES[name])):null);return {pen:st.pen,fk:st.fk,ck:st.ck,takers:st.takers}};
+window.LANZADORES=function(name,sq){var st=normalize({name:name,sq:sq},ROLES[name]?JSON.parse(JSON.stringify(ROLES[name])):null);return {cap:st.cap,pen:st.pen,fk:st.fk,ck:st.ck,takers:st.takers}};
 function getCtx(){var info=teamInfo(),st=stateFor(info);return {info:info,state:st}}
 function saveRoles(){
  try{localStorage.setItem('cm_roles',JSON.stringify(ROLES))}catch(e){}
@@ -8681,5 +8677,107 @@ fichas();
 <script>/* la tarjeta de cada club sale de su once titular ya definitivo */
 [1,2,3].forEach(function(d){(PVD[d]||[]).forEach(function(t){var S=window.SQUADS&&SQUADS[t[0]];if(!S)return;var v=teamStats(S.sq);t[2]=v[0];t[3]=v[1];t[4]=v[2];t[5]=STR((v[0]+v[1]+v[2])/3)})});</script>
 <script src="js/interfaz.js?v=1"></script>
+<script>
+/* Gestión del equipo: campo plano, tarjetas de suplentes, fuerza y alineaciones guardadas.
+   Las fichas conservan su left/top lógico (formaciones, guardado); aquí solo se desplazan con margin. */
+(function(){
+ var st=document.createElement('style');st.textContent=
+ '.gph{height:45px;line-height:45px;background:#e6e6eb;color:#25266e;font-size:27px;font-weight:700;text-align:center}'
+ +'.tk.hf .fc{width:78px;height:74px;border:0;border-radius:0;background:none;overflow:visible}'
+ +'.tk.hf .b,.tk.hf .b.l3{left:100px;top:6px;width:40px;height:24px;line-height:22px;border-radius:3px;border:0}'
+ +'.tk.hf .c{left:100px;top:33px;width:40px;height:32px;line-height:32px;border:0;border-radius:3px;background:#fff;color:#25266e;font-size:24px}'
+ +'.tk .n{font-size:23px;white-space:nowrap;line-height:25px;margin-top:0}.tk .n.s{font-size:18px}'
+ +'.tk .ene{position:static!important;display:block;margin:1px 14px 0;height:6px!important}'
+ +'.tk .cp{left:-6px;top:4px;width:26px;height:auto;line-height:21px;padding:1px 0;font-size:17px;white-space:normal;z-index:3}'
+ +'.tk.hf .wn{left:-8px;top:50px}.tk.hf .wn.ok{left:-2px;top:52px}.tk.hf .injb{right:auto!important;left:-8px!important;top:-8px!important}'
+ +'.tk.bn::before{content:"";position:absolute;left:1px;top:-4px;width:118px;height:121px;background:#4a4a88;border-radius:3px;z-index:-1}'
+ +'.tk.bn.rs::before{left:-8px;width:136px}.tk.bn .fc{transform:scale(.76);transform-origin:50% 100%}'
+ +'.tk.hf.bn .b{left:3px;top:0;width:30px;height:19px;line-height:19px;font-size:13px}.tk.hf.bn .c{left:88px;top:0;width:29px;height:25px;line-height:25px;font-size:19px}'
+ +'.tk.bn .cp{top:24px;left:2px;width:22px;line-height:18px;font-size:14px;min-width:0}.tk.hf.bn .injb{left:90px!important;top:30px!important}'
+ +'.gpl{position:absolute;top:820px;width:291px;height:80px;background:#25266e;border-radius:3px;text-align:center;font-weight:700;color:#fff}'
+ +'#gestion .gfl{left:949px!important;top:820px!important;width:58px!important;height:80px!important;border-radius:3px!important;z-index:2}#gestion .gfr{left:1182px!important;top:820px!important;width:58px!important;height:80px!important;border-radius:3px!important;z-index:2}'
+ +'#gestion .gfl i{left:18px!important;top:29px!important}#gestion .gfr i{left:22px!important;top:29px!important}'
+ +'#gestion .gfn{left:1010px!important;top:854px!important;width:169px!important;height:38px!important;line-height:38px!important;background:none!important;color:#fff!important;z-index:2}'
+ +'.sfi{position:absolute;top:190px;height:260px;background:#e6e6eb;color:#1c1c40;font-weight:700;overflow:hidden}';
+ document.head.appendChild(st);
+ function $(i){return document.getElementById(i)}
+ /* en el campo, separa las fichas que se pisarían (caja de 150x110); el portero no se mueve */
+ function separa(P){for(var v=0;v<60;v++){var m=false;for(var i=0;i<P.length;i++)for(var j=i+1;j<P.length;j++){
+     var a=P[i],b=P[j],ox=150-Math.abs(a.L-b.L),oy=110-Math.abs(a.T-b.T);if(ox<=0||oy<=0)continue;m=true;
+     var k=ox/150<oy/110?'L':'T',o=(k=='L'?ox:oy)+1,d=a[k]<b[k]||(a[k]==b[k]&&i<j)?-1:1;
+     if(a.fijo)b[k]-=d*o;else if(b.fijo)a[k]+=d*o;else{a[k]+=d*o/2;b[k]-=d*o/2}}
+   P.forEach(function(p){p.L=Math.max(55,Math.min(1090,p.L));p.T=Math.max(194,Math.min(698,p.T))});if(!m)break}}
+ function lay(){var rb=$('resbox'),campo=[],sub=[],res=[];
+   (window.TKS||[]).forEach(function(t){var o={t:t,x:parseFloat(t.style.left),y:parseFloat(t.style.top)};
+     if(t.parentNode===rb)res.push(o);else if(o.x>=1300)sub.push(o);else{o.L=(o.x-651)*1.5+580;o.T=196+(o.y-250);o.fijo=o.y>=700;campo.push(o)}});
+   separa(campo);
+   /* banquillo: por orden, en rejilla, sin depender de las coordenadas de cada formación */
+   var orden=function(a,b){return a.y-b.y||a.x-b.x};
+   sub.sort(orden).forEach(function(o,i){o.L=1270+(i%3)*125;o.T=518+Math.floor(i/3)*125});
+   res.sort(orden).forEach(function(o,i){o.L=16+(i%2)*142;o.T=8+Math.floor(i/2)*127});
+   campo.concat(sub,res).forEach(function(o){var t=o.t,enR=t.parentNode===rb,banco=enR||o.x>=1300;
+     t.style.marginLeft=(o.L-(o.x-60))+'px';t.style.marginTop=(o.T-(o.y-30))+'px';
+     t.classList.toggle('bn',banco);t.classList.toggle('rs',enR)})}
+ function roles(){var C=window.CURCFG;if(!C||!window.CTEAM||!window.LANZADORES||!window.TKS)return;var r=LANZADORES(CTEAM[0],C.sq);
+   TKS.forEach(function(t,n){var p=SQ[IDS[n]],o=t.querySelector('.cp');if(o)o.remove();if(!p)return;
+     var l=[['cap','C'],['pen','P'],['fk','F'],['ck','E']].filter(function(k){return r[k[0]]===p[3]});
+     if(l.length){var d=document.createElement('div');d.className='cp';d.textContent=l.map(function(k){return k[1]}).join(' ');d.title=l.map(function(k){return {C:'Capitán',P:'Penaltis',F:'Tiros libres',E:'Córners'}[k[1]]}).join(', ');t.appendChild(d)}})}
+ function fuerza(){var c=document.querySelectorAll('#home .card')[1];if(!c||!$('gfB'))return;
+   var v=[].slice.call(c.querySelectorAll('.stat b'),0,3).map(function(b){return +b.textContent||0});
+   $('gfT').textContent=Math.round((v[0]+v[1]+v[2])/3);$('gfT').style.cssText='background:#ffd54a;color:#111;padding:2px 10px;margin-left:10px';
+   $('gfB').innerHTML=['Defensa','Medio','Ataque'].map(function(n,i){return '<div style="display:flex;align-items:center;gap:14px;padding:0 20px;height:56px;color:#1c1c40;font-size:27px;font-weight:700"><span style="width:105px">'+n+'</span><span style="flex:1;height:10px;background:#c5c5d0"><i style="display:block;height:100%;width:'+Math.min(100,v[i])+'%;background:#25266e"></i></span><span>'+v[i]+'</span></div>'}).join('')}
+ /* dos alineaciones guardadas por partida y equipo */
+ function key(){return (window.CURSLOT==null?'':CURSLOT)+'|'+(window.CTEAM&&CTEAM[0])}
+ function todo(){try{return JSON.parse(localStorage.getItem('cm_alin')||'{}')}catch(e){return {}}}
+ function alin(){if(!$('gfA'))return;var a=todo()[key()]||[];
+   $('gfA').innerHTML=['Titular','Equipo B'].map(function(n,i){var b='flex:1;height:44px;line-height:44px;text-align:center;font-size:22px;font-weight:700;border-radius:3px;cursor:pointer;';
+     return '<div style="padding:0 14px;height:92px;color:#1c1c40"><div style="font-size:25px;font-weight:700;line-height:40px">'+n+' <small style="font-size:19px;font-weight:400">'+(a[i]?a[i].f:'vacía')+'</small></div><div style="display:flex;gap:10px"><div class="go" data-g="'+i+'" style="'+b+'background:#25266e;color:#fff">GUARDAR</div><div class="go" data-u="'+i+'" style="'+b+'background:'+(a[i]?'#25266e;color:#fff':'#b9b9c6;color:#555')+'">USAR</div></div></div>'}).join('')}
+ function nombre(t){var p=SQ[IDS[TKS.indexOf(t)]];return p&&p[3]}
+ function donde(t){return [t.style.left,t.style.top,t.parentNode.id]}
+ function guarda(i){if(!window.CURCFG||!window.CTEAM)return;var d=todo(),a=d[key()]||[];
+   a[i]={f:CURCFG.f,l:TKS.filter(function(t){return t.parentNode.id=='tokens'}).map(function(t){return donde(t).concat(nombre(t))})};
+   d[key()]=a;try{localStorage.setItem('cm_alin',JSON.stringify(d))}catch(e){}alin()}
+ function usa(i){var q=(todo()[key()]||[])[i];if(!q)return;if(q.f!==CURCFG.f)GFORM(q.f);
+   q.l.forEach(function(l){var t=TKS.filter(function(t){return nombre(t)===l[3]})[0];if(!t)return;
+     var o=TKS.filter(function(t){var d=donde(t);return d[0]===l[0]&&d[1]===l[1]&&d[2]===l[2]})[0];if(!o||o===t)return;
+     var a=donde(t);t.style.left=l[0];t.style.top=l[1];$(l[2]).appendChild(t);o.style.left=a[0];o.style.top=a[1];$(a[2]).appendChild(o)});
+   GSTATS();window.AUTOSAVE&&AUTOSAVE()}
+ $('gfA').addEventListener('click',function(e){var d=e.target.dataset;if(d.g!=null)guarda(+d.g);else if(d.u!=null)usa(+d.u)});
+ function todoPinta(){lay();roles();fuerza();alin();planes();if(window.sel&&sel.length)renderSel()}
+ /* ficha del jugador marcado: ocupa el hueco de Fuerza del equipo */
+ function ficha(i){var p=SQ[i],v=p[6],gk=p[4]=='PO',e=ENERG(p[3]),q1=p[10]||p[4],q2=p[9]&&p[9]!=q1?p[9]:'';
+   var chip=function(q){return '<span style="background:'+BC(q)+';min-width:46px;border-radius:3px;font-size:'+(q2?17:19)+'px;line-height:'+(q2?23:28)+'px">'+q+'</span>'};
+   var dato=function(t,val,w){return '<div style="width:'+w+'px;text-align:center"><div style="font-size:15px;color:#6a6a8a;line-height:22px">'+t+'</div><div style="height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:25px">'+val+'</div></div>'};
+   var at=(gk?[['VEL',0],['PAS',1],['DEF',5],['RES',4]]:[['VEL',0],['PAS',1],['DISP',2],['ENT',3],['RES',4]]).map(function(a){return [a[0],v[a[1]],'#25266e',UP[i]&&UP[i][a[0]]?'#0a8a2a':DN[i]&&DN[i][a[0]]?'#d22':'#1c1c40']});
+   at.push(['ENE',e,e>=75?'#2fb45f':e>=50?'#d9a800':'#d22','#1c1c40']);
+   return '<div class="sfi" style="left:1265px;width:385px"><div style="height:46px;line-height:46px;text-align:center;font-size:27px;white-space:nowrap;background:#25266e;color:#fff">'+p[3]+(window.INDIV&&INDIV.marca?INDIV.marca(p):'')+'</div>'
+    +'<div style="display:flex;align-items:center;padding:0 8px;height:98px;border-bottom:2px solid #c5c5d0">'
+    +'<div style="position:relative;width:74px;height:74px">'+PFACE(p,74,'left:0;top:2px')+'</div>'
+    +'<div style="flex:1;display:flex;justify-content:space-around">'+dato('POS',chip(q1)+(q2?chip(q2):''),54)+dato('EDAD',AGE[i]||'-',50)+dato('Nº',p[0],40)+dato('PAÍS',fl(p[1],32),46)+'</div>'
+    +'<div style="width:50px;height:50px;line-height:50px;text-align:center;background:#ffd54a;border-radius:3px;font-size:29px;color:#111">'+p[8]+'</div></div>'
+    +'<div style="display:flex;flex-wrap:wrap;padding:8px 6px 0">'+at.map(function(a){return '<div style="width:33.33%;padding:0 8px;box-sizing:border-box;height:50px"><div style="display:flex;justify-content:space-between;font-size:21px;line-height:30px"><span>'+a[0]+'</span><span style="color:'+a[3]+'">'+a[1]+'</span></div><div style="height:6px;background:#c5c5d0"><i style="display:block;height:100%;width:'+Math.min(100,+a[1]||0)+'%;background:'+a[2]+'"></i></div></div>'}).join('')+'</div></div>'}
+ window.renderSel=function(){document.querySelectorAll('.tk .n').forEach(function(n){n.classList.remove('h0','h1')});
+   sel.forEach(function(e){e.t.querySelector('.n').classList.add('h0')});
+   $('pcards').innerHTML=sel.length?ficha(sel[0].i):''};
+ /* solo uno marcado: tocar otro lo cambia; para mover se arrastra */
+ window.pick=function(i,t){sel=sel.length&&sel[0].t===t?[]:[{i:i,t:t}];renderSel()};
+ /* mentalidad, presión, estilo y formación en cuatro tarjetas bajo el campo */
+ var OPC=[['mentV','MENTALIDAD'],['presV','PRESIÓN'],['estiV','ESTILO']];
+ function opciones(k){return [].map.call(document.querySelectorAll('#sjM .sj-f[data-k="'+k+'"]>*'),function(o){return o.textContent})}
+ function planes(){OPC.forEach(function(o){var e=$('gp_'+o[0]);if(e)e.textContent=$(o[0]).textContent})}
+ (function(){var G=$('gestion'),h='';
+   var flecha=function(k,d,x){return '<div class="go" data-k="'+k+'" data-d="'+d+'" style="position:absolute;'+x+':0;top:0;width:58px;height:80px;line-height:80px;text-align:center;font-size:24px;background:#14307a;border-radius:3px;z-index:2">'+(d<0?'◀':'▶')+'</div>'};
+   OPC.concat([['f','FORMACIÓN']]).forEach(function(o,n){h+='<div class="gpl" style="left:'+(40+n*303)+'px"><div style="font-size:18px;color:#b9bce8;line-height:24px;margin-top:10px">'+o[1]+'</div>'
+     +(o[0]=='f'?'':'<div id="gp_'+o[0]+'" style="font-size:29px;line-height:38px"></div>'+flecha(o[0],-1,'left')+flecha(o[0],1,'right'))+'</div>'});
+   G.insertAdjacentHTML('beforeend','<div id="gpls">'+h+'</div>');
+   $('sjBtn').style.display='none';
+   var q=function(x){return G.querySelector(x)};
+   q('.go[style*="left:310px"]').classList.add('gfl');q('.go[style*="left:636px"]').classList.add('gfr');q('[style*="top:835px"][style*="width:245px"]').classList.add('gfn');
+   $('gpls').addEventListener('click',function(e){var d=e.target.dataset;if(!d.k)return;var l=opciones(d.k),n=(l.indexOf($(d.k).textContent)+ +d.d+l.length)%l.length;$(d.k).textContent=l[n];planes();window.AUTOSAVE&&AUTOSAVE()})})();
+ var g=window.GSTATS;window.GSTATS=function(){var r=g.apply(this,arguments);todoPinta();return r};
+ var en=window.ENTER&&ENTER.gestion;if(window.ENTER)ENTER.gestion=function(n){sel=[];renderSel();GSTATS();en&&en(n)};
+ todoPinta();
+})();
+</script>
 </body>
 </html>
