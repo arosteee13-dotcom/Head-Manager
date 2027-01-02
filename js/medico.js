@@ -49,7 +49,7 @@
 /* Cuerpo técnico: 4 puestos, sin sueldos; se ficha con un pago único del presupuesto del club */
 (function(){
   var ROLES={ent:['2º entrenador','Los jóvenes progresan antes y te sugiere el once'],
-    ana:['Analista','Ves la valoración del rival antes del partido'],
+    ana:['Analista','Destapa GRL y atributos de los mejores del próximo rival'],
     oje:['Ojeador','Potencial y atributos más exactos'],
     fis:['Fisio','Menos lesiones y bajas más cortas']};
   /* cada técnico: estrellas de sus tres atributos (con medias) y su precio fijo */
