@@ -8211,7 +8211,7 @@ window.fichajeDatos=function(club,p){
 (function(){
  var stage=document.getElementById('home').parentNode;
  function mios(){var T=window.TEMP||{};return T.mine||(T.hon&&window.CTEAM&&T.hon[CTEAM[0]])||{}}
- window.GANA=function(n,k){if(!window.TEMP||!window.CTEAM||n!==CTEAM[0])return;if(!TEMP.mine)TEMP.mine=Object.assign({},mios());TEMP.mine[k]=(TEMP.mine[k]||0)+1};
+ window.GANA=function(n,k){if(!window.TEMP||!window.CTEAM||n!==CTEAM[0])return;if(!TEMP.mine)TEMP.mine=Object.assign({},mios());TEMP.mine[k]=(TEMP.mine[k]||0)+1;var h=TEMP.temps||(TEMP.temps={});(h[k]||(h[k]=[])).push(TEMP.y)};
  function pantalla(id,atras,titulo){var d=document.createElement('div');d.className='scr';d.id=id;d.style.display='none';
   d.style.background='radial-gradient(ellipse 120% 40% at 50% 112%,#242a8e 0,#10125a 70%)';
   d.innerHTML=window.HDR.replace("show('mainmenu')","show('"+atras+"')")+'<div class="abs" style="left:0;top:111px;width:2000px;height:64px;line-height:64px;text-align:center;font-size:37px;font-weight:700;background:#0b0d22">'+titulo+'</div>';
@@ -8239,26 +8239,40 @@ window.fichajeDatos=function(club,p){
  var mus=pantalla('museo','mainmenu','Museo de trofeos');
  function uniq(a){return a.filter(function(x,i){return a.indexOf(x)==i})}
  var GLOBO='<svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="#7fa6ff" stroke-width="2"><circle cx="18" cy="18" r="15"/><ellipse cx="18" cy="18" rx="7" ry="15"/><path d="M3 18h30M5 10h26M5 26h26"/></svg>',FLECHA='<svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l8 8 8-8"/></svg>';
- var ABIERTO=null,BANDA={Portugal:'PT',Inglaterra:'ENG',Europa:'EU'};
- function ic(v,pref){return BANDA[v]?'<span style="display:inline-block;width:40px;height:28px;flex:none">'+fl(BANDA[v],40)+'</span>':pref}
- function desp(id,x,todos,ops,val,cb){
-  var lista=[['',todos]].concat(ops.map(function(o){return [o,o]}));
-  var et=val?ic(val,'')+'<span style="flex:1;white-space:nowrap;overflow:hidden">'+val+'</span>':'<span style="flex:1;white-space:nowrap;overflow:hidden">'+todos+'</span>';
-  return '<div class="abs go" id="'+id+'" data-v="'+(val||'')+'" style="left:'+x+'px;top:196px;width:630px;height:70px;border-radius:10px;border:2px solid #3a4fb0;background:rgba(40,58,130,.55);display:flex;align-items:center;padding:0 22px;box-sizing:border-box;font:700 28px Roboto,sans-serif;color:#fff;gap:16px">'+(val?'':GLOBO)+et+FLECHA+'</div>'+
-   '<div id="'+id+'L" class="abs" style="left:'+x+'px;top:272px;width:630px;max-height:420px;overflow-y:auto;scrollbar-width:none;display:none;border:2px solid #3a4fb0;border-radius:10px;background:#14194f;z-index:20;padding:6px">'+lista.map(function(o){return '<div class="go" data-v="'+o[0]+'" style="height:58px;display:flex;align-items:center;gap:16px;padding:0 16px;border-radius:8px;font:700 26px Roboto,sans-serif;color:#fff;'+((val||'')==o[0]?'background:#3a4fb0':'')+'">'+(o[0]?ic(o[0],''):'<span style="width:40px;flex:none;display:inline-flex;justify-content:center">'+GLOBO.replace('width="36" height="36"','width="28" height="28"')+'</span>')+'<span>'+o[1]+'</span></div>'}).join('')+'</div>'}
- mus.insertAdjacentHTML('beforeend',desp('musP',360,'Todos los países',uniq(MUS.map(function(m){return m[2]}).filter(function(p){return p!='Europa'})),'')+desp('musC',1010,'Todos los continentes',uniq(MUS.map(function(m){return CONT[m[2]]})),'')+'<div id="musN" class="abs" style="left:360px;top:282px;font-size:25px;opacity:.75"></div><div id="musL" class="abs" style="left:360px;top:325px;width:1300px;height:585px;overflow-y:auto;scrollbar-width:none"></div>');
+ mus.insertAdjacentHTML('beforeend','<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="vluz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dbe8ff" stop-opacity=".5"/><stop offset="1" stop-color="#dbe8ff" stop-opacity="0"/></linearGradient><linearGradient id="voro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe35c"/><stop offset="1" stop-color="#e9ae00"/></linearGradient></defs></svg>'
+  +'<div id="musN" class="abs" style="left:100px;right:100px;top:230px;text-align:center;font:700 30px Roboto,sans-serif;color:#fff"></div><div id="musL" class="abs" style="left:60px;right:60px;top:320px;height:520px;display:flex;gap:28px;justify-content:safe center;align-items:center;overflow-x:auto;overflow-y:hidden;scrollbar-width:none"></div>'
+  +'<div id="musZ" class="abs" style="left:0;top:0;right:0;bottom:0;display:none;align-items:center;justify-content:center;gap:60px;background:rgba(2,11,43,.93);z-index:30"></div>');
  function ganados(){var G={},suma=function(o){for(var k in o||{})if(o[k]>(G[k]||0))G[k]=o[k]};
   (window.SLDATA?SLDATA():[]).forEach(function(q){var t=q&&q.prog&&q.prog.tp;if(t)suma(t.mine||(t.hon&&t.hon[q.team]))});
   if(window.CTEAM)suma(mios());return G}
- function museo(){var G=ganados(),L=MUS.filter(function(m){return(!fp||m[2]==fp)&&(!fc||CONT[m[2]]==fc)}),n=L.filter(function(m){return G[m[0]]}).length;
-  mus.querySelector('#musN').textContent=n+' / '+L.length+' trofeos · '+Math.round(n*100/(L.length||1))+'%';
-  mus.querySelector('#musL').innerHTML=uniq(L.map(function(m){return m[2]})).sort(function(a,b){return a.localeCompare(b,'es')}).map(function(g){return '<div style="font-size:30px;font-weight:700;margin:6px 0 12px;display:flex;align-items:center;gap:14px">'+ic(g,'')+g+'</div><div style="display:grid;grid-template-columns:repeat(5,244px);gap:20px;margin-bottom:22px">'+L.filter(function(m){return m[2]==g}).map(function(m){var v=G[m[0]]||0;
-    return '<div style="position:relative;height:292px;box-sizing:border-box;border:2px solid '+(v?'#f7d400':'#3a4fb0')+';border-radius:14px;background:rgba(58,79,176,.18);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:14px 10px;text-align:center">'+(v?'<span style="position:absolute;right:12px;top:8px;font-size:28px;font-weight:800;color:#f7d400">×'+v+'</span>':'')+'<svg width="100" height="200" viewBox="0 0 200 440" style="'+(v?'':'filter:grayscale(1);opacity:.35')+'"><use href="#'+(SYM[m[0]]||'t-'+m[0])+'"/></svg><div style="height:56px;display:flex;align-items:center;justify-content:center;font-size:23px;font-weight:700;line-height:26px;opacity:'+(v?1:.6)+'">'+m[1]+'</div></div>'}).join('')+'</div>'}).join('')}
- function abre(id){var L=mus.querySelector('#'+id+'L');ABIERTO=(ABIERTO===id)?null:id;['musP','musC'].forEach(function(k){mus.querySelector('#'+k+'L').style.display=(ABIERTO===k)?'block':'none'})}
- function elige(id,v){var b=mus.querySelector('#'+id),todos=id=='musP'?'Todos los países':'Todos los continentes';fp=id=='musP'?v:fp;fc=id=='musC'?v:fc;
-  b.innerHTML=(v?ic(v,''):GLOBO)+'<span style="flex:1;white-space:nowrap;overflow:hidden">'+(v||todos)+'</span>'+FLECHA;b.dataset.v=v;ABIERTO=null;['musP','musC'].forEach(function(k){mus.querySelector('#'+k+'L').style.display='none'});museo()}
- ['musP','musC'].forEach(function(id){mus.querySelector('#'+id).onclick=function(){abre(id)};
-  mus.querySelector('#'+id+'L').onclick=function(e){var o=e.target.closest('[data-v]');if(o)elige(id,o.dataset.v)}});
+ var PIND={bal:'Balón de Oro',bota:'Bota de Oro',boy:'Golden Boy',yas:'Trofeo Yashin',puskas:'Premio Puskás'};
+ function historico(){var T={},I={};
+  function lee(t,equipo){if(!t)return;for(var k in t.temps||{})if(t.temps[k].length>(T[k]||[]).length)T[k]=t.temps[k];
+   (t.ind||[]).forEach(function(x){for(var k in PIND)[].concat(x[k]||[]).forEach(function(w){if(!w||w.t!==equipo)return;var id=k+'|'+w.n,o=I[id]||(I[id]={id:id,k:k,n:w.n,t:[]});if(o.t.indexOf(x.y)<0)o.t.push(x.y)})})}
+  (window.SLDATA?SLDATA():[]).forEach(function(q){lee(q&&q.prog&&q.prog.tp,q&&q.team)});
+  if(window.CTEAM)lee(window.TEMP,CTEAM[0]);
+  return {temps:T,ind:Object.keys(PIND).reduce(function(a,k){return a.concat(Object.keys(I).filter(function(i){return I[i].k===k}).map(function(i){return I[i]}))},[])}}
+ function temporada(y){return (2025+y)+'/'+String(26+y).slice(-2)}
+ function balon(){var h='',i,j,a,pt;for(i=-3;i<=3;i++)for(j=-3;j<=3;j++){pt=[0,1,2,3,4,5].map(function(q){a=Math.PI/3*q;return (200+i*45+30*Math.cos(a)).toFixed(1)+','+(145+j*52+(i&1)*26+30*Math.sin(a)).toFixed(1)});h+='<path d="M'+pt.join(' ')+'Z" fill="'+(((i+j*2)&3)===0?'#e3a800':((i+j)&1)?'#ffd200':'#ffdf3a')+'" stroke="#b98200" stroke-width="3"/>'}
+  return '<path d="M168 240H232L246 264H154Z" fill="url(#voro)" stroke="#1a1a2e" stroke-width="4"/><clipPath id="vbal"><circle cx="200" cy="145" r="103"/></clipPath><circle cx="200" cy="145" r="103" fill="url(#voro)"/><g clip-path="url(#vbal)">'+h+'<circle cx="165" cy="105" r="70" fill="#fff" opacity=".16"/></g><circle cx="200" cy="145" r="103" fill="none" stroke="#1a1a2e" stroke-width="5"/>'}
+ // vitrina de cristal con la copa y su nombre en la placa
+ function vitrina(m,w){var t=m[1],j=m[3],k=m[4],f=Math.min(23,196/(t.length*.55)),br=function(x,y,k){return '<path transform="translate('+x+','+y+') scale('+k+')" d="M0,-22 5,-5 22,0 5,5 0,22 -5,5 -22,0 -5,-5Z" fill="#fff"/>'};
+  return '<svg data-id="'+m[0]+'" class="go" width="'+w+'" height="'+Math.round(w*.925)+'" viewBox="0 0 400 370" style="flex:none"><path d="M150 0H250L385 335H15Z" fill="url(#vluz)"/><path d="M52 50H348L372 32H28Z" fill="#9dbdff" opacity=".28"/>'
+   +(k==='bal'?balon():k?TROFEOS.svg(k,220).replace('<svg ','<svg x="90" y="45" ').replace('height="220"','height="222"'):'<use href="#'+(SYM[m[0]]||'t-'+m[0])+'" x="130" y="40" width="140" height="228"/>')+br(140,80,.8)+br(262,130,.7)
+   +'<path d="M90 262H310L322 336H78Z" fill="#24242f" stroke="#101018" stroke-width="3"/><rect x="96" y="265" width="208" height="68" rx="2" fill="url(#voro)" stroke="#8a6500" stroke-width="2"/><g text-anchor="middle" font-family="Roboto,sans-serif" font-weight="800" fill="#1a1a2e"><text x="200" y="'+(j?294:307)+'" font-size="'+f+'">'+t+'</text>'+(j?'<text x="200" y="320" font-size="'+Math.min(19,196/(j.length*.55))+'">'+j+'</text>':'')+'</g>'
+   +'<rect x="28" y="32" width="344" height="314" fill="#aecbff" fill-opacity=".07" stroke="#b9d2ff" stroke-width="3"/><path d="M52 50V320M348 50V320M52 320H348M28 32 52 50M372 32 348 50M28 346 52 320M372 346 348 320" fill="none" stroke="#b9d2ff" stroke-width="2" opacity=".5"/><path d="M40 190 120 50H140L40 225ZM300 300 360 190V225L320 300Z" fill="#fff" opacity=".13"/><path d="M16 346H384V368H16Z" fill="#1c3266" stroke="#3a5aa8" stroke-width="2"/></svg>'}
+ var GAN={},VIT=[];
+ function museo(){GAN=ganados();var H=historico();
+  VIT=MUS.filter(function(m){return GAN[m[0]]}).map(function(m){return {m:m,n:GAN[m[0]],t:H.temps[m[0]]||[]}})
+   .concat(H.ind.map(function(o){return {m:[o.id,PIND[o.k],'',o.n,o.k],n:o.t.length,t:o.t}}));
+  mus.querySelector('#musZ').style.display='none';
+  mus.querySelector('#musN').textContent=VIT.length?'':'Las vitrinas están vacías: gana tu primer título';
+  mus.querySelector('#musL').innerHTML=VIT.map(function(v){return vitrina(v.m,440)}).join('')}
+ var lis=mus.querySelector('#musL'),det=mus.querySelector('#musZ');
+ lis.onwheel=function(e){if(!e.deltaX)lis.scrollLeft+=e.deltaY};
+ lis.onclick=function(e){var o=e.target.closest('[data-id]');if(!o)return;var v=VIT.filter(function(x){return x.m[0]==o.dataset.id})[0],m=v.m,n=v.n;
+  det.innerHTML=vitrina(m,860)+'<div style="background:#e6e6eb;color:#25266e;border-radius:4px;padding:36px 30px;width:440px;text-align:center;font:800 34px Roboto,sans-serif;max-height:600px;overflow-y:auto">'+m[1]+(m[3]?'<br>'+m[3]:'')+'<div style="font-size:110px;line-height:1.2">'+n+'</div>'+(n>1?'veces ganado':'vez ganado')+v.t.slice().sort().map(function(y){return '<div style="background:#fff;margin-top:8px;padding:8px;font-size:28px">Temporada '+temporada(y)+'</div>'}).join('')+'</div>';det.style.display='flex'};
+ det.onclick=function(){det.style.display='none'};
  ENTER.museo=museo;
  var c=[].slice.call(document.querySelectorAll('#hin .card')).filter(function(c){return /Sala de trofeos/.test(c.textContent)})[0];
  if(c){c.classList.add('go');c.onclick=function(){show('sala')}}
