@@ -470,7 +470,7 @@ var ENTER={
  clubscr:function(n){stag(n.querySelectorAll('.pr'),[{opacity:0,translate:'80px 0'},{opacity:1,translate:'0 0'}],35,360,13)},
  leca:function(n){stag(n.querySelectorAll('.pr'),[{opacity:0,translate:'0 30px'},{opacity:1,translate:'0 0'}],35,360,13)},
  gestion:function(n){stag(n.querySelectorAll('.tk'),[{opacity:0,scale:'.2'},{opacity:1,scale:'1'}],40,420,30);stag(n.querySelectorAll('.pcd'),[{opacity:0,translate:'0 40px'},{opacity:1,translate:'0 0'}],80,400,3)},
- slots:function(n){stag(n.querySelectorAll('.slot'),[{opacity:0,translate:'0 50px'},{opacity:1,translate:'0 0'}],90,420,5)},
+ slots:function(n){window.SLPINTA&&SLPINTA();stag(n.querySelectorAll('.slot'),[{opacity:0,translate:'0 50px'},{opacity:1,translate:'0 0'}],90,420,5)},
  leagues:function(n){stag(n.querySelectorAll('.lrow'),[{opacity:0,translate:'0 30px'},{opacity:1,translate:'0 0'}],55,380,10)},
  jobs:function(n){stag(n.querySelectorAll('.jcard'),[{opacity:0,translate:'80px 0',scale:'.92'},{opacity:1,translate:'0 0',scale:'1'}],90,460,5)},
  pick:function(n){stag(n.querySelectorAll('.prow'),[{opacity:0,translate:'-70px 0'},{opacity:1,translate:'0 0'}],40,360,12)},
@@ -1351,22 +1351,31 @@ window.RENDERTRO=function(team,cnt,dest){var T=cnt||TITLES[team]||{},L=ORD.filte
   +'<div class="abs" style="left:196px;top:10px;height:96px;display:flex;align-items:center;font-size:76px;letter-spacing:4px;white-space:nowrap;font-family:\'Avenir Next\',\'Century Gothic\',Montserrat,Arial,sans-serif"><span style="font-weight:400;color:#1d2a8e">HEAD</span><span style="font-weight:800;color:#fff;text-shadow:3px 3px 0 #8a8aa8;margin-left:26px">MANAGER</span></div>'
   +'<div class="abs go" onclick="show(\'mainmenu\')" style="left:1673px;top:22px;width:216px;height:67px;background:linear-gradient(90deg,#14307a,#0a1a4a);border-radius:6px;display:flex;align-items:center;justify-content:center;gap:22px;font-size:32px;font-weight:700;box-shadow:0 3px 0 rgba(0,0,0,.25)">ATRÁS <i style="border-right:20px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent"></i></div>';
  window.HDR=hd;var list=document.createElement('div');d.innerHTML=hd;d.appendChild(list);
- function render(){try{localStorage.setItem('cm_slots',PACK(JSON.stringify(data)))}catch(e){}var o='';var fila=0,libre=data.indexOf(null);data.forEach(function(p,i){if(!p&&i!==libre)return;var top=231+(fila++)*142.6;
-  if(p){o+='<div class="slot abs" style="left:656px;top:'+top+'px;width:688px;height:101px;border-radius:6px;overflow:hidden;box-shadow:0 3px 8px rgba(0,0,0,.4);background:linear-gradient(90deg,#fff 0,#fff 79px,#d6d6da 80px,#ececee 100%)">'
-   +'<div class="go abs" onclick="SL.play('+i+')" style="left:0;top:0;width:1100px;height:101px"></div>'
-   +'<div class="abs" style="left:0;top:0;width:79px;height:101px;display:flex;align-items:center;justify-content:center;pointer-events:none">'+CH+'</div>'
-   +'<div class="abs" style="left:114px;top:12px;font-size:37px;font-weight:700;color:#2a2380;white-space:nowrap;line-height:48px;pointer-events:none">'+p.n+'</div>'
-   +'<div class="abs" style="left:114px;top:63px;font-size:20px;color:#2a2380;white-space:nowrap;pointer-events:none">AÑO '+p.y+' ('+p.t+') &nbsp;| SEMANA '+p.s+'</div>'
-   +'<div class="abs" style="left:480px;top:0;border-top:50px solid '+p.c+';border-left:46px solid transparent;pointer-events:none"></div>'
-   +'<div class="abs go" onclick="SL.exp('+i+')" style="left:525px;top:0;width:83px;height:101px;background:#fff;display:flex;align-items:center;justify-content:center">'+cloud(1)+'</div>'
-   +'<div class="abs go" onclick="SL.del('+i+')" style="left:608px;top:0;width:80px;height:101px;background:#e6e6ea;display:flex;align-items:center;justify-content:center">'+X+'</div></div>'}
-  else{o+='<div class="slot abs" style="left:656px;top:'+top+'px;width:609px;height:101px;border-radius:6px;overflow:hidden;box-shadow:0 3px 8px rgba(0,0,0,.4);background:linear-gradient(90deg,#fff 0,#fff 79px,#d6d6da 80px,#ececee 100%)">'
-   +'<div class="go abs" onclick="SL.new('+i+')" style="left:0;top:0;width:520px;height:101px"></div>'
-   +'<div class="abs" style="left:0;top:0;width:79px;height:101px;display:flex;align-items:center;justify-content:center;background:linear-gradient(90deg,#27408b,#3a2a73);pointer-events:none">'+CHW+'</div>'
-   +'<div class="abs" style="left:114px;top:12px;font-size:37px;font-weight:700;color:#2a2380;white-space:nowrap;line-height:48px;pointer-events:none">Nueva partida</div>'
-   +'<div class="abs" style="left:114px;top:63px;font-size:20px;color:#2a2380;white-space:nowrap;pointer-events:none">RANURA DE GUARDADO '+(i+1)+'</div>'
-   +'<div class="abs go" onclick="SL.imp('+i+')" style="left:525px;top:0;width:84px;height:101px;background:#fff;display:flex;align-items:center;justify-content:center">'+cloud(0)+'</div></div>'}});
+ /* solo=1: repintar sin guardar (al entrar en la pantalla) */
+ function render(solo){if(!solo)try{localStorage.setItem('cm_slots',PACK(JSON.stringify(data)))}catch(e){}
+  var o='<div class="abs" style="left:0;top:111px;width:2000px;height:63px;background:rgba(10,10,30,.82);text-align:center;line-height:63px;font-size:35px;font-weight:700">MIS CARRERAS</div>',usadas=[],libres=[];
+  data.forEach(function(p,i){(p?usadas:libres).push(i)});
+  function boton(fn,t,x,y,w,h,est){return '<div class="go abs" onclick="SL.'+fn+'" style="left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px;line-height:'+h+'px;text-align:center;border-radius:4px;box-sizing:border-box;font-weight:700;'+est+'">'+t+'</div>'}
+  usadas.forEach(function(i,k){var p=data[i],c=p.c||'#25266e',h=c.replace('#',''),claro=h.length==6&&(parseInt(h.slice(0,2),16)*299+parseInt(h.slice(2,4),16)*587+parseInt(h.slice(4),16)*114)/1000>165,t=p.team&&window.FIND&&FIND(p.team),x=85+(k%2)*940,y=202+Math.floor(k/2)*304;
+   o+='<div class="slot abs" data-i="'+i+'" style="left:'+x+'px;top:'+y+'px;width:890px;height:284px;border-radius:6px;background:#e6e6eb;color:#25266e;border-left:14px solid '+c+';box-sizing:border-box;box-shadow:0 4px 10px rgba(0,0,0,.45)">'
+    +'<div class="abs" style="left:30px;top:30px;width:120px;height:120px;display:flex;align-items:center;justify-content:center">'+(t&&window.CR?CR(t,116):'')+'</div>'
+    +'<div class="abs" style="left:180px;top:36px;width:680px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:40px;font-weight:700;line-height:48px">'+p.n+'</div>'
+    +'<div class="abs" style="left:180px;top:92px;font-size:22px;white-space:nowrap">AÑO '+p.y+' · '+p.t+' · '+(+p.s<1?'PRETEMPORADA':'SEMANA '+p.s)+'</div>'
+    +'<div class="abs" style="left:180px;top:124px;font-size:17px;color:#6a6a90;letter-spacing:1px">RANURA '+(i+1)+'</div>'
+    +boton('play('+i+')','CONTINUAR',30,166,830,56,'font-size:26px;background:'+c+';color:'+(claro?'#14142a':'#fff'))
+    +boton('exp('+i+')','EXPORTAR',30,230,405,38,'font-size:19px;border:2px solid #25266e')
+    +boton('del('+i+')','BORRAR',455,230,405,38,'font-size:19px;border:2px solid #b3261e;color:#b3261e')+'</div>'});
+  var y=202+Math.ceil(usadas.length/2)*304+24;
+  if(libres.length)o+='<div class="abs" style="left:85px;top:'+y+'px;font-size:24px;color:#c9c9ff">Ranuras libres</div>';
+  libres.forEach(function(i,k){
+   o+='<div class="slot abs" data-i="'+i+'" style="left:'+(85+k*630)+'px;top:'+(y+50)+'px;width:590px;height:110px;border-radius:6px;background:#1a1f5c;box-shadow:0 4px 10px rgba(0,0,0,.4)">'
+    +'<div class="go abs" onclick="SL.new('+i+')" style="left:0;top:0;width:480px;height:110px"></div>'
+    +'<div class="abs" style="left:26px;top:20px;font-size:60px;line-height:66px;color:#ffd54a;pointer-events:none">+</div>'
+    +'<div class="abs" style="left:110px;top:24px;font-size:28px;font-weight:700;white-space:nowrap;pointer-events:none">Nueva partida</div>'
+    +'<div class="abs" style="left:110px;top:64px;font-size:18px;color:#c9c9ff;pointer-events:none">Ranura '+(i+1)+'</div>'
+    +'<div class="abs go" title="Importar partida" onclick="SL.imp('+i+')" style="left:480px;top:18px;width:92px;height:74px;border-radius:6px;background:#fff;display:flex;align-items:center;justify-content:center">'+cloud(0)+'</div></div>'});
   list.innerHTML=o}
+ window.SLPINTA=function(){render(1)};
  render();stage.appendChild(d);
  /* confirmación de borrado */
  var ov=document.createElement('div');ov.style.cssText='position:absolute;left:0;top:0;width:2000px;height:924px;background:rgba(0,0,10,.6);display:none;z-index:60';
@@ -1380,7 +1389,7 @@ window.RENDERTRO=function(team,cnt,dest){var T=cnt||TITLES[team]||{},L=ORD.filte
  var box=ov.firstChild,pend=-1;
  function closeDl(cb){var a=ov.animate([{opacity:1},{opacity:0}],{duration:180,fill:'forwards'});box.animate([{transform:'none'},{transform:'scale(.85)'}],{duration:180,fill:'forwards'});a.onfinish=function(){ov.style.display='none';a.cancel();if(cb)cb()}}
  document.getElementById('dlno').onclick=function(){closeDl()};
- document.getElementById('dlok').onclick=function(){closeDl(function(){data[pend]=null;render();var e=list.children[pend];if(e&&e.animate)e.animate([{opacity:0,translate:'0 20px'},{opacity:1,translate:'0 0'}],{duration:380,easing:'ease-out'})})};
+ document.getElementById('dlok').onclick=function(){closeDl(function(){data[pend]=null;render();var e=list.querySelector('[data-i="'+pend+'"]');if(e&&e.animate)e.animate([{opacity:0,translate:'0 20px'},{opacity:1,translate:'0 0'}],{duration:380,easing:'ease-out'})})};
  /* pantalla de carga */
  var ld=document.createElement('div');ld.style.cssText='position:absolute;left:0;top:0;width:2000px;height:924px;background:radial-gradient(ellipse at 50% 60%,#14217e,#050a38);display:none;z-index:70;color:#fff;text-align:center';
  ld.innerHTML='<svg style="position:absolute;left:928px;top:340px" width="144" height="144" viewBox="0 0 144 144"><circle cx="72" cy="72" r="56" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="10"/><path id="lds" d="M72 16a56 56 0 0 1 56 56" fill="none" stroke="#9d9df4" stroke-width="10" stroke-linecap="round"/></svg><div style="position:absolute;left:0;width:100%;top:520px;font-size:40px;font-weight:700;letter-spacing:2px">CARGANDO...</div>';
