@@ -1053,16 +1053,20 @@ function aspecto(f){const cam=f.pelo.replace(/_(\w)/g,(m,c)=>c.toUpperCase()), p
 const gesto=(nombre,pasos)=>Promise.all(posturas(ACC[nombre],pasos).map(p=>imagen(dibujaPostura(ACC[nombre],p,true,EA))));
 async function porDirecciones(alza){const r={};for(const [,a] of DIRS)r[a]=await fotograma(a,null,false,alza);return r}
 const PLANTILLA=[[],[]]; // PLANTILLA[equipo][aspecto]
+let PRONTO=false, PIDE_SALTO=false;
+// los que aun no estan dibujados se ven un momento con el dibujo de un companero
+function rellena(){for(const t of [0,1])for(let i=0;i<(EXT?11:6);i++)if(!PLANTILLA[t][i])PLANTILLA[t][i]={s:PLANTILLA[t][EXT&&i?1:0].s}}
 async function preparar(listos){
  ESC=.085;N=4;ZANCADA=1.6;
  const n=EXT?11:6, gestos=[];
+ E={...BASE,...kitArbitro(),piel:1,peinado:'crew',pelo:'#2b1d14',barba:'sin',colorBarba:'#2b1d14',dorsal:'',guantes:false};
+ const eArb=E;ARB.spr={s:await sprites()};
  for(let i=0;i<n;i++)for(let t=0;t<2;t++){
   const portero=EXT?i===0:i===5, [peinado,piel,pelo_]=EXT?[]:portero?ASPECTOS[1-t][0]:ASPECTOS[t][i];
   E={...BASE,...EQUIPOS[t].kit,...(portero?EQUIPOS[t].gk:{}),guantes:portero,...(EXT?aspecto(XI[t][i]):{peinado,piel,pelo:pelo_})};
   const v=PLANTILLA[t][i]={s:await sprites()};gestos.push([v,portero,E]);
+  if(i===1&&t===1)PRONTO=true; // ya hay portero y jugador de campo de cada equipo: se puede saltar la presentacion
   }
- E={...BASE,...kitArbitro(),piel:1,peinado:'crew',pelo:'#2b1d14',barba:'sin',colorBarba:'#2b1d14',dorsal:'',guantes:false};
- const eArb=E;ARB.spr={s:await sprites()};
  listos();
  E=eArb;ARB.spr.tarjeta=await gesto('tarjeta',1);
  for(const [v,portero,suyo] of gestos){E=suyo;
@@ -2451,10 +2455,10 @@ function celebracion(){
 }
 function arrancar(){
  base=fondo();crearGrada();document.getElementById('carga').remove();document.getElementById('mandos').style.display='none';
- intro={t:0,s:0,listos:false,salida:false,pasar:false,saltar:false,J:null};
+ intro={t:0,s:0,listos:false,salida:false,saltar:PIDE_SALTO,J:null};
  const I=intro;preparar(()=>I.listos=true);
 }
-addEventListener('pointerdown',ev=>{if(ev.target.closest&&ev.target.closest('button,#menu'))return;if(cartel&&!intro)avisos.forEach(a=>a.s=0);if(salen&&salen.t>.4){salen=null;acabar()}if(intro)intro[intro.salida||intro.pasar?'saltar':'pasar']=true});
+addEventListener('pointerdown',ev=>{if(ev.target.closest&&ev.target.closest('button,#menu'))return;if(cartel&&!intro)avisos.forEach(a=>a.s=0);if(salen&&salen.t>.4){salen=null;acabar()}if(intro)intro.saltar=true;else if(document.getElementById('carga'))PIDE_SALTO=true});
 function empezar(){intro=null;ANIMO[0]=ANIMO[1]=0;document.getElementById('mandos').style.display='';saque(0);listo=true}
 // vista cenital del estadio y su barrio; se dibuja una vez y se acerca despacio
 function mapa(){
@@ -3467,10 +3471,10 @@ function formaciones(x,s){
 }
 function presentacion(dt){
  const I=intro;I.t+=dt;
- if(I.saltar){if(I.listos){empezar();return}
+ if(I.saltar){if(I.listos||PRONTO){if(!I.listos)rellena();empezar();return}
   // ya se ha pedido saltar: mientras cargan los jugadores sigue la vista aerea (no se queda congelada)
   dron(ctx);return}
- if(!I.salida){if((I.t<ESTADIO_T&&!I.pasar)||!I.listos){dron(ctx);return}I.salida=true;I.w=0;I.fin=0;I.sale=[]}
+ if(!I.salida){if(I.t<ESTADIO_T||!I.listos){dron(ctx);return}I.salida=true;I.w=0;I.fin=0;I.sale=[]}
  I.w+=dt;
  // el saludo espera a que hayan llegado todos
  I.s=I.listos&&I.w>=I.fin?I.s+dt:Math.min(I.s+dt,SALIDA);
