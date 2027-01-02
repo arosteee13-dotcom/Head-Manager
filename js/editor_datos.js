@@ -1538,5 +1538,102 @@ window.EDITOR_DATOS={
    ],
    "grl": 80
   }
+ },
+ "Paris Saint-Germain|Ferran Torres": {
+  "face": {
+   "piel": "melocoton_claro",
+   "pelo": "ondulado_medio",
+   "peloColor": "castano_medio",
+   "barba": "barba",
+   "barbaColor": "castano_oscuro"
+  },
+  "data": {
+   "num": "9",
+   "name": "Ferran Torres",
+   "pos": "DC",
+   "pos2": "EI",
+   "at": [
+    "88",
+    "83",
+    "78",
+    "40",
+    "75",
+    ""
+   ],
+   "grl": "83"
+  }
+ },
+ "Paris Saint-Germain|Désiré Doué": {
+  "face": {
+   "piel": "oscuro",
+   "pelo": "afrofade",
+   "peloColor": "negro",
+   "barba": "ninguna",
+   "barbaColor": "negro"
+  },
+  "data": {
+   "num": "14",
+   "name": "Désiré Doué",
+   "pos": "ED",
+   "pos2": "EI",
+   "at": [
+    "83",
+    "83",
+    "80",
+    "55",
+    "80",
+    ""
+   ],
+   "grl": "87"
+  }
+ },
+ "Paris Saint-Germain|Dro Fernández": {
+  "face": {
+   "piel": "melocoton_claro",
+   "pelo": "flequillo",
+   "peloColor": "negro",
+   "barba": "ninguna",
+   "barbaColor": "castano_oscuro",
+   "colorUser": 1
+  },
+  "data": {
+   "num": "27",
+   "name": "Dro Fernández",
+   "pos": "MCO",
+   "pos2": "MCO",
+   "at": [
+    "70",
+    "57",
+    "71",
+    "55",
+    "55",
+    ""
+   ],
+   "grl": "73"
+  }
+ },
+ "Paris Saint-Germain|Lucas Chevalier": {
+  "face": {
+   "piel": "muy_claro",
+   "pelo": "rapado",
+   "peloColor": "castano_medio",
+   "barba": "ninguna",
+   "barbaColor": "castano_medio"
+  },
+  "data": {
+   "num": "30",
+   "name": "Lucas Chevalier",
+   "pos": "PO",
+   "pos2": "",
+   "at": [
+    "83",
+    "75",
+    "",
+    "",
+    "50",
+    "78"
+   ],
+   "grl": "80"
+  }
  }
 };
