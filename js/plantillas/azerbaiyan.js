@@ -1,0 +1,21 @@
+// Plantillas de Azerbaiyán (jugadores y sus caras)
+var SABSQ=[
+["92","KZ",0,"Stas Pokatilov","PO","#fee1cd",["68","67","","","38","68"],0,68,"",0,33,68,{"pelo":"tupe_lado","barba":"ninguna","piel":"muy_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["1","AZ",0,"Yusif Imanov","PO","#fec2a5",["67","65","","","35","66"],0,66,"",0,24,73,{"pelo":"tupe","barba":"barba","piel":"melocoton_claro","peloColor":"castano_oscuro","barbaColor":"castano_oscuro"}],
+["55","AZ",0,"Nicat Mehbalıyev","PO","#fec2a5",["63","61","","","32","61"],0,62,"",0,26,67,{"pelo":"tupe_lado","barba":"ninguna","piel":"melocoton_claro","peloColor":"castano_oscuro","barbaColor":"castano_oscuro"}],
+["4","MA",0,"Sofian Chakla","DF","#e3a078",["58","42","57","70","76",""],0,69,"",0,33,69,{"pelo":"crew","barba":"barba","piel":"medio_calido","peloColor":"negro","barbaColor":"negro"}],
+["3","ES",0,"Jon Irazabal","DF","#fec2a5",["62","39","58","69","73",""],0,68,"",0,30,69,{"pelo":"tupe_lado","barba":"barba","piel":"melocoton_claro","peloColor":"castano_oscuro","barbaColor":"castano_oscuro"}],
+["2","AZ",0,"Amin Seydiyev","LD","#fec2a5",["76","51","61","64","68",""],0,67,"MD",0,28,68,{"pelo":"tupe","barba":"barba","piel":"melocoton_claro","peloColor":"castano_oscuro","barbaColor":"castano_oscuro"}],
+["7","BA",0,"Bojan Letić","LI","#fee1cd",["68","54","64","63","66",""],0,66,"MI",0,34,66,{"pelo":"tupe_lado","barba":"barba","piel":"muy_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["5","AZ",0,"Rahman Dashdamirov","LI","#fec2a5",["71","44","56","62","65",""],0,64,"DF",0,27,66,{"pelo":"tupe","barba":"ninguna","piel":"melocoton_claro","peloColor":"castano_oscuro","barbaColor":"castano_oscuro"}],
+["22","AZ",0,"Abdulla Rzayev","LD","#fec2a5",["74","42","55","60","63",""],0,63,"",0,24,70,{"pelo":"tupe_lado","barba":"ninguna","piel":"melocoton_claro","peloColor":"castano_oscuro","barbaColor":"castano_oscuro"}],
+["10","AZ",0,"Elvin Camalov","MCD","#fec2a5",["63","56","64","66","71",""],0,67,"MC",0,31,67,{"pelo":"tupe","barba":"barba","piel":"melocoton_claro","peloColor":"castano_oscuro","barbaColor":"castano_oscuro"}],
+["13","HR",0,"Ivan Lepinjica","MCD","#fee1cd",["61","58","65","67","74",""],0,68,"MC",0,27,71,{"pelo":"tupe_lado","barba":"ninguna","piel":"muy_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["10","AZ",0,"Aleksey Isayev","MC","#fee1cd",["69","64","70","56","63",""],0,69,"MCO",0,31,69,{"pelo":"tupe_lado","barba":"barba","piel":"muy_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["9","AZ",0,"Anatoliy Nuriyev","MCO","#fee1cd",["72","65","66","45","61",""],0,67,"EI",0,30,67,{"pelo":"tupe_lado","barba":"barba","piel":"muy_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["9","AZ",0,"Khayal Aliyev","MCO","#fec2a5",["73","59","64","46","57",""],0,64,"MC",0,22,74,{"pelo":"tupe_lado","barba":"ninguna","piel":"melocoton_claro","peloColor":"castano_oscuro","barbaColor":"castano_oscuro"}],
+["11","JM",0,"Kaheem Parris","ED","#7d4e37",["84","64","63","34","62",""],0,69,"MD",0,26,73,{"pelo":"trenzas","barba":"perilla","piel":"oscuro","peloColor":"negro","barbaColor":"negro"}],
+["70","NG",0,"Jesse Sekidika","ED","#7d4e37",["83","64","62","35","60",""],0,68,"EI",0,30,68,{"pelo":"afrofade","barba":"perilla","piel":"oscuro","peloColor":"negro","barbaColor":"negro"}],
+["20","DE",0,"Joy-Lance Mickels","EI","#7d4e37",["81","69","64","36","68",""],0,70,"DC",0,32,70,{"pelo":"afrofade","barba":"barba","piel":"oscuro","peloColor":"negro","barbaColor":"negro"}],
+["10","AZ",0,"Namik Alaskarov","ED","#fec2a5",["76","63","62","38","58",""],0,66,"MD",0,31,66,{"pelo":"tupe","barba":"barba","piel":"melocoton_claro","peloColor":"castano_oscuro","barbaColor":"castano_oscuro"}],
+["18","SK",0,"Pavol Šafranko","DC","#fee1cd",["68","68","58","35","75",""],0,68,"",0,32,68,{"pelo":"tupe_lado","barba":"barba","piel":"muy_claro","peloColor":"castano_claro","barbaColor":"castano_claro"}]];

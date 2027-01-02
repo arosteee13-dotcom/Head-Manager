@@ -1,0 +1,23 @@
+// Plantillas de Eslovaquia (jugadores y sus caras)
+var SLOSQ=[
+["71","SK",0,"Dominik Takáč","PO","#fee1cd",["74","72","","","41","73"],0,73,"",0,27,76,{"pelo":"tupe_lado","barba":"ninguna","piel":"muy_claro","peloColor":"castano_claro","barbaColor":"castano_claro"}],
+["31","SK",0,"Martin Trnovský","PO","#fee1cd",["67","65","","","36","66"],0,66,"",0,26,71,{"pelo":"tupe_lado","barba":"ninguna","piel":"muy_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["4","GE",0,"Guram Kashia","DF","#fec2a5",["48","45","60","72","75",""],0,70,"",0,39,70,{"pelo":"crew","barba":"barba_espesa","piel":"melocoton_claro","peloColor":"castano_oscuro","barbaColor":"castano_oscuro"}],
+["6","AT",0,"Kevin Wimmer","DF","#fee1cd",["57","46","63","72","74",""],0,71,"LI",0,34,71,{"pelo":"tupe_lado","barba":"barba","piel":"muy_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["12","SI",0,"Kenan Bajrić","DF","#fee1cd",["64","49","65","73","75",""],0,72,"MCD",0,31,72,{"pelo":"tupe_lado","barba":"barba","piel":"muy_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["2","BE",0,"Siemen Voet","DF","#fee1cd",["63","41","58","69","72",""],0,68,"",0,26,72,{"pelo":"tupe_lado","barba":"ninguna","piel":"muy_claro","peloColor":"rubio_oscuro_sucio","barbaColor":"rubio_oscuro_sucio"}],
+["28","PA",0,"César Blackman","LD","#7d4e37",["83","55","66","68","71",""],0,72,"MD",0,28,73,{"pelo":"afrofade","barba":"perilla","piel":"oscuro","peloColor":"negro","barbaColor":"negro"}],
+["17","CZ",0,"Jurij Medveděv","LD","#fee1cd",["75","52","63","66","69",""],0,68,"",0,30,68,{"pelo":"tupe","barba":"barba","piel":"muy_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["27","SK",0,"Matúš Vojtko","LI","#fee1cd",["76","53","64","65","67",""],0,68,"MI",0,26,72,{"pelo":"tupe_lado","barba":"ninguna","piel":"muy_claro","peloColor":"castano_claro","barbaColor":"castano_claro"}],
+["88","GR",0,"Kyriakos Savvidis","MCD","#fec2a5",["62","60","69","70","74",""],0,71,"MC",0,31,71,{"pelo":"tupe","barba":"barba","piel":"melocoton_claro","peloColor":"castano_oscuro","barbaColor":"castano_oscuro"}],
+["77","UA",0,"Danylo Ignatenko","MCD","#fee1cd",["64","62","68","71","78",""],0,72,"MC",0,29,73,{"pelo":"tupe_lado","barba":"barba","piel":"muy_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["37","SK",0,"Július Szöke","MCD","#fee1cd",["65","58","66","68","73",""],0,69,"MC",0,31,69,{"pelo":"tupe_lado","barba":"barba","piel":"muy_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["33","SK",0,"Juraj Kucka","MC","#fee1cd",["54","72","71","69","77",""],0,71,"MCD",0,39,71,{"pelo":"crew","barba":"barba_espesa","piel":"muy_claro","peloColor":"castano_oscuro","barbaColor":"castano_oscuro"}],
+["10","HR",0,"Marko Tolić","MCO","#fec2a5",["72","71","75","51","66",""],0,73,"MC",0,30,74,{"pelo":"tupe","barba":"barba","piel":"melocoton_claro","peloColor":"castano_oscuro","barbaColor":"castano_oscuro"}],
+["8","SK",0,"Artur Gajdoš","MCO","#fee1cd",["74","64","69","49","59",""],0,68,"MC",0,22,77,{"pelo":"rubio_cortina","barba":"ninguna","piel":"muy_claro","peloColor":"rubio_claro","barbaColor":"rubio_claro"}],
+["11","AM",0,"Tigran Barseghyan","ED","#fec2a5",["79","74","72","41","71",""],0,74,"MD",0,33,74,{"pelo":"tupe","barba":"barba_espesa","piel":"melocoton_claro","peloColor":"negro","barbaColor":"negro"}],
+["7","SK",0,"Vladimír Weiss","EI","#fee1cd",["69","70","74","39","58",""],0,71,"MCO",0,37,71,{"pelo":"tupe_lado","barba":"barba","piel":"muy_claro","peloColor":"rubio_oscuro_sucio","barbaColor":"rubio_oscuro_sucio"}],
+["21","SK",0,"Róbert Mak","EI","#fee1cd",["74","70","69","38","61",""],0,70,"ED",0,35,70,{"pelo":"tupe_lado","barba":"barba","piel":"muy_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["10","SK",0,"Nino Marcelli","EI","#fec2a5",["84","67","67","36","62",""],0,71,"ED",0,21,81,{"pelo":"tupe","barba":"ninguna","piel":"melocoton_claro","peloColor":"castano_oscuro","barbaColor":"castano_oscuro"}],
+["13","SK",0,"David Strelec","DC","#fee1cd",["77","74","65","34","74",""],0,74,"",0,25,79,{"pelo":"tupe_lado","barba":"ninguna","piel":"muy_claro","peloColor":"castano_medio","barbaColor":"castano_medio"}],
+["93","TG",0,"Idjessi Metsoko","DC","#7d4e37",["79","67","58","31","72",""],0,68,"EI",0,24,74,{"pelo":"afrofade","barba":"ninguna","piel":"oscuro","peloColor":"negro","barbaColor":"negro"}]];
